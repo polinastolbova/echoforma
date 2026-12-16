@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e6dc">
+<title>Sounding Landscapes — EchoForma</title>
+<meta name="description" content="An interdisciplinary course exploring landscape through art history, listening, and generative sound.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --paper:#e9e6dc;--paper2:#f2f0e9;--ink:#252a27;--muted:#6d746d;--line:#c9c8bc;
+ --sage:#7b8978;--forest:#354b40;--blue:#8b9b9d;--ochre:#b28b5b;--white:#faf9f5;
+ --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',monospace;
+ --nav-h:76px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 22px)}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.65}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site-header{height:var(--nav-h);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;background:rgba(233,230,220,.96);backdrop-filter:blur(12px)}
+.brand{display:inline-flex;align-items:center;gap:12px;font-family:var(--serif);font-size:22px;letter-spacing:-.045em;white-space:nowrap}
+.brand-mark{width:43px;height:31px;display:block;flex:none}
+.site-header .nav{display:flex;gap:32px;align-items:center;font-size:12px;text-transform:none;letter-spacing:.015em;color:#59615b}
+.site-header .nav a{position:relative;padding:8px 0;transition:color .2s}
+.site-header .nav a:hover,.site-header .nav a.active{color:var(--forest)}
+.site-header .nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--ochre)}
+.menu-toggle{display:none;background:none;border:0;font-size:22px;color:var(--ink);cursor:pointer}
+.hero{min-height:690px;padding:105px 8vw 80px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-copy{position:relative;z-index:2;max-width:760px}
+.eyebrow,.kicker{font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--sage)}
+.hero h1{font:400 clamp(58px,9vw,126px)/.98 var(--serif);letter-spacing:-.065em;margin:28px 0 30px;max-width:900px}
+.hero h1 em{color:var(--forest);font-weight:400}
+.hero-lede{font:400 clamp(17px,2vw,21px)/1.6 var(--serif);max-width:540px;color:#505951}
+.hero-bottom{display:flex;align-items:center;gap:26px;margin-top:45px}
+.primary-link{display:inline-flex;align-items:center;gap:20px;padding:14px 18px;background:var(--forest);color:var(--white);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:.25s}
+.primary-link:hover{background:#24372e;transform:translateY(-2px)}
+.hero-note{font:10px var(--mono);color:var(--muted);letter-spacing:.08em}
+.hero-art{position:absolute;right:4vw;top:12%;width:min(43vw,590px);height:78%;opacity:.92}
+.hero-art svg{width:100%;height:100%}
+.hero-index{position:absolute;right:5vw;bottom:40px;font:10px var(--mono);letter-spacing:.12em;color:var(--muted);writing-mode:vertical-rl}
+.section{padding:105px 8vw}
+.section-head{display:grid;grid-template-columns:1fr 2fr;gap:8vw;margin-bottom:58px;align-items:start}
+.section-no{font:10px var(--mono);letter-spacing:.18em;color:var(--ochre);text-transform:uppercase;padding-top:12px}
+h2{font:400 clamp(38px,5vw,66px)/1.08 var(--serif);letter-spacing:-.045em;margin:0}
+.section-intro{max-width:620px;color:#59615b;font-size:16px;margin:20px 0 0}
+.about{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:10vw;align-items:center}
+.about-quote{font:italic 34px/1.3 var(--serif);color:var(--forest);max-width:560px}
+.about-text p{color:#59615b;margin:0 0 16px}
+.principles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:60px}
+.principle{border-top:1px solid var(--line);padding-top:18px}
+.principle b{font:10px var(--mono);letter-spacing:.14em;color:var(--ochre);display:block;margin-bottom:12px}
+.principle h3{font:24px var(--serif);font-weight:400;margin:0 0 8px}
+.principle p{font-size:13px;color:var(--muted);margin:0;max-width:290px}
+.program{background:var(--paper)}
+.module-list{border-top:1px solid var(--line)}
+.module{display:grid;grid-template-columns:80px minmax(0,1fr) 120px;gap:25px;padding:28px 0;border-bottom:1px solid var(--line);align-items:center;transition:.2s}
+.module:hover{padding-left:12px}
+.module-num{font:12px var(--mono);color:var(--ochre)}
+.module h3{font:clamp(22px,3vw,31px) var(--serif);font-weight:400;margin:0 0 5px}
+.module p{margin:0;color:var(--muted);font-size:13px;max-width:650px}
+.module-arrow{text-align:right;font:10px var(--mono);letter-spacing:.1em;color:var(--forest);text-transform:uppercase}
+.module-arrow span{font-size:20px;margin-left:10px}
+.chapter{padding:100px 8vw;border-top:1px solid var(--line)}
+.chapter:nth-of-type(even){background:var(--paper2)}
+.chapter-top{display:grid;grid-template-columns:1fr 2fr;gap:8vw;margin-bottom:55px}
+.chapter-label{font:10px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--ochre)}
+.chapter h2{margin-top:17px}
+.chapter-deck{font:italic 23px/1.45 var(--serif);color:var(--forest);max-width:620px;margin:32px 0 0}
+.chapter-content{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(260px,.7fr);gap:9vw}
+.prose{max-width:720px}
+.prose h3{font:27px var(--serif);font-weight:400;margin:35px 0 12px}
+.prose p{color:#555e57;margin:0 0 17px}
+.prose p.lead{font:19px/1.65 var(--serif);color:var(--ink)}
+.side-note{border-top:1px solid var(--line);padding-top:17px;margin-bottom:30px}
+.side-note .kicker{margin-bottom:13px}
+.side-note p{font-size:13px;color:var(--muted);margin:0}
+.art-placeholder{min-height:235px;background:linear-gradient(145deg,#c8c9bd,#a8b1a8 50%,#71857b);position:relative;overflow:hidden;margin:32px 0}
+.art-placeholder:before,.art-placeholder:after{content:"";position:absolute;inset:auto -10% -30% -10%;height:70%;border-radius:50% 50% 0 0;background:#53685e;transform:rotate(-7deg)}
+.art-placeholder:after{height:48%;background:#7d8b7b;bottom:-15%;transform:rotate(8deg)}
+.art-placeholder .sun{position:absolute;width:74px;height:74px;border-radius:50%;background:#d6c6a4;right:18%;top:18%;opacity:.9}
+.art-caption{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:-22px;margin-bottom:28px}
+.soundlab{margin-top:50px;background:#34483e;color:#f2f0e9;padding:35px 38px;display:grid;grid-template-columns:1fr 1.15fr;gap:35px;position:relative;overflow:hidden}
+.soundlab:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.13);border-radius:50%;right:-95px;top:-130px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.soundlab .kicker{color:#c3b18d}
+.soundlab h3{font:30px var(--serif);font-weight:400;margin:10px 0}
+.soundlab p{font-size:13px;color:#d0d5cd;max-width:430px;margin:0}
+.lab-links{display:flex;flex-direction:column;justify-content:center;gap:0;position:relative;z-index:1}
+.lab-link{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.22);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#f2f0e9}
+.lab-link span:last-child{color:#c3b18d;font-size:16px}
+.lab-link.disabled{opacity:.55;cursor:default}
+.lab-link:not(.disabled):hover{color:#d8c29b}
+.quiz{margin-top:55px;border-top:1px solid var(--line);padding-top:25px}
+.quiz-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px}
+.quiz h3{font:28px var(--serif);font-weight:400;margin:0}
+.quiz-count{font:10px var(--mono);color:var(--muted);letter-spacing:.12em}
+.question{margin:26px 0 18px;font:20px/1.4 var(--serif)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:transparent;border:1px solid var(--line);padding:13px 15px;text-align:left;cursor:pointer;color:#4f5851;font-size:13px;transition:.2s}
+.answer:hover{border-color:var(--forest);background:rgba(123,137,120,.08)}
+.answer.selected{border-color:var(--forest);background:#dce1d7;color:var(--ink)}
+.answer.correct{border-color:#5b755f;background:#dce5d8}
+.answer.wrong{border-color:#a66e58;background:#eadbd2}
+.quiz-feedback{min-height:24px;margin:14px 0;color:var(--forest);font-size:13px}
+.quiz-controls{display:flex;gap:12px;align-items:center}
+.quiz-btn{border:0;background:var(--forest);color:white;padding:11px 17px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.quiz-btn:disabled{opacity:.35;cursor:not-allowed}
+.quiz-btn.secondary{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.quiz-result{font:18px var(--serif);color:var(--forest);margin-top:18px}
+.references{background:#dfe1d8}
+.references-grid{display:grid;grid-template-columns:1fr 2fr;gap:8vw}
+.references ol{margin:0;padding-left:20px;color:#59615b;font-size:13px}
+.references li{padding:0 0 12px 8px}
+.footer{padding:35px 8vw;background:#283b33;color:#d9ded6;display:flex;justify-content:space-between;gap:20px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.footer a{color:#d9ded6}
+.progress-track{height:2px;background:#d2d0c5;position:fixed;top:var(--nav-h);left:0;right:0;z-index:19}
+.progress-bar{height:100%;width:0;background:var(--ochre)}
+@media(max-width:800px){
+ .site-header .nav{display:none;position:absolute;top:var(--nav-h);left:0;right:0;background:var(--paper);padding:22px 7vw;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:12px}
+ .site-header .nav.open{display:flex}.menu-toggle{display:block}
+ .hero{min-height:660px;padding:90px 7vw 70px;align-items:flex-start}
+ .hero-art{width:80vw;height:48%;top:auto;bottom:20px;right:-8vw;opacity:.65}
+ .hero h1{font-size:clamp(56px,14vw,90px)}
+ .hero-index{display:none}
+ .section,.chapter{padding:75px 7vw}
+ .section-head,.chapter-top,.references-grid{grid-template-columns:1fr;gap:18px}
+ .about-grid,.chapter-content{grid-template-columns:1fr;gap:38px}
+ .principles{grid-template-columns:1fr;gap:25px}
+ .module{grid-template-columns:42px 1fr 22px;gap:12px}
+ .module-arrow{font-size:0}.module-arrow span{font-size:22px}
+ .soundlab{grid-template-columns:1fr;padding:28px 24px}
+ .answers{grid-template-columns:1fr}
+ .footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+<header class="site-header">
+ <a class="brand" href="index.html" aria-label="EchoForma home">
+  <svg class="brand-mark" viewBox="0 0 54 38" fill="none" aria-hidden="true">
+   <path d="M2 8C11 1 19 1 28 8s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+   <path d="M2 19C11 12 19 12 28 19s17 7 24 0" stroke="#e4a18b" stroke-width="6" stroke-linecap="round"/>
+   <path d="M2 30C11 23 19 23 28 30s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+  </svg>
+  <span>EchoForma</span>
+ </a>
+ <nav class="nav" id="nav" aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="https://polinastolbova.github.io/echoforma/projects.html">Projects</a>
+  <a class="active" href="#top" aria-current="page">Research</a>
+  <a href="#publications">Publications</a>
+ </nav>
+ <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section class="hero" id="top">
+ <div class="hero-copy">
+  <div class="eyebrow">An interdisciplinary course · EchoForma</div>
+  <h1>Sounding<br><em>Landscapes</em></h1>
+  <p class="hero-lede">From the history of landscape painting to the art of listening. Exploring how images can become sound, and how sound can shape our sense of place.</p>
+  <div class="hero-bottom">
+   <a class="primary-link" href="#program">Explore the course <span>↘</span></a>
+   <span class="hero-note">5 THEMES · ART / LISTENING / CODE</span>
+  </div>
+ </div>
+ <div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 650 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+   <circle cx="430" cy="170" r="73" fill="#C5B28D" opacity=".8"/>
+   <path d="M0 370C90 315 144 325 222 365C300 405 366 330 444 345C522 360 568 415 650 375V620H0V370Z" fill="#9AA99B"/>
+   <path d="M0 435C100 385 168 420 252 440C347 463 416 380 493 405C565 428 601 460 650 440V620H0V435Z" fill="#647B6E"/>
+   <path d="M0 510C107 470 181 500 272 514C373 530 455 470 540 485C590 494 620 514 650 506V620H0V510Z" fill="#405A4D"/>
+   <g stroke="#E9E6DC" stroke-width="1" opacity=".55">
+    <path d="M-20 305C92 250 155 272 245 307C330 340 402 268 493 292C564 310 612 344 680 310"/>
+    <path d="M-20 282C92 227 155 249 245 284C330 317 402 245 493 269C564 287 612 321 680 287"/>
+    <path d="M-20 259C92 204 155 226 245 261C330 294 402 222 493 246C564 264 612 298 680 264"/>
+    <path d="M-20 236C92 181 155 203 245 238C330 271 402 199 493 223C564 241 612 275 680 241"/>
+    <path d="M-20 213C92 158 155 180 245 215C330 248 402 176 493 200C564 218 612 252 680 218"/>
+   </g>
+   <g stroke="#D8D5C9" opacity=".7">
+    <path d="M90 0V620M180 0V620M270 0V620M360 0V620M450 0V620M540 0V620" stroke-dasharray="2 8"/>
+   </g>
+  </svg>
+ </div>
+ <div class="hero-index">EF / COURSE 01 — 2026</div>
+</section>
+
+<section class="section about" id="about">
+ <div class="section-head">
+  <div class="section-no">01 / The premise</div>
+  <div><h2>A landscape is<br>more than a view.</h2><p class="section-intro">It is an environment, an atmosphere, a way of organising attention. This course approaches landscape as both an artistic genre and a field for sonic imagination.</p></div>
+ </div>
+ <div class="about-grid">
+  <div class="about-quote">“What would this landscape sound like if we could step inside it?”</div>
+  <div class="about-text">
+   <p>Landscape painting offers more than a depiction of nature. It contains clues about distance, scale, weather, movement, stillness and the position of the observer. These visual relationships can become the starting point for listening.</p>
+   <p>Moving across different artistic traditions, we will consider how landscapes have been represented, perceived and imagined — and how their visual structures might be translated into sound through field recording, synthesis and generative systems.</p>
+  </div>
+ </div>
+ <div class="principles">
+  <div class="principle"><b>01 / LOOK</b><h3>Art & history</h3><p>Read the landscape as an artistic construction shaped by culture, philosophy and ways of seeing.</p></div>
+  <div class="principle"><b>02 / LISTEN</b><h3>Sound & space</h3><p>Translate visual qualities into sonic parameters: texture, density, rhythm, depth and duration.</p></div>
+  <div class="principle"><b>03 / GENERATE</b><h3>Code & composition</h3><p>Experiment with code-based sound generation and build personal interpretations of a place.</p></div>
+ </div>
+</section>
+
+<section class="section program" id="program">
+ <div class="section-head">
+  <div class="section-no">02 / The programme</div>
+  <div><h2>Five ways<br>of seeing —<br><em>and hearing.</em></h2><p class="section-intro">Each theme connects a historical perspective with a listening prompt and a practical sound laboratory. Select a chapter to explore it.</p></div>
+ </div>
+ <div class="module-list">
+  <a class="module" href="#chapter-1"><div class="module-num">01</div><div><h3>Landscape as an artistic genre</h3><p>From background to subject: the emergence of landscape as an independent way of representing the world.</p></div><div class="module-arrow">Chapter <span>↗</span></div></a>
+  <a class="module" href="#chapter-2"><div class="module-num">02</div><div><h3>The Renaissance landscape</h3><p>Perspective, order and the construction of an inhabitable visual space.</p></div><div class="module-arrow">Chapter <span>↗</span></div></a>
+  <a class="module" href="#chapter-3"><div class="module-num">03</div><div><h3>Landscape in Chinese painting</h3><p>Emptiness, breath and the relationship between human presence and the vastness of nature.</p></div><div class="module-arrow">Chapter <span>↗</span></div></a>
+  <a class="module" href="#chapter-4"><div class="module-num">04</div><div><h3>English Romanticism</h3><p>Turner, Constable and Blake: atmosphere, weather, energy and the sublime.</p></div><div class="module-arrow">Chapter <span>↗</span></div></a>
+  <a class="module" href="#chapter-5"><div class="module-num">05</div><div><h3>Caspar David Friedrich</h3><p>The solitary observer, the threshold of the visible and the inner landscape.</p></div><div class="module-arrow">Chapter <span>↗</span></div></a>
+ </div>
+</section>
+
+<!-- CHAPTER 1 -->
+<section class="chapter" id="chapter-1">
+ <div class="chapter-top"><div><div class="chapter-label">Theme 01 / Foundations</div><h2>Landscape as an<br>artistic genre</h2></div><p class="chapter-deck">When does nature become a subject in its own right — and what changes when we begin to listen to it?</p></div>
+ <div class="chapter-content">
+  <div class="prose">
+   <p class="lead">Landscape is never simply nature copied onto a surface. It is a way of framing the world: selecting a viewpoint, establishing distance and deciding what deserves attention.</p>
+   <p>For much of European art history, landscape appeared as a setting for religious, mythological or historical narratives. Gradually, artists began to give the natural environment greater autonomy. The landscape could carry meaning in its own right, expressing order, memory, emotion or the sublime.</p>
+   <h3>From image to sound</h3>
+   <p>A painted landscape can be approached as a score of spatial relationships. A distant horizon might suggest a thin, slowly changing sonic layer; a dense forest could become a complex field of overlapping textures; an open sky might be represented by long reverberation and sparse events.</p>
+   <p>The aim is not to imitate the literal sounds of the depicted place. It is to interpret the organisation and atmosphere of the image through sound.</p>
+   <div class="art-placeholder"><span class="sun"></span></div><div class="art-caption">Visual study / layers, distance and atmosphere</div>
+  </div>
+  <aside><div class="side-note"><div class="kicker">Key questions</div><p>What makes a landscape a landscape? Who is looking? What is included or left outside the frame?</p></div><div class="side-note"><div class="kicker">Listening prompt</div><p>Imagine three distances in one scene. How could near, middle and far space be distinguished through timbre, volume and reverberation?</p></div></aside>
+ </div>
+ <div class="soundlab" id="sound"><div><div class="kicker">Sound lab / 01</div><h3>Constructing a sonic horizon</h3><p>A generative study translating foreground, middle distance and horizon into three evolving sound layers.</p></div><div class="lab-links"><a class="lab-link disabled" href="#" aria-disabled="true"><span>Generative soundscape · coming soon</span><span>↗</span></a><a class="lab-link disabled" href="#" aria-disabled="true"><span>Source code · coming soon</span><span>⌘</span></a><a class="lab-link disabled" href="#" aria-disabled="true"><span>Process notes · coming soon</span><span>↗</span></a></div></div>
+ <div class="quiz" data-quiz="0"></div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="chapter" id="chapter-2">
+ <div class="chapter-top"><div><div class="chapter-label">Theme 02 / Space & order</div><h2>The Renaissance<br>landscape</h2></div><p class="chapter-deck">Perspective turns the landscape into a measurable space — a world organised around the position of the observer.</p></div>
+ <div class="chapter-content">
+  <div class="prose">
+   <p class="lead">Renaissance artists developed new ways to represent spatial depth, bringing geometry, observation and the human point of view into a carefully structured relationship.</p>
+   <p>Linear perspective offered a system for constructing believable space on a flat surface. Atmospheric perspective, meanwhile, suggested distance through changes in colour, contrast and detail: distant forms become paler, cooler and less distinct.</p>
+   <p>Landscape often remained connected to religious or narrative subjects, but it increasingly became a coherent world in which the viewer could imagine moving. The horizon, paths, rivers and architectural elements guide the eye through space.</p>
+   <h3>Listening to perspective</h3>
+   <p>In sound, perspective can be explored through distance, filtering, reverberation and dynamic range. A nearby event may be sharply defined; a distant one softened and partially obscured. A soundscape can therefore establish a listening position just as a painting establishes a viewing position.</p>
+   <div class="art-placeholder" style="background:linear-gradient(155deg,#c8c4ad,#b6b9a7 48%,#718477)"><span class="sun" style="right:43%;top:12%;width:52px;height:52px"></span></div><div class="art-caption">Visual study / perspective and atmospheric depth</div>
+  </div>
+  <aside><div class="side-note"><div class="kicker">Key concepts</div><p>Linear perspective · vanishing point · atmospheric perspective · viewpoint · spatial hierarchy.</p></div><div class="side-note"><div class="kicker">Listening prompt</div><p>Build a sound with a clear foreground and a distant background. What happens when the listener's position moves?</p></div></aside>
+ </div>
+ <div class="soundlab"><div><div class="kicker">Sound lab / 02</div><h3>Depth, distance, viewpoint</h3><p>A sonic perspective study using filtering, spatialisation and reverberation to create an audible sense of depth.</p></div><div class="lab-links"><a class="lab-link disabled" href="#"><span>Generative soundscape · coming soon</span><span>↗</span></a><a class="lab-link disabled" href="#"><span>Source code · coming soon</span><span>⌘</span></a><a class="lab-link disabled" href="#"><span>Process notes · coming soon</span><span>↗</span></a></div></div>
+ <div class="quiz" data-quiz="1"></div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="chapter" id="chapter-3">
+ <div class="chapter-top"><div><div class="chapter-label">Theme 03 / Breath & emptiness</div><h2>Landscape in<br>Chinese painting</h2></div><p class="chapter-deck">A landscape can be vast without being crowded. What can emptiness, silence and suggestion contribute to an image — or a sound?</p></div>
+ <div class="chapter-content">
+  <div class="prose">
+   <p class="lead">In many traditions of Chinese landscape painting, mountains and water are not merely motifs. They express dynamic relationships within a living cosmos.</p>
+   <p>The term shanshui — literally “mountain-water” — points to a relational understanding of landscape. The image is often organised through shifting viewpoints rather than a single fixed perspective. The viewer's imagination travels through the scene, guided by paths, mists, streams and changes of scale.</p>
+   <p>Empty space is active. Areas of unpainted paper may suggest mist, water, sky or an interval that allows the scene to breathe. Human figures, when present, are often small in relation to the surrounding world.</p>
+   <h3>Listening to what is absent</h3>
+   <p>A sonic interpretation might focus on sparse events, long decays, subtle changes and meaningful silence. Rather than filling every moment, the composition can leave room for the listener's imagination. Silence becomes a structural element, not simply the absence of sound.</p>
+   <div class="art-placeholder" style="background:linear-gradient(180deg,#c6cbc4,#d8d8ca 50%,#82938a)"><span class="sun" style="right:48%;top:9%;width:38px;height:38px;opacity:.45"></span></div><div class="art-caption">Visual study / mountain, water and open space</div>
+  </div>
+  <aside><div class="side-note"><div class="kicker">Key concepts</div><p>Shanshui · qi · shifting perspective · emptiness · the relation between human scale and nature.</p></div><div class="side-note"><div class="kicker">Listening prompt</div><p>Compose a one-minute landscape using very few sound events. Let pauses and decay shape the sense of space.</p></div></aside>
+ </div>
+ <div class="soundlab"><div><div class="kicker">Sound lab / 03</div><h3>The active silence</h3><p>A generative soundscape exploring sparse events, open space, slow transformations and the expressive role of silence.</p></div><div class="lab-links"><a class="lab-link disabled" href="#"><span>Generative soundscape · coming soon</span><span>↗</span></a><a class="lab-link disabled" href="#"><span>Source code · coming soon</span><span>⌘</span></a><a class="lab-link disabled" href="#"><span>Process notes · coming soon</span><span>↗</span></a></div></div>
+ <div class="quiz" data-quiz="2"></div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="chapter" id="chapter-4">
+ <div class="chapter-top"><div><div class="chapter-label">Theme 04 / Atmosphere & energy</div><h2>English<br>Romanticism</h2></div><p class="chapter-deck">Turner, Constable and Blake approach nature as a force — unstable, emotional, luminous and sometimes overwhelming.</p></div>
+ <div class="chapter-content">
+  <div class="prose">
+   <p class="lead">For Romantic artists, landscape could become an expression of powerful natural forces and intense states of feeling. Nature was not always calm or harmonious: it could be turbulent, mysterious and sublime.</p>
+   <p>John Constable studied the changing English sky and weather with close attention. His paintings often register the movement of clouds, shifting light and the particular atmosphere of a place. J. M. W. Turner pushed light, colour and painterly movement towards increasingly expressive forms, making storms, fire, sea and weather almost material forces.</p>
+   <p>William Blake's imaginative worlds offer another Romantic approach, in which landscape can be symbolic, visionary and connected to spiritual or poetic experience.</p>
+   <h3>Listening to weather</h3>
+   <p>Weather suggests continuous change rather than a fixed scene. A generative composition can use evolving density, unstable rhythms, noise, modulation and sudden dynamic shifts. The goal is to create an environment that feels alive and in motion.</p>
+   <div class="art-placeholder" style="background:linear-gradient(145deg,#aeb8b3,#8c9b9c 45%,#b5a080)"><span class="sun" style="right:23%;top:30%;width:92px;height:92px;filter:blur(7px)"></span></div><div class="art-caption">Visual study / weather, light and movement</div>
+  </div>
+  <aside><div class="side-note"><div class="kicker">Key figures</div><p>J. M. W. Turner · John Constable · William Blake.</p></div><div class="side-note"><div class="kicker">Listening prompt</div><p>Translate a changing sky into sound. Consider how a gradual build-up, a sudden event and a slow release might correspond to weather.</p></div></aside>
+ </div>
+ <div class="soundlab"><div><div class="kicker">Sound lab / 04</div><h3>Weather as a generative system</h3><p>A dynamic sound environment shaped by evolving parameters, turbulence, noise layers and shifting intensity.</p></div><div class="lab-links"><a class="lab-link disabled" href="#"><span>Generative soundscape · coming soon</span><span>↗</span></a><a class="lab-link disabled" href="#"><span>Source code · coming soon</span><span>⌘</span></a><a class="lab-link disabled" href="#"><span>Process notes · coming soon</span><span>↗</span></a></div></div>
+ <div class="quiz" data-quiz="3"></div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="chapter" id="chapter-5">
+ <div class="chapter-top"><div><div class="chapter-label">Theme 05 / The inner landscape</div><h2>Caspar David<br>Friedrich</h2></div><p class="chapter-deck">A figure stands before the vastness of nature. The landscape becomes a threshold between the visible world and inner experience.</p></div>
+ <div class="chapter-content">
+  <div class="prose">
+   <p class="lead">In the work of Caspar David Friedrich, landscape is often a space of contemplation. Nature is not simply observed; it becomes a setting for reflection on existence, time, spirituality and the limits of human knowledge.</p>
+   <p>Friedrich's compositions frequently place a solitary figure in front of an expansive view. The Rückenfigur — a figure seen from behind — invites the viewer to share the act of looking. We see the landscape and, at the same time, become aware of our own position before it.</p>
+   <p>Fog, ruins, mountains, trees and the sea can function as thresholds: they reveal and conceal, offering a sense of presence while keeping something beyond reach. The landscape is both external environment and inner state.</p>
+   <h3>Listening to contemplation</h3>
+   <p>A sonic interpretation might unfold slowly, with restrained gestures, distant resonances and subtle changes in texture. Instead of narrating a scene, sound can create a condition for attention — an environment in which the listener becomes conscious of their own presence.</p>
+   <div class="art-placeholder" style="background:linear-gradient(180deg,#b6c0bd,#d0d0c5 54%,#718078)"><span class="sun" style="right:46%;top:17%;width:62px;height:62px;opacity:.6"></span></div><div class="art-caption">Visual study / the observer before the horizon</div>
+  </div>
+  <aside><div class="side-note"><div class="kicker">Key concepts</div><p>Rückenfigur · the sublime · contemplation · threshold · the relationship between observer and landscape.</p></div><div class="side-note"><div class="kicker">Listening prompt</div><p>Create a soundscape that changes almost imperceptibly. How can duration and restraint make the listener more attentive?</p></div></aside>
+ </div>
+ <div class="soundlab"><div><div class="kicker">Sound lab / 05</div><h3>A place for contemplation</h3><p>A slow generative environment built around sustained tones, distant events and gradual transformations.</p></div><div class="lab-links"><a class="lab-link disabled" href="#"><span>Generative soundscape · coming soon</span><span>↗</span></a><a class="lab-link disabled" href="#"><span>Source code · coming soon</span><span>⌘</span></a><a class="lab-link disabled" href="#"><span>Process notes · coming soon</span><span>↗</span></a></div></div>
+ <div class="quiz" data-quiz="4"></div>
+</section>
+
+<section class="section references" id="publications">
+ <div class="references-grid">
+  <div><div class="section-no">03 / Further reading</div><h2>References<br>& directions.</h2><p class="section-intro">A starting bibliography for the historical and conceptual framework. The list can be expanded with sources specific to each lecture.</p></div>
+  <ol>
+   <li>Andrews, M. (1999). <em>Landscape and Western Art.</em> Oxford University Press.</li>
+   <li>Berleant, A. (1997). <em>Living in the Landscape: Toward an Aesthetics of Environment.</em> University Press of Kansas.</li>
+   <li>Clunas, C. (1997). <em>Pictures and Visuality in Early Modern China.</em> Princeton University Press.</li>
+   <li>Gombrich, E. H. (1960). <em>Art and Illusion: A Study in the Psychology of Pictorial Representation.</em> Phaidon.</li>
+   <li>Hearn, M. K. (2008). <em>How to Read Chinese Paintings.</em> Metropolitan Museum of Art.</li>
+   <li>Mitchell, W. J. T. (Ed.). (1994). <em>Landscape and Power.</em> University of Chicago Press.</li>
+   <li>Novak, B. (1980). <em>Nature and Culture: American Landscape and Painting, 1825–1875.</em> Oxford University Press.</li>
+   <li>Rosenblum, R. (1975). <em>Modern Painting and the Northern Romantic Tradition: Friedrich to Rothko.</em> Harper & Row.</li>
+   <li>Schama, S. (1995). <em>Landscape and Memory.</em> Alfred A. Knopf.</li>
+   <li>Wilton, A. (1987). <em>Turner and the Sublime.</em> British Museum Publications.</li>
+  </ol>
+ </div>
+</section>
+</main>
+<footer class="footer"><div>© EchoForma · Sounding Landscapes</div><div>Art history / Listening / Generative sound</div><a href="#home">Back to top ↑</a></footer>
+
+<script>
+const quizData = [
+ {title:"Landscape as an artistic genre",questions:[
+  {q:"What does it mean when landscape becomes an independent artistic genre?",a:["Nature is used only as a decorative background","The natural environment becomes a subject in its own right","Paintings stop including human figures","Artists abandon composition"],c:1,e:"Landscape becomes an autonomous subject rather than merely a setting for another story."},
+  {q:"Which element is fundamental to the construction of a landscape image?",a:["The choice of viewpoint","The use of gold leaf","The absence of colour","The size of the canvas alone"],c:0,e:"A viewpoint frames the world and determines the relationships between foreground, distance and horizon."},
+  {q:"Which visual quality could be translated into sonic density?",a:["The number of frames in a film","The amount and complexity of detail in an image","The physical size of the painting","The artist's signature"],c:1,e:"Dense visual information can inspire layered or complex sonic textures."},
+  {q:"Why is a sonic interpretation not necessarily a literal imitation?",a:["Because images cannot contain meaning","Because sound must always be abstract","Because it can translate relationships and atmosphere rather than depicted objects","Because natural sounds are not suitable for art"],c:2,e:"The goal is to interpret the image's structure and atmosphere, not simply reproduce what might be heard there."},
+  {q:"Which three spatial layers are useful for a first soundscape study?",a:["Past, present and future","Foreground, middle distance and background","Melody, harmony and rhythm","Light, shadow and colour"],c:1,e:"Foreground, middle distance and background provide a clear starting structure for sonic depth."}
+ ]},
+ {title:"The Renaissance landscape",questions:[
+  {q:"What is the main purpose of linear perspective?",a:["To flatten all forms","To create an illusion of spatial depth","To remove the horizon","To make colours brighter"],c:1,e:"Linear perspective organises space around a vanishing point and a consistent viewing position."},
+  {q:"How does atmospheric perspective usually suggest distance?",a:["Through sharper detail in the distance","Through stronger outlines","Through paler, cooler and less distinct forms","Through repeated geometric patterns"],c:2,e:"Atmospheric effects soften distant forms and reduce contrast."},
+  {q:"What role can a path or river play in a landscape composition?",a:["It can guide the viewer's eye through the scene","It always marks the edge of the painting","It removes the sense of depth","It replaces the horizon"],c:0,e:"Paths and rivers often act as visual guides, drawing the eye into the represented space."},
+  {q:"Which sonic technique can help suggest a distant sound source?",a:["Increasing every high frequency","Filtering and adding reverberation","Removing all decay","Making the sound completely dry and close"],c:1,e:"Filtering and reverberation can help create a perceptible sense of distance."},
+  {q:"What does the idea of a viewpoint connect in painting and sound?",a:["The physical dimensions of a work","The position from which a scene is seen or heard","The historical date of a work","The choice of artistic medium"],c:1,e:"Both visual and sonic works can imply a particular position for the observer or listener."}
+ ]},
+ {title:"Landscape in Chinese painting",questions:[
+  {q:"What does the term shanshui literally refer to?",a:["Flower and bird","Mountain and water","Ink and paper","Sky and earth"],c:1,e:"Shanshui combines the words for mountain and water."},
+  {q:"How can empty space function in Chinese landscape painting?",a:["As an active area suggesting mist, water or open atmosphere","As an unfinished mistake","As a frame around the painting","As a way to show perspective lines"],c:0,e:"Unpainted space can carry meaning and invite the viewer's imagination."},
+  {q:"What is distinctive about shifting viewpoints in many Chinese landscape paintings?",a:["They always follow one fixed vanishing point","They can allow the viewer to travel imaginatively through the scene","They remove all spatial relationships","They imitate photographic framing"],c:1,e:"Multiple or shifting viewpoints create an experience of moving through the landscape."},
+  {q:"Which sound approach might reflect the expressive role of emptiness?",a:["Constant maximum loudness","A dense wall of uninterrupted sound","Sparse events and meaningful silence","Rapid changes in every parameter"],c:2,e:"Silence and space can become active compositional elements."},
+  {q:"How are human figures often represented in relation to nature?",a:["Larger than mountains","As the only focus of the image","Small in relation to the surrounding landscape","Always placed at the centre"],c:2,e:"Small figures can emphasise the scale and vastness of the natural world."}
+ ]},
+ {title:"English Romanticism",questions:[
+  {q:"Which artist is especially associated with expressive treatments of light, sea and weather?",a:["J. M. W. Turner","Jan van Eyck","Raphael","Claude Monet"],c:0,e:"Turner explored light, atmosphere and powerful natural forces through increasingly expressive painting."},
+  {q:"What was a central subject of John Constable's landscape practice?",a:["The changing English sky and weather","Ancient Roman architecture","Idealised scenes of classical mythology","Urban industrial interiors"],c:0,e:"Constable closely observed clouds, weather and the atmosphere of the English countryside."},
+  {q:"What does the sublime often describe in Romantic art?",a:["A perfectly balanced decorative pattern","An encounter with something vast or overwhelming","A strict system of geometric perspective","A realistic portrait of everyday life"],c:1,e:"The sublime involves awe, intensity and sometimes fear before forces that exceed human scale."},
+  {q:"How might a storm be translated into a generative soundscape?",a:["By keeping every parameter constant","Through evolving density, noise and dynamic shifts","By using only silence","By removing all variation"],c:1,e:"Changing density, noise and intensity can suggest turbulence and unstable weather."},
+  {q:"Which group of artists is associated with the English Romantic landscape context of this course?",a:["Turner, Constable and Blake","Titian, Veronese and Tintoretto","Picasso, Braque and Gris","Mondrian, Malevich and Kandinsky"],c:0,e:"Turner, Constable and Blake offer distinct but related Romantic approaches to nature and imagination."}
+ ]},
+ {title:"Caspar David Friedrich",questions:[
+  {q:"What is a Rückenfigur?",a:["A figure seen from behind","A figure reflected in water","A distant mountain","A type of cloud formation"],c:0,e:"The Rückenfigur is a figure viewed from behind, often inviting the viewer to share their gaze."},
+  {q:"What role does the solitary figure often play in Friedrich's landscapes?",a:["It dominates the scene through physical action","It provides a point of identification for contemplation","It functions only as decoration","It removes the sense of scale"],c:1,e:"The figure can connect the viewer to the landscape and emphasise reflection and human scale."},
+  {q:"Which theme is strongly associated with Friedrich's landscapes?",a:["Industrial progress","Contemplation and the sublime","Scientific illustration alone","Urban social comedy"],c:1,e:"Friedrich's work often explores spirituality, the sublime and the limits of human knowledge."},
+  {q:"How might a soundscape evoke contemplation?",a:["Through constant abrupt changes","Through restrained gestures and gradual transformations","Through maximum rhythmic density","Through a continuous spoken explanation"],c:1,e:"Slow development and subtle sonic detail can encourage sustained attention."},
+  {q:"What can fog or a distant horizon symbolise in Friedrich's work?",a:["A purely decorative border","A threshold between what is visible and what remains unknown","A technical mistake","A fixed geometric measurement"],c:1,e:"These elements can suggest both revelation and concealment, opening the image to reflection."}
+ ]}
+];
+
+function renderQuizzes(){
+ document.querySelectorAll('.quiz').forEach((el)=>{
+  const idx=Number(el.dataset.quiz), data=quizData[idx];
+  el.innerHTML=`<div class="quiz-head"><h3>Knowledge check</h3><span class="quiz-count">5 QUESTIONS / THEME ${String(idx+1).padStart(2,'0')}</span></div><div class="question-area"></div><div class="quiz-feedback" aria-live="polite"></div><div class="quiz-controls"><button class="quiz-btn check" disabled>Check answer</button><button class="quiz-btn secondary next" style="display:none">Next question →</button><button class="quiz-btn secondary restart" style="display:none">Try again</button></div><div class="quiz-result" aria-live="polite"></div>`;
+  let current=0,score=0,selected=null,answered=false;
+  const area=el.querySelector('.question-area'),feedback=el.querySelector('.quiz-feedback'),check=el.querySelector('.check'),next=el.querySelector('.next'),restart=el.querySelector('.restart'),result=el.querySelector('.quiz-result'),count=el.querySelector('.quiz-count');
+  function show(){
+   selected=null;answered=false;feedback.textContent='';result.textContent='';check.disabled=true;check.style.display='';next.style.display='none';
+   count.textContent=`QUESTION ${current+1} / 5 · THEME ${String(idx+1).padStart(2,'0')}`;
+   const q=data.questions[current];
+   area.innerHTML=`<div class="question">${current+1}. ${q.q}</div><div class="answers">${q.a.map((a,i)=>`<button class="answer" data-answer="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('')}</div>`;
+   area.querySelectorAll('.answer').forEach(btn=>btn.addEventListener('click',()=>{
+    if(answered)return;selected=Number(btn.dataset.answer);
+    area.querySelectorAll('.answer').forEach(b=>b.classList.toggle('selected',b===btn));check.disabled=false;
+   }));
+  }
+  check.addEventListener('click',()=>{
+   if(selected===null||answered)return;answered=true;const q=data.questions[current];
+   area.querySelectorAll('.answer').forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');if(i===selected&&i!==q.c)b.classList.add('wrong')});
+   if(selected===q.c){score++;feedback.textContent='Correct. '+q.e}else{feedback.textContent='Not quite. '+q.e}
+   check.style.display='none';next.style.display='';
+   if(current===4)next.textContent='See result →';
+  });
+  next.addEventListener('click',()=>{
+   if(current<4){current++;show()}else{area.innerHTML='';feedback.textContent='';next.style.display='none';restart.style.display='';count.textContent='COMPLETED';result.textContent=`You scored ${score} out of 5. ${score===5?'Excellent work.':score>=3?'A good foundation — revisit the chapter to deepen your understanding.':'Return to the chapter and explore the ideas once more.'}`;}
+  });
+  restart.addEventListener('click',()=>{current=0;score=0;restart.style.display='none';show()});
+  show();
+ });
+}
+renderQuizzes();
+document.getElementById('menuToggle').addEventListener('click',()=>{const nav=document.getElementById('nav');const open=nav.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',String(open));});
+document.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
+window.addEventListener('scroll',()=>{const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;document.getElementById('progressBar').style.width=(max>0?d.scrollTop/max*100:0)+'%'});
+</script>
+</body>
+</html>
