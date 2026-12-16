@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d9ddd9">
+<meta name="description" content="Beyond the Visible Landscape — a research-based sound project exploring Romantic landscape painting through the works of Caspar David Friedrich and Sylvester Shchedrin.">
+<title>Beyond the Visible Landscape — Art & Sound Research</title>
+<style>
+:root{
+  --mist:#d9ddd9;--paper:#e9e9e3;--paper2:#f0eee7;--ink:#303b40;
+  --muted:#6f7a7c;--line:rgba(48,59,64,.2);--slate:#82969b;
+  --sage:#a9b8ad;--dusk:#b9a59b;--deep:#26353d;--serif:Georgia,"Times New Roman",serif;
+  --sans:"Helvetica Neue",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--slate);color:#fff}
+.site-header{height:76px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,5vw,76px);background:rgba(217,221,217,.93);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;font:600 19px var(--sans);letter-spacing:-.045em;white-space:nowrap}
+.brand-mark{display:block;width:43px;height:31px;flex:none}
+.nav a.active{color:var(--ink)}
+.nav a.active:after{content:"";display:block;height:1px;background:var(--slate);margin-top:5px}
+.nav{display:flex;gap:clamp(16px,2.7vw,38px);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.menu-toggle{display:none;border:0;background:none;color:var(--ink);font-size:22px}
+main{width:min(1240px,calc(100% - 48px));margin:auto}
+.hero{min-height:660px;padding:92px 0 62px;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(89,111,117,.25);border-radius:50%;pointer-events:none}
+.hero:before{width:390px;height:390px;right:5%;top:85px}
+.hero:after{width:270px;height:270px;right:9.8%;top:145px}
+.eyebrow,.index,.meta,.tag,.small-label{font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font:normal clamp(58px,10vw,138px)/.88 var(--serif);letter-spacing:-.065em;max-width:950px;margin:55px 0 42px;position:relative;z-index:1}
+.hero h1 em{font-weight:normal;color:#71868c}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:40px;position:relative;z-index:2}
+.hero-copy{font:18px/1.55 var(--serif);max-width:540px;margin:0}
+.hero-note{font:10px/1.7 var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);max-width:230px}
+.scroll{margin-top:42px;font:9px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.section{padding:105px 0;border-top:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-bottom:55px;align-items:end}
+.section-head h2{font:normal clamp(42px,6vw,76px)/.95 var(--serif);letter-spacing:-.05em;margin:16px 0 0}
+.section-head p{font:17px/1.55 var(--serif);max-width:470px;margin:0;color:#58666a}
+.intro-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:9%;align-items:start}
+.prose{font:17px/1.8 var(--serif);color:#455257}
+.prose p{margin:0 0 22px}
+.pullquote{font:italic clamp(25px,3vw,39px)/1.25 var(--serif);color:#667d82;border-left:1px solid var(--slate);padding:8px 0 8px 28px;margin:12px 0 34px}
+.keywords{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.keywords span{border:1px solid var(--line);border-radius:30px;padding:9px 13px;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.artist-section{background:var(--paper);margin:0 calc((min(1240px,100vw - 48px) - 100vw)/2);padding:100px max(24px,calc((100vw - 1240px)/2))}
+.artist-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.artist-visual{min-height:440px;position:relative;overflow:hidden;background:linear-gradient(160deg,#aebfc0 0%,#d6d8d1 43%,#788b8d 44%,#43545a 100%)}
+.artist-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(29,43,48,.5))}
+.artist-visual svg{position:absolute;inset:0;width:100%;height:100%}
+.artist-visual .visual-caption{position:absolute;left:24px;bottom:22px;color:#f0eee7;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.artist-copy h3{font:normal clamp(34px,4vw,54px)/1 var(--serif);margin:15px 0 25px;letter-spacing:-.04em}
+.artist-copy p{font:17px/1.75 var(--serif);color:#566267}
+.artist-copy .quote{font:italic 22px/1.4 var(--serif);color:#71868c;margin:28px 0}
+.shchedrin{background:#e5e0d6;margin:0 calc((min(1240px,100vw - 48px) - 100vw)/2);padding:100px max(24px,calc((100vw - 1240px)/2))}
+.shchedrin .artist-visual{background:linear-gradient(160deg,#d9c6a9 0%,#e6d9c2 38%,#8ca5a3 39%,#49646a 100%)}
+.comparison{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:54px}
+.compare-col{padding:30px 34px 32px 0}
+.compare-col+ .compare-col{border-left:1px solid var(--line);padding-left:34px}
+.compare-col h4{font:italic 28px var(--serif);margin:0 0 18px}
+.compare-col p{font:15px/1.7 var(--serif);color:#58666a;margin:0}
+.sound-section{background:var(--deep);color:#e5e8e2;margin:0 calc((min(1240px,100vw - 48px) - 100vw)/2);padding:105px max(24px,calc((100vw - 1240px)/2))}
+.sound-section .index,.sound-section .section-head p{color:#aab8b8}
+.sound-section .section-head h2{color:#e9e9e3}
+.sound-intro{font:18px/1.6 var(--serif);max-width:660px;color:#c4ceca;margin:-20px 0 48px}
+.sound-list{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sound-card{border:1px solid rgba(231,235,229,.23);padding:0 0 24px;min-width:0}
+.artwork{height:260px;position:relative;overflow:hidden;background:#778c91}
+.artwork:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(20,32,38,.5))}
+.artwork svg{width:100%;height:100%;display:block}
+.artwork-label{position:absolute;z-index:2;bottom:16px;left:19px;font:9px var(--mono);letter-spacing:.13em;color:#f1eee6;text-transform:uppercase}
+.card-body{padding:24px 24px 0}
+.card-top{display:flex;justify-content:space-between;gap:12px;color:#aab8b8;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.card-body h3{font:normal clamp(25px,3vw,35px)/1.05 var(--serif);margin:17px 0 12px;color:#f0eee7}
+.card-body p{font:15px/1.65 var(--serif);color:#c1cbc7;margin:0 0 18px;max-width:500px}
+.sound-concept{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#aab8b8;margin:18px 0}
+.audio-placeholder{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid rgba(231,235,229,.2);padding-top:17px;margin-top:18px}
+.audio-placeholder span{font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#aab8b8}
+.audio-placeholder a{font:10px var(--mono);border-bottom:1px solid #9aadae;padding-bottom:5px}
+.language-section{display:grid;grid-template-columns:.7fr 1.3fr;gap:8%;align-items:start}
+.language-list{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.language-item{border-top:1px solid var(--line);padding-top:16px}
+.language-item strong{display:block;font:italic 23px var(--serif);font-weight:normal;margin-bottom:9px}
+.language-item p{font:14px/1.65 var(--serif);color:#5d696d;margin:0}
+.references{background:var(--paper);margin:0 calc((min(1240px,100vw - 48px) - 100vw)/2);padding:90px max(24px,calc((100vw - 1240px)/2))}
+.reference-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.reference-grid h3{font:italic 27px var(--serif);font-weight:normal}
+.reference-grid ol{padding-left:18px;font:13px/1.8 var(--serif);color:#59666a}
+.reference-grid a{border-bottom:1px solid #9babad}
+.resource-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:28px;font:10px var(--mono);text-transform:uppercase;letter-spacing:.1em}
+footer{padding:34px 0 45px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:760px){
+ .site-header{height:68px}.menu-toggle{display:block}.nav{display:none;position:absolute;top:68px;left:0;right:0;padding:22px 24px 26px;background:var(--mist);border-bottom:1px solid var(--line);flex-direction:column;gap:20px}.nav.open{display:flex}
+ main{width:calc(100% - 40px)}.hero{min-height:610px;padding:75px 0 45px}.hero:before{width:230px;height:230px;right:-20px;top:120px}.hero:after{width:160px;height:160px;right:15px;top:155px}
+ .hero h1{font-size:clamp(54px,14vw,90px);margin:70px 0 35px}.hero-bottom{display:block}.hero-copy{font-size:17px}.hero-note{margin-top:25px}
+ .section{padding:72px 0}.section-head,.intro-grid,.artist-grid,.language-section{grid-template-columns:1fr;gap:25px}.section-head{margin-bottom:35px}.section-head p{font-size:16px}
+ .artist-section,.shchedrin,.sound-section,.references{padding:72px 20px;margin-left:-20px;margin-right:-20px}.artist-visual{min-height:300px;order:0}.artist-copy h3{font-size:42px}
+ .comparison{grid-template-columns:1fr}.compare-col{padding:24px 0}.compare-col+.compare-col{border-left:0;border-top:1px solid var(--line);padding:24px 0}
+ .sound-list{grid-template-columns:1fr}.artwork{height:230px}.language-list,.reference-grid{grid-template-columns:1fr}
+ footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="EchoForma home">
+    <svg class="brand-mark" viewBox="0 0 54 38" fill="none" aria-hidden="true">
+      <path d="M2 8C11 1 19 1 28 8s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 19C11 12 19 12 28 19s17 7 24 0" stroke="#e4a18b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 30C11 23 19 23 28 30s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+    </svg>
+    <span>EchoForma</span>
+  </a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+  <nav class="nav" id="site-nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="https://polinastolbova.github.io/echoforma/projects.html">Projects</a>
+    <a class="active" href="#top" aria-current="page">Research</a>
+    <a href="#references">Publications</a>
+  </nav>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="eyebrow">A research-based sound project · State Hermitage Museum</div>
+  <h1>Beyond the<br><em>Visible</em> Landscape</h1>
+  <div class="hero-bottom">
+    <p class="hero-copy">Caspar David Friedrich and the sound of Romantic nature. An exploration of landscape painting as a space for memory, contemplation and inner experience.</p>
+    <div class="hero-note">Four paintings<br>Four listening experiences<br>Two visions of Romantic nature</div>
+  </div>
+  <div class="scroll">↓ &nbsp; Scroll to explore</div>
+</section>
+
+<section class="section" id="context">
+  <div class="section-head"><div><div class="index">01 / Historical context</div><h2>Romanticism<br>and the landscape</h2></div><p>Nature in Romantic painting is more than a view of the external world. It becomes a language through which the artist explores the human condition.</p></div>
+  <div class="intro-grid">
+    <div class="prose">
+      <p>Romanticism emerged in European culture at the turn of the nineteenth century amid a profound sense of disillusionment with the ideals of the Enlightenment, the French Revolution and the upheavals of the Napoleonic era. In painting, literature and music, artists turned toward individual experience, emotional intensity and the search for an unattainable ideal.</p>
+      <p>The Romantic landscape reflects this tension between aspiration and reality. Nature could offer refuge from the present, evoke the sublime, or become a mirror of the artist’s inner life. Mountains, distant horizons, ruins and the sea were not simply motifs: they carried symbolic and emotional meaning.</p>
+      <p>For the Romantics, the act of looking was itself creative. A landscape could suggest infinity, solitude, spiritual freedom or the fragile relationship between the individual and the world.</p>
+    </div>
+    <div>
+      <div class="pullquote">“A landscape is not merely an image of nature. It can become a projection of our inner experience.”</div>
+      <div class="prose"><p>This project considers how these visual and emotional qualities might be translated into sound. Through four works by Caspar David Friedrich in the State Hermitage Museum, listening becomes another way of entering the painted landscape.</p></div>
+      <div class="keywords"><span>The sublime</span><span>Contemplation</span><span>Memory</span><span>Infinity</span><span>Solitude</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section artist-section" id="friedrich">
+  <div class="artist-grid">
+    <div class="artist-visual" role="img" aria-label="Abstract atmospheric interpretation of a Romantic mountain landscape">
+      <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <circle cx="500" cy="130" r="52" fill="#e2ded0" opacity=".8"/>
+        <path d="M0 355L150 205 250 315 390 120 570 335 700 220V500H0Z" fill="#657b80" opacity=".78"/>
+        <path d="M0 410L160 300 290 385 440 250 570 390 700 310V500H0Z" fill="#35494f"/>
+        <path d="M390 120L420 205 390 190 365 215Z" fill="#e3e3da" opacity=".8"/>
+        <path d="M0 330C150 300 240 350 370 320S570 295 700 340" fill="none" stroke="#d8ded8" stroke-width="2" opacity=".65"/>
+        <path d="M0 375C180 345 290 390 430 360S590 350 700 380" fill="none" stroke="#d8ded8" stroke-width="1" opacity=".5"/>
+      </svg><div class="visual-caption">Atmosphere / Distance / The sublime</div>
+    </div>
+    <div class="artist-copy"><div class="index">02 / German Romanticism</div><h3>Caspar David<br>Friedrich</h3>
+      <p>For Friedrich, the relationship between humanity and nature became a central artistic problem. His landscapes often place the viewer before an immense, seemingly silent world. Human figures appear as contemplative witnesses rather than active protagonists.</p>
+      <p>His compositions frequently distinguish a sharply defined foreground from a distant, luminous expanse. The contrast between darkness and light, detail and abstraction, creates a passage from the familiar toward the unknown.</p>
+      <p>Mist, muted blue-grey tones and atmospheric light give his paintings a sense of suspension. The landscape seems to exist beyond ordinary time, while the viewer is invited to contemplate what cannot be fully grasped.</p>
+      <div class="quote">“The artist should not only paint what he sees before him, but also what he sees within him.”</div>
+      <div class="meta">Artist / 1774–1840 / Germany</div>
+    </div>
+  </div>
+</section>
+
+<section class="section shchedrin" id="shchedrin">
+  <div class="artist-grid">
+    <div class="artist-copy"><div class="index">03 / Russian Romanticism</div><h3>Sylvester<br>Shchedrin</h3>
+      <p>In the landscapes of Sylvester Shchedrin, nature is often experienced through light, movement and the rhythms of everyday life. His views of Naples, Sorrento and the surrounding coast reveal a more immediate and sensuous relationship with the natural world.</p>
+      <p>Sea harbours, terraces, boats and shaded rocks are brought together through delicate changes of colour. Reflections on the water, transparent light and lively brushwork create an impression of openness and harmony.</p>
+      <p>In his later works, however, this serenity gives way to twilight, solitude and more dramatic contrasts. Nature remains changeable: it can be welcoming and luminous, but also introspective and mysterious.</p>
+      <div class="meta">Artist / 1791–1830 / Russia</div>
+    </div>
+    <div class="artist-visual" role="img" aria-label="Abstract interpretation of a sunlit Mediterranean harbour">
+      <svg viewBox="0 0 700 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="shchedrinSky" x2="0" y2="1"><stop stop-color="#d7b994"/><stop offset=".55" stop-color="#e8d8bd"/><stop offset="1" stop-color="#91aaa5"/></linearGradient><linearGradient id="shchedrinSea" x2="0" y2="1"><stop stop-color="#72918f"/><stop offset="1" stop-color="#385b62"/></linearGradient></defs>
+        <rect width="700" height="500" fill="url(#shchedrinSky)"/><circle cx="505" cy="115" r="57" fill="#f5e4c4" opacity=".86"/>
+        <path d="M0 250Q100 220 205 246T430 235T700 215V500H0Z" fill="url(#shchedrinSea)"/>
+        <path d="M0 250L0 170 95 120 175 155 230 238Z" fill="#a88f76"/><path d="M700 228L620 155 555 170 500 245Z" fill="#b9a187"/>
+        <path d="M0 278Q130 258 260 279T520 268T700 260" fill="none" stroke="#e6d4b5" stroke-width="5" opacity=".65"/>
+        <path d="M30 330Q180 305 330 332T680 320M0 390Q150 368 310 393T700 380" fill="none" stroke="#c6d0c3" stroke-width="3" opacity=".55"/>
+        <path d="M260 255L260 190L320 255Z" fill="#e6dfcc"/><path d="M260 190L260 255" stroke="#43565a" stroke-width="4"/><path d="M250 259L330 259" stroke="#354c52" stroke-width="5"/>
+        <path d="M85 210Q130 193 170 211" fill="none" stroke="#f0dfc2" stroke-width="3" opacity=".7"/>
+      </svg><div class="visual-caption">Light / Water / Everyday life</div>
+    </div>
+  </div>
+  <div class="comparison">
+    <div class="compare-col"><h4>Friedrich</h4><p>Nature as an encounter with the sublime: distance, silence, spiritual longing and the limits of human perception.</p></div>
+    <div class="compare-col"><h4>Shchedrin</h4><p>Nature as a living environment: light, movement, human presence and the poetry of everyday experience.</p></div>
+  </div>
+</section>
+
+<section class="section" id="comparison">
+  <div class="section-head"><div><div class="index">04 / Comparative study</div><h2>Two ways of<br>seeing nature</h2></div><p>Both artists explore the emotional potential of landscape, yet their works suggest different forms of encounter with the natural world.</p></div>
+  <div class="language-section">
+    <div class="prose"><p>Friedrich’s landscapes often lead the viewer away from the immediate and familiar. Their dramatic scale and carefully structured depth create a sense of distance, inviting introspection.</p><p>Shchedrin, by contrast, frequently discovers poetic intensity in the visible and everyday: a harbour, a shaded terrace, the changing surface of the sea. His landscapes encourage attentive observation of the world as it is experienced.</p></div>
+    <div class="language-list">
+      <div class="language-item"><strong>Space</strong><p>Friedrich: vast, distant, almost unreachable. Shchedrin: open, inhabited and atmospheric.</p></div>
+      <div class="language-item"><strong>Light</strong><p>Friedrich: diffused, restrained, often mysterious. Shchedrin: changing, reflective and sensory.</p></div>
+      <div class="language-item"><strong>Human presence</strong><p>Friedrich: the solitary contemplator. Shchedrin: figures integrated into everyday life.</p></div>
+      <div class="language-item"><strong>Emotional tone</strong><p>Friedrich: longing and the sublime. Shchedrin: harmony, intimacy and, at times, melancholy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section sound-section" id="sound">
+  <div class="section-head"><div><div class="index">05 / Listening experience</div><h2>Four landscapes.<br>Four soundscapes.</h2></div><p>Caspar David Friedrich · Selected works from the State Hermitage Museum</p></div>
+  <p class="sound-intro">Each soundscape is conceived as an interpretation of the painting’s atmosphere, spatial structure and emotional character. Audio links will be added when the compositions are ready.</p>
+  <div class="sound-list">
+    <article class="sound-card">
+      <div class="artwork" style="background:linear-gradient(180deg,#7f9094,#c0c4bd 58%,#34454c)">
+        <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="390" cy="82" r="39" fill="#e4dfc9"/><path d="M0 155Q140 140 270 160T600 150V260H0Z" fill="#42575d"/><path d="M0 178Q150 160 300 182T600 172M0 205Q160 190 310 210T600 200M0 230Q140 216 300 235T600 225" fill="none" stroke="#c6c9bf" stroke-width="2" opacity=".55"/><path d="M0 140Q100 128 205 142" stroke="#e4dfc9" fill="none" opacity=".5"/></svg>
+        <div class="artwork-label">01 / Moonlight</div>
+      </div>
+      <div class="card-body"><div class="card-top"><span>1821 · Seascape</span><span>Hermitage</span></div><h3>Moonrise over the Sea</h3><p>A quiet scene of figures contemplating the moonlit horizon. The water reflects the night sky, joining human presence with the immensity of the cosmos.</p><div class="sound-concept">Stillness / Infinity / Reflection</div><div class="audio-placeholder"><span>Audio composition — coming soon</span><a href="https://www.hermitagemuseum.org/digital-collection/31447?lng=ru" target="_blank" rel="noopener">Museum collection ↗</a></div></div>
+    </article>
+    <article class="sound-card">
+      <div class="artwork" style="background:linear-gradient(180deg,#9b716d,#c18e78 50%,#35434a)">
+        <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="brothersDusk" x2="0" y2="1"><stop stop-color="#8d777b"/><stop offset=".48" stop-color="#d69a80"/><stop offset="1" stop-color="#39464b"/></linearGradient></defs><rect width="600" height="260" fill="url(#brothersDusk)"/><circle cx="315" cy="112" r="76" fill="#efc4a0" opacity=".23"/><path d="M0 142Q95 115 190 139T390 130T600 122V260H0Z" fill="#66575a" opacity=".72"/><path d="M0 177Q120 158 250 177T600 162V260H0Z" fill="#303d43"/><path d="M0 194Q150 180 300 197T600 184" stroke="#e1ae91" stroke-width="2" opacity=".6" fill="none"/><path d="M0 220Q140 207 280 224T600 212" stroke="#b77e72" stroke-width="1.5" opacity=".6" fill="none"/><path d="M246 183V129M246 129L230 151M246 129L263 151M360 183V137M360 137L345 157M360 137L376 157" stroke="#202e34" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M220 185Q245 176 270 185M335 185Q360 176 385 185" stroke="#202e34" stroke-width="5" fill="none"/></svg>
+        <div class="artwork-label">02 / Dusk</div>
+      </div>
+      <div class="card-body"><div class="card-top"><span>c. 1835 · Evening</span><span>Hermitage</span></div><h3>Sunset (The Brothers)</h3><p>Two figures pause before a dramatic evening sky. The low horizon and dark silhouettes intensify the sense of solitude and transition.</p><div class="sound-concept">Tension / Transition / Solitude</div><div class="audio-placeholder"><span>Audio composition — coming soon</span><span>Museum reference to be added</span></div></div>
+    </article>
+    <article class="sound-card">
+      <div class="artwork" style="background:linear-gradient(180deg,#c4c9c0,#a6b5ad 52%,#566d6c)">
+        <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 210L115 80 190 160 300 35 420 175 510 80 600 180V260H0Z" fill="#738985"/><path d="M300 35L330 105 300 90 277 112Z" fill="#e8e7dc"/><path d="M0 225Q140 190 270 215T600 205V260H0Z" fill="#d2d7cd" opacity=".65"/><path d="M0 175Q200 150 390 178T600 165" stroke="#e6e8df" stroke-width="2" fill="none" opacity=".7"/></svg>
+        <div class="artwork-label">03 / Morning mist</div>
+      </div>
+      <div class="card-body"><div class="card-top"><span>before 1823 · Mountain landscape</span><span>Hermitage</span></div><h3>Morning in the Mountains</h3><p>Distant peaks emerge through greenish mist and a pale sky. The contrast between the foreground and the far mountains opens an almost weightless space.</p><div class="sound-concept">Height / Distance / Transcendence</div><div class="audio-placeholder"><span>Audio composition — coming soon</span><a href="https://www.hermitagemuseum.org/digital-collection/35746?lng=ru" target="_blank" rel="noopener">Museum collection ↗</a></div></div>
+    </article>
+    <article class="sound-card">
+      <div class="artwork" style="background:linear-gradient(180deg,#aeb9b5,#82969a 55%,#46585d)">
+        <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="giantSky" x2="0" y2="1"><stop stop-color="#aebbb7"/><stop offset="1" stop-color="#d7d8cb"/></linearGradient></defs><rect width="600" height="260" fill="url(#giantSky)"/><path d="M0 190L75 112 130 150 235 45 325 155 415 72 510 160 600 105V260H0Z" fill="#91a39e" opacity=".8"/><path d="M90 260L235 45 325 155 415 72 510 160 600 130V260Z" fill="#647d7c"/><path d="M235 45L266 112 235 96 209 121Z" fill="#e5e5d9"/><path d="M415 72L442 128 415 112 391 139Z" fill="#dfe2d8"/><path d="M0 215Q120 185 245 211T480 202T600 195V260H0Z" fill="#435c61" opacity=".78"/><path d="M0 168Q150 146 290 168T600 153M0 188Q155 168 300 189T600 176" fill="none" stroke="#e7e8df" stroke-width="2" opacity=".55"/><path d="M0 235Q160 219 320 239T600 225" fill="none" stroke="#c9d2c8" stroke-width="2" opacity=".45"/></svg>
+        <div class="artwork-label">04 / The distant mountains</div>
+      </div>
+      <div class="card-body"><div class="card-top"><span>1835 · Mountain landscape</span><span>Hermitage</span></div><h3>The Giant Mountains</h3><p>A monumental mountain landscape shaped by distance and memory. Its scale suggests the enduring presence of nature beyond the limits of individual experience.</p><div class="sound-concept">Memory / Scale / Eternity</div><div class="audio-placeholder"><span>Audio composition — coming soon</span><a href="https://www.hermitagemuseum.org/digital-collection/31447?lng=ru" target="_blank" rel="noopener">Museum collection ↗</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="method">
+  <div class="section-head"><div><div class="index">06 / Method</div><h2>From image<br>to sound</h2></div><p>The sound design follows the visual logic of the paintings rather than attempting to reproduce literal scenes.</p></div>
+  <div class="language-list">
+    <div class="language-item"><strong>Depth becomes space</strong><p>Foreground, middle distance and horizon can be translated into layers with different degrees of presence and reverberation.</p></div>
+    <div class="language-item"><strong>Light becomes texture</strong><p>Changes in brightness and colour suggest shifts in spectral density, softness and sonic focus.</p></div>
+    <div class="language-item"><strong>Atmosphere becomes duration</strong><p>Mist, dusk and stillness invite slow development, sustained tones and moments of near-silence.</p></div>
+    <div class="language-item"><strong>Contemplation becomes listening</strong><p>The listener is invited to remain with the sound, allowing details to emerge gradually rather than following a fixed narrative.</p></div>
+  </div>
+</section>
+
+<section class="section references" id="references">
+  <div class="section-head"><div><div class="index">07 / Research archive</div><h2>Sources &<br>further reading</h2></div><p>The project is based on an art-historical study of Romantic landscape painting and the creative methods of Friedrich and Shchedrin.</p></div>
+  <div class="reference-grid">
+    <div><h3>Selected bibliography</h3><ol>
+      <li><em>Caspar David Friedrich and the Romantic Painting of His Time.</em> State Hermitage Museum, 1974.</li>
+      <li><em>Problems of Romanticism.</em> Collection of essays, vol. 2. Moscow: Iskusstvo, 1971.</li>
+      <li>Omelyanenko, M. V. <em>Early German Romanticism and the European Artistic Heritage of the 15th–17th Centuries.</em> St Petersburg, 2005.</li>
+      <li>Tarasov, Yu. A. <em>From the History of German Romanticism: Caspar David Friedrich and Philipp Otto Runge.</em> St Petersburg University Press, 2006.</li>
+      <li>Fedоров-Давыдов, A. A. <em>Sylvester Shchedrin, 1791–1830.</em> Moscow–Leningrad: Iskusstvo, 1946.</li>
+      <li>Manin, V. S. <em>Russian Landscape Painting, Late 18th–19th Century.</em> Aurora, 2012.</li>
+    </ol></div>
+    <div><h3>Museum & project resources</h3><p class="prose">The four Friedrich works are presented as a focused selection from the European art collection of the State Hermitage Museum. Additional sound materials and project documentation will be published here as they become available.</p>
+      <div class="resource-links"><a href="https://www.hermitagemuseum.org/" target="_blank" rel="noopener">State Hermitage Museum ↗</a><a href="#" aria-label="YouTube link placeholder">YouTube — coming soon</a><a href="#" aria-label="GitHub link placeholder">GitHub — coming soon</a></div>
+    </div>
+  </div>
+</section>
+<footer><span>Beyond the Visible Landscape</span><span>Art / Sound / Research</span><span>© <span id="year"></span></span></footer>
+</main>
+<script>
+const menuButton=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');});
+nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}));
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
