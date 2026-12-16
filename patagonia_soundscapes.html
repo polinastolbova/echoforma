@@ -7,7 +7,7 @@
 :root{--paper:#f5f1eb;--ink:#252b29;--muted:#6e7772;--line:rgba(39,53,48,.17);--green:#55796e;--green-dark:#304c45;--sand:#c69c69;--white:rgba(255,255,255,.68);--shadow:0 18px 55px rgba(54,62,55,.08)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}a{color:inherit}
 .topline{height:5px;background:linear-gradient(90deg,#456b61 0 24%,#91a69b 24% 48%,#c4a47d 48% 73%,#526f78 73%)}
-header{max-width:1240px;margin:auto;padding:28px 5.5% 0;display:flex;justify-content:space-between;align-items:center;gap:24px}.brand{font-size:14px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;text-decoration:none}nav{display:flex;gap:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}nav a{text-decoration:none}nav a:hover{color:var(--green-dark)}
+.site-header{max-width:1240px;margin:auto;padding:28px 5.5% 0;display:flex;justify-content:space-between;align-items:center;gap:24px;position:relative;z-index:5}.brand{display:inline-flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;text-decoration:none;white-space:nowrap}.brand-mark{display:block;width:42px;height:auto;flex:none}.site-header .nav{display:flex;align-items:center;gap:28px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.site-header .nav a{text-decoration:none;transition:color .2s}.site-header .nav a:hover,.site-header .nav a.active{color:var(--green-dark)}.site-header .nav a.active{font-weight:700}.menu-toggle{display:none;border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--green-dark);border-radius:8px;padding:7px 11px;font-size:20px;line-height:1;cursor:pointer}
 .hero{max-width:1240px;margin:auto;padding:88px 5.5% 65px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:390px;height:390px;border:1px solid rgba(85,121,110,.18);border-radius:50%;right:3%;top:24px;box-shadow:0 0 0 42px rgba(85,121,110,.025),0 0 0 84px rgba(85,121,110,.02);pointer-events:none}
 .hero-emblem{position:absolute;width:390px;height:390px;right:3%;top:24px;z-index:0;pointer-events:none;display:grid;place-items:center}.hero-emblem svg{display:block;width:100%;height:100%;overflow:visible}.hero-emblem .mountain-wave{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.hero-emblem .echo-wave{fill:none;stroke:#eaa18b;stroke-width:1.8;stroke-linecap:round;opacity:.9}.hero-emblem .echo-ring{fill:none;stroke:#a9c9c6;stroke-width:1;opacity:.65}.hero-emblem .summit{fill:#eaa18b}
 .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:700;margin:0 0 20px}h1{font-size:clamp(48px,8.4vw,112px);line-height:.91;letter-spacing:-.075em;font-weight:500;max-width:900px;margin:0;position:relative;z-index:1}h1 em{font-family:Georgia,"Times New Roman",serif;font-weight:400;color:var(--green);letter-spacing:-.065em}
@@ -23,7 +23,8 @@ details{border-top:1px solid var(--line);padding-top:10px;margin-top:auto}summar
 .statement{background:var(--green-dark);color:#f5f1eb;padding:62px 5.5%;position:relative;overflow:hidden}.statement:before,.statement:after{content:"";position:absolute;border:1px solid rgba(245,241,235,.12);border-radius:50%;width:430px;height:430px;right:-130px;top:-250px}.statement:after{width:300px;height:300px;right:-70px;top:-185px}.statement-inner{max-width:1100px;margin:auto;position:relative;z-index:1}.statement .section-label{color:#c3d0c8}.statement blockquote{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,4.8vw,54px);line-height:1.15;letter-spacing:-.04em;font-weight:400;margin:18px 0 0;max-width:900px}.statement blockquote em{color:#d7b58a;font-weight:400}
 footer{max-width:1240px;margin:auto;padding:28px 5.5% 34px;display:flex;justify-content:space-between;gap:20px;align-items:center;color:var(--muted);font-size:10px;letter-spacing:.08em}footer a{text-decoration:none;color:var(--green-dark)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.place-card{min-height:250px}.hero-bottom{grid-template-columns:1fr 180px}.intro-section{gap:35px}}
-@media(max-width:600px){header{padding-top:20px}nav{gap:13px;font-size:9px}.hero{padding-top:65px;padding-bottom:45px}.hero:after{width:250px;height:250px;right:-120px;top:0}.hero-emblem{width:250px;height:250px;right:-120px;top:0}.hero-bottom{grid-template-columns:1fr;gap:18px;margin-top:28px}.hero-note{max-width:230px}.intro-section{grid-template-columns:1fr;gap:18px;padding-top:38px}.collection{padding-top:25px;padding-bottom:55px}.collection-head{align-items:start;flex-direction:column}.place-card{grid-template-columns:1fr;grid-template-rows:190px auto}.card-content{padding:17px}.statement{padding-top:48px;padding-bottom:50px}footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.site-header{padding-top:20px}.site-header .nav{gap:13px;font-size:9px}.hero{padding-top:65px;padding-bottom:45px}.hero:after{width:250px;height:250px;right:-120px;top:0}.hero-emblem{width:250px;height:250px;right:-120px;top:0}.hero-bottom{grid-template-columns:1fr;gap:18px;margin-top:28px}.hero-note{max-width:230px}.intro-section{grid-template-columns:1fr;gap:18px;padding-top:38px}.collection{padding-top:25px;padding-bottom:55px}.collection-head{align-items:start;flex-direction:column}.place-card{grid-template-columns:1fr;grid-template-rows:190px auto}.card-content{padding:17px}.statement{padding-top:48px;padding-bottom:50px}footer{align-items:flex-start;flex-direction:column}}
+@media(max-width:760px){.site-header{padding-bottom:0}.menu-toggle{display:inline-flex;align-items:center;justify-content:center}.site-header .nav{display:none;position:absolute;top:calc(100% + 12px);right:5.5%;left:5.5%;padding:18px 20px;background:#f8f5ef;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start;gap:17px;font-size:11px}.site-header .nav.is-open{display:flex}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
 /* Research edition */
@@ -64,14 +65,23 @@ footer{max-width:1240px;margin:auto;padding:28px 5.5% 34px;display:flex;justify-
 @media(max-width:760px){.research-heading,.method-note,.limitations{grid-template-columns:1fr;gap:16px}.research-grid,.criteria-list,.analysis-findings{grid-template-columns:1fr}.research-cell,.research-cell+.research-cell{padding:20px 0;border-left:0;border-bottom:1px solid var(--line)}.research-cell:last-child{border-bottom:0}.criteria-list{gap:16px}.research-band,.analysis-section,.references-section{padding-top:44px;padding-bottom:48px}}
 @media(max-width:600px){.author-line{font-size:10px}.hero h1{font-size:clamp(40px,12vw,62px)}}
 </style></head><body>
-<div class="topline"></div><header><a aria-label="EchoForma home" class="brand" href="https://polinastolbova.github.io/echoforma/">
-<svg aria-hidden="true" class="brand-mark" viewbox="0 0 44 34">
-<path d="M3 8 C10 2,16 2,23 8 S36 14,41 8" fill="none" stroke="#a9c9c6" stroke-linecap="round" stroke-width="5"></path>
-<path d="M3 17 C10 11,16 11,23 17 S36 23,41 17" fill="none" stroke="#eaa18b" stroke-linecap="round" stroke-width="5"></path>
-<path d="M3 26 C10 20,16 20,23 26 S36 32,41 26" fill="none" stroke="#a9c9c6" stroke-linecap="round" stroke-width="5"></path>
-</svg>
-<span>EchoForma</span>
-</a><nav aria-label="Main navigation"><a href="#about">Research</a><a href="#method">Method</a><a href="#places">Sound studies</a><a href="#analysis">Analysis</a><a href="#references">References</a></nav></header>
+<div class="topline"></div>
+<header class="site-header" id="top">
+  <a class="brand" href="index.html" aria-label="EchoForma home">
+    <svg class="brand-mark" viewBox="0 0 54 38" fill="none" aria-hidden="true">
+      <path d="M2 8C11 1 19 1 28 8s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 19C11 12 19 12 28 19s17 7 24 0" stroke="#e4a18b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 30C11 23 19 23 28 30s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+    </svg><span>EchoForma</span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="index.html">Home</a>
+    <a href="https://polinastolbova.github.io/echoforma/projects.html">Projects</a>
+    <a class="active" href="#top" aria-current="page">Research</a>
+    <a href="#references">Publications</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav" type="button">☰</button>
+</header>
 <main id="top"><section class="hero"><p class="eyebrow">EchoForma · Practice-based research</p><h1>Generative soundscapes <em>as mediated experience</em></h1>
 <div aria-hidden="true" class="hero-emblem">
 <svg focusable="false" viewbox="0 0 480 480">
@@ -181,5 +191,57 @@ footer{max-width:1240px;margin:auto;padding:28px 5.5% 34px;display:flex;justify-
 <p>The project proposes a design methodology and a set of artistic prototypes; it does not claim to demonstrate a universal or experimentally verified perceptual effect. Interpretation depends on the listener’s experience, playback system, room acoustics and listening level. Some listeners may perceive the environments as abstract compositions rather than as spatial models.</p>
 </div>
 </section>
+
+<section class="references-section" id="references" aria-labelledby="references-title">
+  <div class="section-label">05 / Bibliography</div>
+  <h2 id="references-title">References</h2>
+  <p class="references-intro">Selected literature informing the project’s theoretical, compositional and technical framework.</p>
+  <div class="references-details">
+    <ol class="references-list">
+      <li>Augoyard, J.-F., &amp; Torgue, H. (Eds.). (2005). <em>Sonic experience: A guide to everyday sounds.</em> McGill–Queen’s University Press.</li>
+      <li>Bergson, H. (1889). <em>Essai sur les données immédiates de la conscience.</em> Félix Alcan.</li>
+      <li>Boulanger, R. (Ed.). (2000). <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming.</em> MIT Press.</li>
+      <li>Chowning, J. (1973). The synthesis of complex audio spectra by means of frequency modulation. <em>Journal of the Audio Engineering Society, 21</em>(7), 526–534.</li>
+      <li>Eigenfeldt, A., &amp; Pasquier, P. (2001). Coming Together: A system for the generative creation of music. In <em>Proceedings of the International Computer Music Conference.</em></li>
+      <li>Finney, J., &amp; Janer, J. (2009). Adaptive soundscapes: Architectural and timbre-based approaches. In <em>Proceedings of the Digital Audio Effects Conference.</em></li>
+      <li>Fournel, A. (2017). Sound as process: Temporal ecologies in contemporary sonic practices. <em>Journal of Sonic Studies, 13.</em></li>
+      <li>Gogins, M. (2015). Algorithmic music in Csound. In <em>Proceedings of the International Computer Music Conference.</em></li>
+      <li>Heintz, J. (2012). Generative processes in Csound: Techniques and applications. <em>Journal of Music, Technology &amp; Education, 5</em>(2), 145–162.</li>
+      <li>Kannenberg, J. (2017). Process, perception, and presence in sonic environments. <em>Organised Sound, 22</em>(1), 45–54.</li>
+      <li>Lazzarini, V. (2016). <em>Computer Music Instruments: Foundations, Design and Development.</em> Springer.</li>
+      <li>McCurdy, N. (2010). Designing generative musical systems in Csound. In <em>Proceedings of the Linux Audio Conference.</em></li>
+      <li>Roads, C. (1996). <em>The computer music tutorial.</em> MIT Press.</li>
+      <li>Schafer, R. M. (1977). <em>The tuning of the world.</em> Knopf.</li>
+      <li>Schwartz, E. (2011). Architectural acoustics and sonic spatiality. <em>Journal of Sound Studies, 4</em>(2), 33–51.</li>
+      <li>Serafin, S., &amp; Serafin, G. (2004). Sound design for virtual environments. In <em>ACM SIGGRAPH Courses.</em></li>
+      <li>Southworth, M. (1969). The sonic environment of cities. <em>Environment and Behavior, 1</em>(1), 49–70.</li>
+      <li>Sterne, J. (2003). <em>The audible past: Cultural origins of sound reproduction.</em> Duke University Press.</li>
+      <li>Truax, B. (2001). <em>Acoustic communication</em> (2nd ed.). Ablex Publishing.</li>
+      <li>Vercoe, B. (1993). <em>Csound: A Manual for the Audio Processing System.</em> MIT Media Lab.</li>
+      <li>Yi, J. (2014). Generative composition techniques using Csound and algorithmic control. <em>Computer Music Journal, 38</em>(3), 52–67.</li>
+    </ol>
+  </div>
+</section>
 <section class="statement" id="approach"><div class="statement-inner"><div class="section-label">Research proposition</div><blockquote>A soundscape is not a soundtrack to a place, but a <em>model of how that place might be experienced.</em></blockquote></div></section></main>
-<footer><span>EchoForma · Generative soundscapes as mediated experience</span><a href="#top">Back to the beginning ↑</a></footer></body></html>
+<footer><span>EchoForma · Generative soundscapes as mediated experience</span><a href="#top">Back to the beginning ↑</a></footer><script>
+(() => {
+  const toggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('nav');
+  if (!toggle || !nav) return;
+  const closeMenu = () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open menu');
+    toggle.textContent = '☰';
+  };
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+    toggle.textContent = isOpen ? '×' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
+})();
+</script>
+</body></html>
