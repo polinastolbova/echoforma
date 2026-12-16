@@ -159,6 +159,60 @@ body > * { position:relative; z-index:1; }
 .visual-caption span { font-size:10px; }
 @media (max-width:600px) { .main-nav a { font-size:9px; } .track-description { font-size:14px; } }
 
+
+/* Research publication and project documentation */
+.main-nav { flex-wrap:wrap; justify-content:flex-end; row-gap:8px; }
+.main-nav a { white-space:nowrap; }
+.publication-card,.documentation-copy,.signal-panel,.research-note {
+  border:1px solid rgba(238,233,223,.13);
+  background:linear-gradient(135deg,rgba(28,34,33,.96),rgba(17,21,21,.96));
+}
+.publication-card { padding:clamp(24px,4vw,46px); }
+.publication-meta { display:flex; flex-wrap:wrap; gap:9px 22px; color:var(--mint); font-size:9px; letter-spacing:.15em; text-transform:uppercase; }
+.publication-card h3 { max-width:900px; margin:24px 0 10px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(27px,4vw,43px); font-weight:400; line-height:1.15; letter-spacing:-.035em; }
+.publication-authors { color:var(--coral); font-size:12px; }
+.publication-summary { max-width:850px; color:#c0c2ba; font-size:14px; line-height:1.8; }
+.publication-facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin-top:30px; padding-top:22px; border-top:1px solid var(--line); }
+.publication-facts div { display:grid; gap:6px; }
+.fact-label,.note-index { color:var(--amber); font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
+.publication-facts strong { font-size:12px; font-weight:500; }
+.publication-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; }
+.resource-link { display:inline-flex; align-items:center; gap:18px; padding:13px 17px; border:1px solid rgba(169,201,198,.35); color:var(--text); text-decoration:none; font-size:10px; letter-spacing:.12em; text-transform:uppercase; transition:background .2s ease,border-color .2s ease; }
+.resource-link:hover { background:rgba(169,201,198,.09); border-color:var(--mint); }
+.resource-link span { color:var(--mint); font-size:14px; }
+.primary-link { background:rgba(169,201,198,.1); border-color:rgba(169,201,198,.55); }
+.research-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; margin-top:18px; background:var(--line); border:1px solid var(--line); }
+.research-note { padding:25px; }
+.research-note h3,.documentation-copy h3 { margin:18px 0 10px; font-family:Georgia,"Times New Roman",serif; font-size:23px; font-weight:400; line-height:1.2; }
+.research-note p,.research-note li,.documentation-copy p { color:var(--muted); font-size:12px; line-height:1.8; }
+.research-note ul { padding-left:17px; }
+.research-note li+li { margin-top:7px; }
+.research-caveat { margin:18px 0 0; color:#8f9992; font-size:11px; line-height:1.8; }
+.documentation-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,.9fr); gap:18px; align-items:stretch; }
+.documentation-copy { padding:clamp(24px,4vw,42px); }
+.documentation-copy .resource-link { margin-top:18px; }
+.signal-panel { padding:26px; }
+.signal-row { display:flex; align-items:center; gap:15px; padding:12px 0; }
+.signal-number { display:grid; place-items:center; width:30px; height:30px; flex:none; border:1px solid rgba(169,201,198,.35); border-radius:50%; color:var(--mint); font-size:10px; }
+.signal-row strong,.signal-row small { display:block; }
+.signal-row strong { font-family:Georgia,"Times New Roman",serif; font-size:17px; font-weight:400; }
+.signal-row small { margin-top:2px; color:var(--muted); font-size:10px; }
+.signal-arrow { padding-left:45px; color:var(--coral); font-size:10px; letter-spacing:.08em; }
+.signal-divider { height:1px; margin:13px 0; background:var(--line); }
+.visual-row .signal-number { color:var(--coral); border-color:rgba(234,161,139,.4); }
+.control-row .signal-number { color:var(--amber); border-color:rgba(215,173,103,.4); }
+@media (max-width:900px) {
+  .research-grid { grid-template-columns:1fr; }
+  .documentation-layout { grid-template-columns:1fr; }
+}
+@media (max-width:700px) {
+  .main-nav { gap:10px 14px; }
+  .main-nav a { font-size:9px; }
+  .publication-facts { grid-template-columns:1fr; gap:13px; }
+  .publication-actions { flex-direction:column; align-items:stretch; }
+  .resource-link { justify-content:space-between; }
+}
+
 </style>
 </head>
 <body>
@@ -177,7 +231,7 @@ body > * { position:relative; z-index:1; }
     <span>EchoForma</span>
   </a>
   <nav class="main-nav" aria-label="Main navigation">
-    <a href="#about">About</a><a href="#soundscapes">Soundscapes</a><a href="#approach">Approach</a>
+    <a href="#about">About</a><a href="#soundscapes">Soundscapes</a><a href="#approach">Approach</a><a href="#publication">Publication</a><a href="#documentation">Documentation</a>
   </nav>
 </header>
 
@@ -222,7 +276,7 @@ body > * { position:relative; z-index:1; }
 
       <article class="track-card">
         <div class="track-art">
-          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Electromagnetic waves and theremin gesture" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#bg)"/><rect width="300" height="210" fill="url(#grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="wave" d="M0 95 C35 95 35 25 70 25 S105 165 140 165 S175 25 210 25 S245 95 280 95"/><path class="wave secondary" d="M0 95 C35 95 35 55 70 55 S105 135 140 135 S175 55 210 55 S245 95 280 95"/><g class="nodes"><circle cx="70" cy="25" r="4"/><circle cx="140" cy="165" r="4"/><circle cx="210" cy="25" r="4"/></g><circle class="orbit" cx="140" cy="95" r="65"/></g><g fill="#e8a18f"><circle cx="70" cy="25" r="4"/> <circle cx="140" cy="165" r="4"/> <circle cx="210" cy="25" r="4"/> <circle class="orbit" cx="140" cy="95" r="65"/></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
+          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Electromagnetic waves and theremin gesture" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="theremin-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="theremin-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#theremin-bg)"/><rect width="300" height="210" fill="url(#theremin-grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="wave" d="M0 95 C35 95 35 25 70 25 S105 165 140 165 S175 25 210 25 S245 95 280 95"/><path class="wave secondary" d="M0 95 C35 95 35 55 70 55 S105 135 140 135 S175 55 210 55 S245 95 280 95"/><g class="nodes"><circle cx="70" cy="25" r="4"/><circle cx="140" cy="165" r="4"/><circle cx="210" cy="25" r="4"/></g><circle class="orbit" cx="140" cy="95" r="65"/></g><g fill="#e8a18f"><circle cx="70" cy="25" r="4"/> <circle cx="140" cy="165" r="4"/> <circle cx="210" cy="25" r="4"/> <circle class="orbit" cx="140" cy="95" r="65"/></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
           <span class="track-number">01</span>
         </div>
         <div class="track-body">
@@ -280,7 +334,7 @@ body > * { position:relative; z-index:1; }
 
       <article class="track-card">
         <div class="track-art">
-          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Modular synthesis signals and oscillograms" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#bg)"/><rect width="300" height="210" fill="url(#grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="wave" d="M0 115 L28 115 L42 50 L58 165 L76 80 L92 115 L120 115 L134 30 L150 185 L168 72 L184 115 L212 115 L226 55 L242 155 L260 95 L280 115"/><path class="wave secondary" d="M0 135 H45 V150 H70 V95 H95 V135 H130 V75 H155 V150 H185 V105 H215 V135 H250 V85 H280"/><g class="nodes"><circle cx="28" cy="115" r="3"/><circle cx="58" cy="50" r="3"/><circle cx="92" cy="165" r="3"/><circle cx="134" cy="30" r="3"/><circle cx="168" cy="72" r="3"/><circle cx="226" cy="55" r="3"/><circle cx="260" cy="95" r="3"/></g></g><g fill="#e8a18f"><circle cx="28" cy="115" r="3"/> <circle cx="58" cy="50" r="3"/> <circle cx="92" cy="165" r="3"/> <circle cx="134" cy="30" r="3"/> <circle cx="168" cy="72" r="3"/> <circle cx="226" cy="55" r="3"/> <circle cx="260" cy="95" r="3"/></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
+          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Modular synthesis signals and oscillograms" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="synth-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="synth-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#synth-bg)"/><rect width="300" height="210" fill="url(#synth-grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="wave" d="M0 115 L28 115 L42 50 L58 165 L76 80 L92 115 L120 115 L134 30 L150 185 L168 72 L184 115 L212 115 L226 55 L242 155 L260 95 L280 115"/><path class="wave secondary" d="M0 135 H45 V150 H70 V95 H95 V135 H130 V75 H155 V150 H185 V105 H215 V135 H250 V85 H280"/><g class="nodes"><circle cx="28" cy="115" r="3"/><circle cx="58" cy="50" r="3"/><circle cx="92" cy="165" r="3"/><circle cx="134" cy="30" r="3"/><circle cx="168" cy="72" r="3"/><circle cx="226" cy="55" r="3"/><circle cx="260" cy="95" r="3"/></g></g><g fill="#e8a18f"><circle cx="28" cy="115" r="3"/> <circle cx="58" cy="50" r="3"/> <circle cx="92" cy="165" r="3"/> <circle cx="134" cy="30" r="3"/> <circle cx="168" cy="72" r="3"/> <circle cx="226" cy="55" r="3"/> <circle cx="260" cy="95" r="3"/></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
           <span class="track-number">03</span>
         </div>
         <div class="track-body">
@@ -299,7 +353,7 @@ body > * { position:relative; z-index:1; }
 
       <article class="track-card">
         <div class="track-art">
-          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Layered harmonics of a tonewheel organ" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#bg)"/><rect width="300" height="210" fill="url(#grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 170 V125 Q25 115 30 125 V170"/><path d="M45 170 V95 Q50 85 55 95 V170"/><path d="M70 170 V65 Q75 55 80 65 V170"/><path d="M95 170 V110 Q100 100 105 110 V170"/><path d="M120 170 V45 Q125 35 130 45 V170"/><path d="M145 170 V90 Q150 80 155 90 V170"/><path d="M170 170 V60 Q175 50 180 60 V170"/><path d="M195 170 V115 Q200 105 205 115 V170"/><path d="M220 170 V80 Q225 70 230 80 V170"/><path d="M245 170 V50 Q250 40 255 50 V170"/><path d="M270 170 V100 Q275 90 280 100 V170"/><path class="wave" d="M0 155 C25 155 25 65 50 65 S75 155 100 155 S125 65 150 65 S175 155 200 155 S225 65 250 65 S275 155 300 155"/></g><g fill="#e8a18f"></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
+          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Layered harmonics of a tonewheel organ" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="hammond-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="hammond-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#hammond-bg)"/><rect width="300" height="210" fill="url(#hammond-grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 170 V125 Q25 115 30 125 V170"/><path d="M45 170 V95 Q50 85 55 95 V170"/><path d="M70 170 V65 Q75 55 80 65 V170"/><path d="M95 170 V110 Q100 100 105 110 V170"/><path d="M120 170 V45 Q125 35 130 45 V170"/><path d="M145 170 V90 Q150 80 155 90 V170"/><path d="M170 170 V60 Q175 50 180 60 V170"/><path d="M195 170 V115 Q200 105 205 115 V170"/><path d="M220 170 V80 Q225 70 230 80 V170"/><path d="M245 170 V50 Q250 40 255 50 V170"/><path d="M270 170 V100 Q275 90 280 100 V170"/><path class="wave" d="M0 155 C25 155 25 65 50 65 S75 155 100 155 S125 65 150 65 S175 155 200 155 S225 65 250 65 S275 155 300 155"/></g><g fill="#e8a18f"></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
           <span class="track-number">04</span>
         </div>
         <div class="track-body">
@@ -318,7 +372,7 @@ body > * { position:relative; z-index:1; }
 
       <article class="track-card">
         <div class="track-art">
-          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Experimental geometry and electronic sound" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#bg)"/><rect width="300" height="210" fill="url(#grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="wave" d="M0 115 L20 70 L40 150 L60 55 L80 165 L100 85 L120 125 L140 30 L160 175 L180 65 L200 145 L220 90 L240 130 L260 60 L280 115"/><path class="wave secondary" d="M0 145 C35 145 35 105 70 105 S105 145 140 145 S175 105 210 105 S245 145 280 145"/><g class="nodes"><circle cx="28" cy="115" r="3"/><circle cx="58" cy="50" r="3"/><circle cx="92" cy="165" r="3"/><circle cx="134" cy="30" r="3"/><circle cx="168" cy="72" r="3"/><circle cx="226" cy="55" r="3"/><circle cx="260" cy="95" r="3"/></g></g><g fill="#e8a18f"><circle cx="28" cy="115" r="3"/> <circle cx="58" cy="50" r="3"/> <circle cx="92" cy="165" r="3"/> <circle cx="134" cy="30" r="3"/> <circle cx="168" cy="72" r="3"/> <circle cx="226" cy="55" r="3"/> <circle cx="260" cy="95" r="3"/></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
+          <svg class="sound-art" viewBox="0 0 300 210" role="img" aria-label="Experimental geometry and electronic sound" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="soviet-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1b2422"/><stop offset="1" stop-color="#111615"/></linearGradient><pattern id="soviet-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#a9c9c6" stroke-opacity=".09" stroke-width=".7"/></pattern></defs><rect width="300" height="210" fill="url(#soviet-bg)"/><rect width="300" height="210" fill="url(#soviet-grid)"/><g fill="none" stroke="#a9c9c6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="wave" d="M0 115 L20 70 L40 150 L60 55 L80 165 L100 85 L120 125 L140 30 L160 175 L180 65 L200 145 L220 90 L240 130 L260 60 L280 115"/><path class="wave secondary" d="M0 145 C35 145 35 105 70 105 S105 145 140 145 S175 105 210 105 S245 145 280 145"/><g class="nodes"><circle cx="28" cy="115" r="3"/><circle cx="58" cy="50" r="3"/><circle cx="92" cy="165" r="3"/><circle cx="134" cy="30" r="3"/><circle cx="168" cy="72" r="3"/><circle cx="226" cy="55" r="3"/><circle cx="260" cy="95" r="3"/></g></g><g fill="#e8a18f"><circle cx="28" cy="115" r="3"/> <circle cx="58" cy="50" r="3"/> <circle cx="92" cy="165" r="3"/> <circle cx="134" cy="30" r="3"/> <circle cx="168" cy="72" r="3"/> <circle cx="226" cy="55" r="3"/> <circle cx="260" cy="95" r="3"/></g><path d="M14 190H286" stroke="#e8a18f" stroke-opacity=".5"/><text x="16" y="203" fill="#a7aaa2" font-size="7" letter-spacing="2">ECHOFORMA / SOUND STUDY</text></svg>
           <span class="track-number">05</span>
         </div>
         <div class="track-body">
@@ -350,6 +404,88 @@ body > * { position:relative; z-index:1; }
       <article class="system-card"><h3>03 / Spatial audio</h3><p>The sound environment is designed to feel continuous and immersive, without drawing attention to isolated playback points.</p><ul><li>Acoustic environment shaped around each room</li><li>Movement and depth controlled through parameters</li><li>Sound levels and timbre adapted to the space</li></ul></article>
       <article class="system-card"><h3>04 / Integrated control</h3><p>Audio, DSP, visualization and the AV control layer are conceived as components of a single coordinated system.</p><ul><li>Parameter exchange between system components</li><li>Synchronous audio and visual operation</li><li>Centralized control of the multimedia environment</li></ul></article>
     </div>
+  </section>
+
+
+  <section class="section research-section" id="publication">
+    <div class="section-heading">
+      <div><p class="section-kicker">Peer-reviewed research · 2026</p><h2>From sound practice<br>to research model.</h2></div>
+      <p>The exhibition is accompanied by a peer-reviewed article that places its sound-design methods within a broader framework for generative soundscapes. It connects algorithmic composition, temporal organisation of sound objects and the design of adaptive exhibition environments.</p>
+    </div>
+
+    <article class="publication-card">
+      <div class="publication-meta"><span>Organised Sound</span><span>Cambridge University Press</span><span>Research article</span></div>
+      <h3>Generative soundscapes in exhibition contexts: Methods, implementation and perspectives</h3>
+      <p class="publication-authors">Polina Stolbova and Gleb Rogozinski · 2026</p>
+      <p class="publication-summary">The article examines how stochastic processes, oscillators, noise generation and synthesis methods can shape evolving sound environments for exhibitions. It proposes a model for describing sound objects across different time scales and discusses Csound-based implementation through a series of instrument-focused sound studies.</p>
+      <div class="publication-facts">
+        <div><span class="fact-label">Journal</span><strong>Organised Sound</strong></div>
+        <div><span class="fact-label">DOI</span><strong>10.1017/S1355771825100897</strong></div>
+        <div><span class="fact-label">Focus</span><strong>Generative audio · Csound · Exhibition sound</strong></div>
+      </div>
+      <div class="publication-actions">
+        <a class="resource-link primary-link" href="https://drive.google.com/file/d/17Z6bA6LQHWDbvuHIrhIvoTftybVE1wJp/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Read the publication <span>↗</span></a>
+        <a class="resource-link" href="https://doi.org/10.1017/S1355771825100897" target="_blank" rel="noopener noreferrer">Open DOI record <span>↗</span></a>
+      </div>
+    </article>
+
+    <div class="research-grid">
+      <article class="research-note">
+        <span class="note-index">01 / MODEL</span>
+        <h3>Three temporal scales</h3>
+        <p>The paper organises sound objects by their perceptual duration. The categories are conceptual and may overlap rather than functioning as rigid boundaries.</p>
+        <ul>
+          <li><strong>S1 · Short-term:</strong> up to approximately 250 ms — impulses and micro-events.</li>
+          <li><strong>S2 · Medium-term:</strong> approximately 250 ms to 30 s — phrases, gestures and discrete events.</li>
+          <li><strong>S3 · Long-term:</strong> tens of seconds or more — sustained textures and environmental beds.</li>
+        </ul>
+      </article>
+      <article class="research-note">
+        <span class="note-index">02 / METHOD</span>
+        <h3>Three generation strategies</h3>
+        <p>The research compares playback from prepared sound material, stochastic parameter variation, and synthesis built from oscillators and noise. The latter is discussed as particularly suitable for long-running, non-repeating exhibition environments.</p>
+        <ul>
+          <li>Prepared audio as a controllable source layer.</li>
+          <li>Randomisation of parameters and event timing.</li>
+          <li>Continuous oscillator- and noise-based synthesis in Csound.</li>
+        </ul>
+      </article>
+      <article class="research-note">
+        <span class="note-index">03 / CASE STUDIES</span>
+        <h3>Instrument-led sound worlds</h3>
+        <p>The project translates the sonic character of electronic instruments into generative structures, including the Hammond organ and the Soviet ANS synthesiser. The ANS study is especially significant because it connects visual-to-audio synthesis traditions with contemporary algorithmic sound design.</p>
+      </article>
+    </div>
+    <p class="research-caveat">The article presents methods, prototype studies and perspectives. Adaptive responses to visitor presence, machine learning and sensor-driven behaviour are discussed as possible directions, not as verified features of the current website or a commissioned installation.</p>
+  </section>
+
+  <div class="rule"></div>
+
+  <section class="section documentation-section" id="documentation">
+    <div class="section-heading">
+      <div><p class="section-kicker">Project documentation</p><h2>From sonic idea<br>to AV environment.</h2></div>
+      <p>The accompanying project document develops the exhibition concept into a room-based multimedia design: generative audio, real-time projection, signal exchange, spatial distribution and centralised operation.</p>
+    </div>
+
+    <div class="documentation-layout">
+      <div class="documentation-copy">
+        <span class="note-index">DESIGN DOCUMENT · AV SYSTEM</span>
+        <h3>Conceptual design of a multimedia exhibition</h3>
+        <p>The document outlines an integrated environment for the history and phenomenology of musical synthesisers. Csound generates the sound material; TouchDesigner produces responsive visual forms; OSC/UDP carries parameters between the audio and visual systems; and a DSP / AV-control layer coordinates playback and distribution.</p>
+        <a class="resource-link primary-link" href="https://drive.google.com/file/d/1m8A6gfr1sY7jLQUGwcBp9rLtPb9PidS2/view?usp=sharing" target="_blank" rel="noopener noreferrer">Open project documentation <span>↗</span></a>
+      </div>
+      <div class="signal-panel" aria-label="Conceptual signal flow">
+        <div class="signal-row"><span class="signal-number">01</span><div><strong>Csound</strong><small>Generative audio engine</small></div></div>
+        <div class="signal-arrow">↓ audio stream</div>
+        <div class="signal-row"><span class="signal-number">02</span><div><strong>Dante / DSP</strong><small>Network transport and audio processing</small></div></div>
+        <div class="signal-arrow">↓ spatial distribution</div>
+        <div class="signal-row"><span class="signal-number">03</span><div><strong>Loudspeaker system</strong><small>Room-based sound field</small></div></div>
+        <div class="signal-divider"></div>
+        <div class="signal-row visual-row"><span class="signal-number">↔</span><div><strong>TouchDesigner</strong><small>Real-time visuals · OSC / UDP parameter exchange</small></div></div>
+        <div class="signal-row control-row"><span class="signal-number">＋</span><div><strong>Q-SYS / AV control</strong><small>Operator interface, presets and system monitoring</small></div></div>
+      </div>
+    </div>
+    <p class="research-caveat">The signal flow is a conceptual design derived from the project documentation. It should not be read as evidence that the full installation has been built, commissioned or acoustically validated. Final equipment, network topology, room measurements and operational behaviour require site-specific verification.</p>
   </section>
 
   <section class="statement"><p>Not simply a history of instruments, but an invitation to experience electronic sound as a <em>living, changing space.</em></p></section>
