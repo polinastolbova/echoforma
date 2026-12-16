@@ -8,30 +8,42 @@
 <title>Time-State / Time-Gesture — EchoForma</title>
 <style>
 :root{
- --bg:#f3ead9;--paper:#fbf5e9;--ink:#303a43;--muted:#7f878b;--dark:#28333b;
- --mint:#a8c4c1;--mint2:#8bbab5;--coral:#e4a18b;--yellow:#e9c86c;--line:#e2dad2;
- --serif:Georgia,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;
- --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --bg:#f3ead9;--paper:#fbf5e9;--ink:#303a43;--muted:#7f878b;--dark:#28333b;
+  --mint:#a8c4c1;--mint2:#8bbab5;--coral:#e4a18b;--yellow:#e9c86c;--line:#e2dad2;
+  --serif:Georgia,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}::selection{background:var(--mint);color:var(--dark)}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--mint);color:var(--dark)}
 .site-header{height:82px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 max(5.5vw,24px);background:rgba(243,234,217,.95);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
-.brand{display:flex;align-items:center;gap:13px;font-size:27px;letter-spacing:-.055em;font-weight:550}.brand-mark{width:48px;height:34px}
-.nav{display:flex;align-items:center;gap:clamp(18px,2.7vw,42px);font-size:13px;color:var(--muted)}.nav a:hover,.nav a.active{color:var(--ink)}.nav .back{color:var(--ink);border-bottom:1px solid var(--coral);padding-bottom:5px}
-.menu-toggle{display:none;background:none;border:0;color:var(--ink);font-size:23px}
-.side-note{position:fixed;z-index:3;top:50%;writing-mode:vertical-rl;font:9px var(--mono);letter-spacing:.25em;color:#a5aaa8;pointer-events:none}.side-left{left:18px;transform:translateY(-50%) rotate(180deg)}.side-right{right:18px;transform:translateY(-50%)}
-.eyebrow{display:flex;align-items:center;gap:14px;font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}.eyebrow:before{content:"";width:42px;height:1px;background:var(--coral)}
+.brand{display:flex;align-items:center;gap:13px;font-size:27px;letter-spacing:-.055em;font-weight:550}
+.brand-mark{width:48px;height:34px}
+.nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);font-size:12px;color:var(--muted)}
+.nav a:hover,.nav a.active{color:var(--ink)}
+.nav .back{color:var(--ink);border-bottom:1px solid var(--coral);padding-bottom:5px}
+.menu-toggle{display:none;background:none;border:0;color:var(--ink);font-size:23px;cursor:pointer}
+.side-note{position:fixed;z-index:3;top:50%;writing-mode:vertical-rl;font:9px var(--mono);letter-spacing:.25em;color:#a5aaa8;pointer-events:none}
+.side-left{left:18px;transform:translateY(-50%) rotate(180deg)}
+.side-right{right:18px;transform:translateY(-50%)}
+.eyebrow{display:flex;align-items:center;gap:14px;font:10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.eyebrow:before{content:"";width:42px;height:1px;background:var(--coral)}
 .hero{min-height:710px;position:relative;overflow:hidden;isolation:isolate;padding:100px max(9vw,56px) 85px;border-bottom:1px solid var(--line);display:flex;align-items:center}
 .hero:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 77% 42%,rgba(150,195,198,.38),transparent 34%),radial-gradient(ellipse at 18% 82%,rgba(228,161,139,.16),transparent 32%)}
 .hero-art{position:absolute;z-index:-1;right:5%;top:9%;width:min(47vw,620px);height:auto;opacity:.92}
-.hero-inner{width:min(100%,1100px);margin:auto}.hero h1{font-size:clamp(58px,9vw,128px);line-height:.88;letter-spacing:-.085em;font-weight:520;margin:48px 0 30px;max-width:980px}
-.hero h1 span{display:block}.hero h1 em{font-family:var(--serif);font-weight:400;color:#c9826e;letter-spacing:-.065em}
+.hero-inner{width:min(100%,1100px);margin:auto}
+.hero h1{font-size:clamp(58px,9vw,128px);line-height:.88;letter-spacing:-.085em;font-weight:520;margin:48px 0 30px;max-width:980px}
+.hero h1 span{display:block}
+.hero h1 em{font-family:var(--serif);font-weight:400;color:#c9826e;letter-spacing:-.065em}
 .hero-sub{max-width:610px;color:#68747a;font-size:clamp(15px,1.4vw,18px);line-height:1.75}
 .hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:45px;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#7e898c}
-.hero-meta span{display:flex;align-items:center;gap:9px}.hero-meta span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint2)}
+.hero-meta span{display:flex;align-items:center;gap:9px}
+.hero-meta span:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--mint2)}
 .hero-scroll{margin-top:62px;font:9px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.section{padding:112px max(9vw,56px)}.inner{max-width:1100px;margin:auto}
+.section{padding:112px max(9vw,56px)}
+.inner{max-width:1100px;margin:auto}
 .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:35px;margin-bottom:48px}
 .index{font:10px var(--mono);letter-spacing:.19em;color:#c9826e;text-transform:uppercase;margin-bottom:17px}
 h2{font-size:clamp(39px,5.4vw,72px);line-height:.98;letter-spacing:-.065em;font-weight:520;margin:0}
@@ -39,12 +51,17 @@ h2{font-size:clamp(39px,5.4vw,72px);line-height:.98;letter-spacing:-.065em;font-
 .lead{max-width:790px;font-family:var(--serif);font-size:clamp(24px,3vw,37px);line-height:1.35;color:#46515a}
 .lead em{color:#c9826e;font-style:normal}
 .author{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:25px;color:var(--muted);font-size:12px;line-height:1.7}
-.author strong{display:block;color:var(--ink);font-weight:550}.author a{border-bottom:1px solid var(--mint2)}
-.dark{background:var(--dark);color:var(--bg);position:relative;overflow:hidden}.dark:after{content:"";position:absolute;width:680px;height:680px;border:1px solid rgba(168,196,193,.17);border-radius:50%;right:-270px;top:-360px;pointer-events:none}
-.dark .index{color:var(--mint)}.dark .intro{color:#aeb9ba}.dark h2{color:var(--bg)}
+.author strong{display:block;color:var(--ink);font-weight:550}
+.author a{border-bottom:1px solid var(--mint2)}
+.dark{background:var(--dark);color:var(--bg);position:relative;overflow:hidden}
+.dark:after{content:"";position:absolute;width:680px;height:680px;border:1px solid rgba(168,196,193,.17);border-radius:50%;right:-270px;top:-360px;pointer-events:none}
+.dark .index{color:var(--mint)}
+.dark .intro{color:#aeb9ba}
+.dark h2{color:var(--bg)}
 .models{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:55px;position:relative;z-index:1}
 .model{padding:30px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);min-height:330px;display:flex;flex-direction:column;justify-content:space-between}
-.model.cs{border-top:3px solid var(--mint)}.model.sc{border-top:3px solid var(--coral)}
+.model.cs{border-top:3px solid var(--mint)}
+.model.sc{border-top:3px solid var(--coral)}
 .model-top{display:flex;justify-content:space-between;align-items:center;font:9px var(--mono);letter-spacing:.16em;color:#aeb9ba;text-transform:uppercase}
 .model h3{font-size:clamp(34px,4vw,53px);letter-spacing:-.065em;font-weight:500;margin:35px 0 12px}
 .model .metaphor{font-family:var(--serif);font-size:25px;color:var(--mint);font-style:italic}
@@ -53,12 +70,17 @@ h2{font-size:clamp(39px,5.4vw,72px);line-height:.98;letter-spacing:-.065em;font-
 .model-foot{padding-top:18px;border-top:1px solid rgba(255,255,255,.13);font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#aeb9ba}
 .comparison{margin-top:35px;overflow-x:auto;border:1px solid var(--line);background:var(--paper)}
 .comparison th,.comparison td{color:#303a43!important}
-table{border-collapse:collapse;width:100%;min-width:720px;text-align:left}th,td{padding:17px 19px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12px;line-height:1.55}
+table{border-collapse:collapse;width:100%;min-width:720px;text-align:left}
+th,td{padding:17px 19px;border-bottom:1px solid var(--line);vertical-align:top;font-size:12px;line-height:1.55}
 th{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#303a43;background:#e9e7dc}
-td{color:#303a43}td:first-child{width:20%;font-weight:600;color:#303a43}td:nth-child(2){width:40%}td:nth-child(3){width:40%}
-.study{padding:112px max(9vw,56px)}.study:nth-of-type(even){background:#e9e7dc}
+td{color:#303a43}
+td:first-child{width:20%;font-weight:600}
+td:nth-child(2),td:nth-child(3){width:40%}
+.study{padding:112px max(9vw,56px)}
+.study:nth-of-type(even){background:#e9e7dc}
 .study-head{display:flex;justify-content:space-between;gap:30px;align-items:flex-start;margin-bottom:35px}
-.study-number{font:10px var(--mono);letter-spacing:.18em;color:#bd8b79}.study h2{max-width:760px;margin-top:14px}
+.study-number{font:10px var(--mono);letter-spacing:.18em;color:#bd8b79}
+.study h2{max-width:760px;margin-top:14px}
 .year{font:10px var(--mono);letter-spacing:.14em;color:var(--muted);padding-top:8px;white-space:nowrap}
 .study-desc{max-width:780px;color:#6e797e;font-size:14px;line-height:1.8;margin:0 0 34px}
 .artwork{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:35px 0}
@@ -71,10 +93,13 @@ td{color:#303a43}td:first-child{width:20%;font-weight:600;color:#303a43}td:nth-c
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .track{background:var(--paper);border:1px solid rgba(48,58,67,.09);padding:22px}
 .track-head{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:14px}
-.track h4{font-size:16px;margin:0;font-weight:550}.tag{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:7px 9px;border-radius:20px;background:#e4ece8;color:#55736e}.track.sc .tag{background:#f2e3dc;color:#a76f5e}
+.track h4{font-size:16px;margin:0;font-weight:550}
+.tag{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;padding:7px 9px;border-radius:20px;background:#e4ece8;color:#55736e}
+.track.sc .tag{background:#f2e3dc;color:#a76f5e}
 .track p{font-size:12px;line-height:1.7;color:var(--muted);min-height:60px;margin:0 0 18px}
 .links{display:flex;gap:18px;flex-wrap:wrap;font:9px var(--mono);letter-spacing:.11em;text-transform:uppercase}
-.links a{border-bottom:1px solid var(--mint2);padding-bottom:5px}.links a:hover{color:#b77e6b;border-color:var(--coral)}
+.links a{border-bottom:1px solid var(--mint2);padding-bottom:5px}
+.links a:hover{color:#b77e6b;border-color:var(--coral)}
 .note{margin-top:25px;padding:20px 22px;border-left:2px solid var(--coral);background:rgba(255,255,255,.42);color:#68747a;font-size:12px;line-height:1.75}
 .analysis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#d8d2ca;border:1px solid #d8d2ca;margin-top:45px}
 .analysis-item{background:#e2eae4;padding:25px;min-height:190px}
@@ -85,140 +110,280 @@ td{color:#303a43}td:first-child{width:20%;font-weight:600;color:#303a43}td:nth-c
 .conclusion .big{font-family:var(--serif);font-size:clamp(34px,5vw,64px);line-height:1.17;letter-spacing:-.035em;max-width:930px;margin:35px 0;color:#3e4b50}
 .conclusion .big em{color:#bd806e}
 .conclusion-copy{max-width:760px;font-size:14px;line-height:1.85;color:#657276}
-.references{padding:100px max(9vw,56px)}.reference-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
-.reference{padding:21px;border:1px solid var(--line);background:var(--paper);display:flex;justify-content:space-between;gap:20px;align-items:center}
-.reference strong{font-size:13px;font-weight:550}.reference span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
-.reference a{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--mint2);white-space:nowrap;padding-bottom:5px}
+.references{padding:100px max(9vw,56px);background:#e9e7dc}
+.references .section-head{margin-bottom:42px}
+.references .reference-list{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:35px}
+.references .reference{padding:19px 0;border:0;border-bottom:1px solid #d3d0c7;background:transparent;display:flex;align-items:flex-start;justify-content:flex-start;gap:15px}
+.reference-number{flex:0 0 25px;font:10px var(--mono);color:#bd8b79;padding-top:3px}
+.reference-text{font-size:12px;line-height:1.75;color:#59656a}
+.reference-text strong{color:var(--ink);font-weight:550}
+.reference-text em{font-family:var(--serif)}
+.reference-text a{border-bottom:1px solid var(--mint2);overflow-wrap:anywhere}
 .bio{margin-top:65px;padding-top:28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:30px}
 .bio p{max-width:660px;color:var(--muted);font-size:12px;line-height:1.8;margin:0}
 footer{padding:22px max(5.5vw,24px);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;align-items:center;color:#969c9d;font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase}
-@media(max-width:850px){.hero-art{right:-7%;opacity:.55}.section-head{display:block}.intro{margin-top:17px}.models{grid-template-columns:1fr}.analysis-grid{grid-template-columns:1fr 1fr}.author,.bio{display:block}.author>div+div{margin-top:14px}}
-@media(max-width:620px){
- .site-header{height:70px;padding:0 22px}.brand{font-size:23px;gap:9px}.brand-mark{width:40px}.menu-toggle{display:block}
- .nav{display:none;position:absolute;top:69px;left:0;right:0;padding:22px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}.nav.open{display:flex}
- .side-note{display:none}.hero{min-height:650px;padding:85px 25px 65px}.hero h1{font-size:clamp(56px,15vw,88px);margin-top:42px}.hero-art{width:90vw;right:-27%;top:22%;opacity:.4}.hero-meta{gap:15px;margin-top:32px}.hero-scroll{margin-top:42px}
- .section,.study,.conclusion,.references{padding:78px 24px}.section-head,.study-head{display:block}.year{margin-top:15px}.lead{font-size:27px}.models{margin-top:35px}.model{padding:22px;min-height:290px}
- .artwork,.tracks,.reference-list{grid-template-columns:1fr}.art-card{min-height:220px}.analysis-grid{grid-template-columns:1fr}.analysis-item{min-height:0}
- .reference{align-items:flex-start;flex-direction:column}.bio{margin-top:45px}footer{padding:20px 24px;flex-wrap:wrap;font-size:8px}
+@media(max-width:850px){
+  .hero-art{right:-7%;opacity:.55}
+  .section-head{display:block}
+  .intro{margin-top:17px}
+  .models{grid-template-columns:1fr}
+  .analysis-grid{grid-template-columns:1fr 1fr}
+  .author,.bio{display:block}
+  .author>div+div{margin-top:14px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media(max-width:720px){
+  .site-header{height:70px;padding:0 22px}
+  .brand{font-size:23px;gap:9px}
+  .brand-mark{width:40px}
+  .menu-toggle{display:block}
+  .nav{display:none;position:absolute;top:69px;left:0;right:0;padding:22px;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:20px}
+  .nav.open{display:flex}
+}
+@media(max-width:620px){
+  .side-note{display:none}
+  .hero{min-height:650px;padding:85px 25px 65px}
+  .hero h1{font-size:clamp(56px,15vw,88px);margin-top:42px}
+  .hero-art{width:90vw;right:-27%;top:22%;opacity:.4}
+  .hero-meta{gap:15px;margin-top:32px}
+  .hero-scroll{margin-top:42px}
+  .section,.study,.conclusion,.references{padding:78px 24px}
+  .section-head,.study-head{display:block}
+  .year{margin-top:15px}
+  .lead{font-size:27px}
+  .models{margin-top:35px}
+  .model{padding:22px;min-height:290px}
+  .artwork,.tracks,.reference-list,.references .reference-list{grid-template-columns:1fr}
+  .art-card{min-height:220px}
+  .analysis-grid{grid-template-columns:1fr}
+  .analysis-item{min-height:0}
+  .bio{margin-top:45px}
+  footer{padding:20px 24px;flex-wrap:wrap;font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
 </style>
 </head>
 <body>
 <header class="site-header">
-<a class="brand" href="index.html" aria-label="EchoForma home">
-<svg class="brand-mark" viewBox="0 0 54 38" fill="none" aria-hidden="true"><path d="M2 8C11 1 19 1 28 8s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/><path d="M2 19C11 12 19 12 28 19s17 7 24 0" stroke="#e4a18b" stroke-width="6" stroke-linecap="round"/><path d="M2 30C11 23 19 23 28 30s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/></svg><span>EchoForma</span></a>
-<button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="nav" id="nav"><a href="https://polinastolbova.github.io/echoforma/index.html">Home</a><a href="https://polinastolbova.github.io/echoforma/projects.html">Projects</a><a href="https://polinastolbova.github.io/echoforma/research.html#top">Research</a><a href="https://polinastolbova.github.io/echoforma/research.html#publications">Publications</a><a href="https://polinastolbova.github.io/echoforma/research.html#notes">Notes &amp; Essays</a><a href="mailto:info@echoforma.com">Contact</a></nav>
+  <a class="brand" href="https://polinastolbova.github.io/echoforma/index.html" aria-label="EchoForma home">
+    <svg class="brand-mark" viewBox="0 0 54 38" fill="none" aria-hidden="true">
+      <path d="M2 8C11 1 19 1 28 8s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 19C11 12 19 12 28 19s17 7 24 0" stroke="#e4a18b" stroke-width="6" stroke-linecap="round"/>
+      <path d="M2 30C11 23 19 23 28 30s17 7 24 0" stroke="#a8c4c1" stroke-width="6" stroke-linecap="round"/>
+    </svg><span>EchoForma</span>
+  </a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">☰</button>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="https://polinastolbova.github.io/echoforma/index.html">Home</a>
+    <a href="https://polinastolbova.github.io/echoforma/projects.html">Projects</a>
+    <a href="https://polinastolbova.github.io/echoforma/research.html#top">Research</a>
+    <a href="https://polinastolbova.github.io/echoforma/research.html#publications">Publications</a>
+    <a href="https://polinastolbova.github.io/echoforma/research.html#notes">Notes &amp; Essays</a>
+    <a href="#references" class="active">References</a>
+    <a href="mailto:info@echoforma.com">Contact</a>
+  </nav>
 </header>
-<div class="side-note side-left">RESEARCH / 2027</div><div class="side-note side-right">SOUND / PAINTING / TIME</div>
+
+<div class="side-note side-left">RESEARCH / 2027</div>
+<div class="side-note side-right">SOUND / PAINTING / TIME</div>
+
 <main id="top">
 <section class="hero">
-<svg class="hero-art" viewBox="0 0 620 560" fill="none" aria-hidden="true">
- <circle cx="330" cy="275" r="205" stroke="#a8c4c1" stroke-width="1"/><circle cx="330" cy="275" r="165" stroke="#e4a18b" stroke-width="1"/>
- <path d="M45 310C115 160 170 425 245 270S370 120 430 280 520 410 590 225" stroke="#8bbab5" stroke-width="2"/>
- <path d="M45 350C120 215 170 455 245 310S370 160 430 320 520 450 590 265" stroke="#d9957f" stroke-width="1.5"/>
- <path d="M45 390C120 255 170 495 245 350S370 200 430 360 520 490 590 305" stroke="#8bbab5" stroke-width="1" opacity=".7"/>
- <circle cx="330" cy="275" r="8" fill="#e9c86c"/><circle cx="330" cy="275" r="27" stroke="#28333b" stroke-width="1"/>
- <path d="M330 45V505M100 275H560" stroke="#303a43" stroke-width=".6" stroke-dasharray="3 8" opacity=".35"/>
-</svg>
-<div class="hero-inner">
-<div class="eyebrow">EchoForma / Experimental research</div>
-<h1><span>Time-State</span><span><em>/</em> Time-Gesture</span></h1>
-<p class="hero-sub">A comparative study of Csound and SuperCollider through the sound interpretation of Joaquín Sorolla’s paintings. Two programming environments. Two models of time. Two ways to make a painted gesture audible.</p>
-<div class="hero-meta"><span>Sound art</span><span>Algorithmic composition</span><span>Painting & perception</span></div>
-<div class="hero-scroll">Scroll to explore ↓</div>
-</div></section>
+  <svg class="hero-art" viewBox="0 0 620 560" fill="none" aria-hidden="true">
+    <circle cx="330" cy="275" r="205" stroke="#a8c4c1" stroke-width="1"/>
+    <circle cx="330" cy="275" r="165" stroke="#e4a18b" stroke-width="1"/>
+    <path d="M45 310C115 160 170 425 245 270S370 120 430 280 520 410 590 225" stroke="#8bbab5" stroke-width="2"/>
+    <path d="M45 350C120 215 170 455 245 310S370 160 430 320 520 450 590 265" stroke="#d9957f" stroke-width="1.5"/>
+    <path d="M45 390C120 255 170 495 245 350S370 200 430 360 520 490 590 305" stroke="#8bbab5" stroke-width="1" opacity=".7"/>
+    <circle cx="330" cy="275" r="8" fill="#e9c86c"/>
+    <circle cx="330" cy="275" r="27" stroke="#28333b" stroke-width="1"/>
+    <path d="M330 45V505M100 275H560" stroke="#303a43" stroke-width=".6" stroke-dasharray="3 8" opacity=".35"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="eyebrow">EchoForma / Experimental research</div>
+    <h1><span>Time-State</span><span><em>/</em> Time-Gesture</span></h1>
+    <p class="hero-sub">A comparative study of Csound and SuperCollider through the sound interpretation of Joaquín Sorolla’s paintings. Two programming environments. Two models of time. Two ways to make a painted gesture audible.</p>
+    <div class="hero-meta"><span>Sound art</span><span>Algorithmic composition</span><span>Painting &amp; perception</span></div>
+    <div class="hero-scroll">Scroll to explore ↓</div>
+  </div>
+</section>
 
 <section class="section" id="question"><div class="inner">
-<div class="section-head"><div><div class="index">01 / THE QUESTION</div><h2>Can a painting<br>become a gesture?</h2></div><p class="intro">The project began with a practical question: what kind of sound system can translate the energy of a painted moment?</p></div>
-<p class="lead">Sorolla’s paintings do not simply depict a place. They hold <em>moments in motion</em> — wind, reflected light, heat, water and the movement of the painter’s hand.</p>
-<div class="author"><div><strong>Polina Stolbova</strong>Author and researcher</div><div>Research in audio programming, generative sound and the translation of visual structures into sound.<br><a href="mailto:stolbova.2001@mail.ru">stolbova.2001@mail.ru</a></div></div>
+  <div class="section-head">
+    <div><div class="index">01 / THE QUESTION</div><h2>Can a painting<br>become a gesture?</h2></div>
+    <p class="intro">The project began with a practical question: what kind of sound system can translate the energy of a painted moment?</p>
+  </div>
+  <p class="lead">Sorolla’s paintings do not simply depict a place. They hold <em>moments in motion</em> — wind, reflected light, heat, water and the movement of the painter’s hand.</p>
+  <div class="author">
+    <div><strong>Polina Stolbova</strong>Author and researcher</div>
+    <div>Research in audio programming, generative sound and the translation of visual structures into sound.<br><a href="mailto:stolbova.2001@mail.ru">stolbova.2001@mail.ru</a></div>
+  </div>
 </div></section>
 
 <section class="section dark" id="models"><div class="inner">
-<div class="section-head"><div><div class="index">02 / TWO MODELS OF TIME</div><h2>State vs. gesture</h2></div><p class="intro">The choice of programming language is also a choice of temporal logic — of what sound is allowed to do.</p></div>
-<div class="models">
-<article class="model cs"><div><div class="model-top"><span>01 / Csound</span><span>Duration</span></div><h3>Time-State</h3><div class="metaphor">Sound as an environment</div><p>Continuous duration, evolving spectra and stable acoustic fields. Sound unfolds as a landscape — sustained, layered and slowly changing.</p></div><div class="model-foot">Continuity / atmosphere / spatial field</div></article>
-<article class="model sc"><div><div class="model-top"><span>02 / SuperCollider</span><span>Events</span></div><h3>Time-Gesture</h3><div class="metaphor">Sound as an action</div><p>Discrete events, independent processes and real-time behaviour. Sound appears as a gesture — it emerges, reacts, leaves a trace and disappears.</p></div><div class="model-foot">Event / interaction / dramaturgy</div></article>
-</div>
-<div class="comparison"><table><thead><tr><th>Parameter</th><th>Csound — Time-State</th><th>SuperCollider — Time-Gesture</th></tr></thead><tbody>
-<tr><td>Time model</td><td>Continuous duration, macro-processes</td><td>Discrete events, reactive acts</td></tr>
-<tr><td>Architecture</td><td>Orchestra + score; linear score-time</td><td>Object model; independent processes</td></tr>
-<tr><td>Sound behaviour</td><td>Stable, extended, slowly changing</td><td>Variable, impulsive, responsive</td></tr>
-<tr><td>Artistic thinking</td><td>Landscape: sound as space</td><td>Performative: sound as action</td></tr>
-<tr><td>Working with painting</td><td>Conveys atmosphere, may lose the brushstroke</td><td>Models gesture, moment and flashes of light</td></tr>
-<tr><td>Chance</td><td>Stochastic fields and noise landscapes</td><td>Event-based randomness and micro-impulses</td></tr>
-<tr><td>Best suited to</td><td>Ambient, soundscapes, large spaces</td><td>Performance, interaction, multimedia</td></tr>
-<tr><td>Central metaphor</td><td>Sound as an environment</td><td>Sound as a gesture</td></tr>
-</tbody></table></div>
+  <div class="section-head">
+    <div><div class="index">02 / TWO MODELS OF TIME</div><h2>State vs. gesture</h2></div>
+    <p class="intro">The choice of programming language is also a choice of temporal logic — of what sound is allowed to do.</p>
+  </div>
+  <div class="models">
+    <article class="model cs">
+      <div><div class="model-top"><span>01 / Csound</span><span>Duration</span></div><h3>Time-State</h3><div class="metaphor">Sound as an environment</div><p>Continuous duration, evolving spectra and stable acoustic fields. Sound unfolds as a landscape — sustained, layered and slowly changing.</p></div>
+      <div class="model-foot">Continuity / atmosphere / spatial field</div>
+    </article>
+    <article class="model sc">
+      <div><div class="model-top"><span>02 / SuperCollider</span><span>Events</span></div><h3>Time-Gesture</h3><div class="metaphor">Sound as an action</div><p>Discrete events, independent processes and real-time behaviour. Sound appears as a gesture — it emerges, reacts, leaves a trace and disappears.</p></div>
+      <div class="model-foot">Event / interaction / dramaturgy</div>
+    </article>
+  </div>
+  <div class="comparison"><table>
+    <thead><tr><th>Parameter</th><th>Csound — Time-State</th><th>SuperCollider — Time-Gesture</th></tr></thead>
+    <tbody>
+      <tr><td>Time model</td><td>Continuous duration, macro-processes</td><td>Discrete events, reactive acts</td></tr>
+      <tr><td>Architecture</td><td>Orchestra + score; linear score-time</td><td>Object model; independent processes</td></tr>
+      <tr><td>Sound behaviour</td><td>Stable, extended, slowly changing</td><td>Variable, impulsive, responsive</td></tr>
+      <tr><td>Artistic thinking</td><td>Landscape: sound as space</td><td>Performative: sound as action</td></tr>
+      <tr><td>Working with painting</td><td>Conveys atmosphere, may lose the brushstroke</td><td>Models gesture, moment and flashes of light</td></tr>
+      <tr><td>Chance</td><td>Stochastic fields and noise landscapes</td><td>Event-based randomness and micro-impulses</td></tr>
+      <tr><td>Best suited to</td><td>Ambient, soundscapes, large spaces</td><td>Performance, interaction, multimedia</td></tr>
+      <tr><td>Central metaphor</td><td>Sound as an environment</td><td>Sound as a gesture</td></tr>
+    </tbody>
+  </table></div>
 </div></section>
 
 <section class="study" id="afternoon"><div class="inner">
-<div class="study-head"><div><div class="study-number">03 / PAINTING STUDY 01</div><h2>Afternoon beach<br>in Valencia</h2></div><div class="year">JOAQUÍN SOROLLA / 1904</div></div>
-<p class="study-desc">The first experiment exposed the central limitation of the continuous model. Csound built a convincing acoustic space — dense, luminous and stable — but the moment itself remained still. In SuperCollider, the painted elements could be assigned their own temporal behaviour.</p>
-<div class="artwork">
-<div class="art-card"><svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice"><path d="M0 180Q90 130 170 165T330 155T500 145V260H0Z" fill="#d2b18b"/><path d="M0 130Q100 90 200 125T390 105T500 112" stroke="#fff1d2" stroke-width="35" opacity=".55"/><path d="M0 200Q100 170 190 205T370 190T500 210" stroke="#8aa9a2" stroke-width="14" opacity=".7"/><path d="M0 222Q120 192 230 225T500 225" stroke="#f7e5c4" stroke-width="3"/><circle cx="395" cy="55" r="28" fill="#f3d9a1"/></svg><div class="art-label">Visual source / 01</div><h3>Light, water<br>& brushstroke</h3></div>
-<div class="art-card"><svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice"><path d="M0 60Q110 20 210 65T500 50M0 95Q100 55 210 100T500 85M0 130Q110 90 230 130T500 120" stroke="#9bb9b0" stroke-width="2" fill="none"/><path d="M0 180Q80 145 160 185T330 170T500 190" stroke="#cf8c75" stroke-width="8" opacity=".8" fill="none"/><g fill="#f4d18c"><circle cx="110" cy="190" r="4"/><circle cx="280" cy="155" r="5"/><circle cx="410" cy="205" r="3"/></g></svg><div class="art-label">Sound interpretation / 01</div><h3>From acoustic field<br>to audible gesture</h3></div>
-</div>
-<div class="tracks">
-<article class="track"><div class="track-head"><h4>Csound prototype</h4><span class="tag">Time-State</span></div><p>Continuous layers: sky, brushstrokes, highlights and water form a stable, slowly evolving sound field.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Catchig%20up" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/Rm06YkM-mbs?si=CuC94LoeV626O7VR" target="_blank" rel="noopener">Listen ↗</a></div></article>
-<article class="track sc"><div class="track-head"><h4>SuperCollider prototype</h4><span class="tag">Time-Gesture</span></div><p>The sky breathes; brushstrokes become short noise bursts; highlights and melodic phrases emerge as separate events.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Afternoon%20beach%20in%20Valencia" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/3kgndHPjQ7g?si=37kDBKaz0uRIbItK" target="_blank" rel="noopener">Listen ↗</a></div></article>
-</div>
-<div class="note">In the SuperCollider patch, <strong>Dust.kr</strong> generates sparse triggers and <strong>TExpRand.kr</strong> selects filter frequencies from an exponential distribution. A brushstroke becomes an event with its own temporal shape — an attack, a trace and an ending.</div>
+  <div class="study-head"><div><div class="study-number">03 / PAINTING STUDY 01</div><h2>Afternoon beach<br>in Valencia</h2></div><div class="year">JOAQUÍN SOROLLA / 1904</div></div>
+  <p class="study-desc">The first experiment exposed the central limitation of the continuous model. Csound built a convincing acoustic space — dense, luminous and stable — but the moment itself remained still. In SuperCollider, the painted elements could be assigned their own temporal behaviour.</p>
+  <div class="artwork">
+    <div class="art-card">
+      <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 180Q90 130 170 165T330 155T500 145V260H0Z" fill="#d2b18b"/>
+        <path d="M0 130Q100 90 200 125T390 105T500 112" stroke="#fff1d2" stroke-width="35" opacity=".55"/>
+        <path d="M0 200Q100 170 190 205T370 190T500 210" stroke="#8aa9a2" stroke-width="14" opacity=".7"/>
+        <path d="M0 222Q120 192 230 225T500 225" stroke="#f7e5c4" stroke-width="3"/>
+        <circle cx="395" cy="55" r="28" fill="#f3d9a1"/>
+      </svg>
+      <div class="art-label">Visual source / 01</div><h3>Light, water<br>&amp; brushstroke</h3>
+    </div>
+    <div class="art-card">
+      <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 60Q110 20 210 65T500 50M0 95Q100 55 210 100T500 85M0 130Q110 90 230 130T500 120" stroke="#9bb9b0" stroke-width="2" fill="none"/>
+        <path d="M0 180Q80 145 160 185T330 170T500 190" stroke="#cf8c75" stroke-width="8" opacity=".8" fill="none"/>
+        <g fill="#f4d18c"><circle cx="110" cy="190" r="4"/><circle cx="280" cy="155" r="5"/><circle cx="410" cy="205" r="3"/></g>
+      </svg>
+      <div class="art-label">Sound interpretation / 01</div><h3>From acoustic field<br>to audible gesture</h3>
+    </div>
+  </div>
+  <div class="tracks">
+    <article class="track"><div class="track-head"><h4>Csound prototype</h4><span class="tag">Time-State</span></div><p>Continuous layers: sky, brushstrokes, highlights and water form a stable, slowly evolving sound field.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Catchig%20up" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/Rm06YkM-mbs?si=CuC94LoeV626O7VR" target="_blank" rel="noopener">Listen ↗</a></div></article>
+    <article class="track sc"><div class="track-head"><h4>SuperCollider prototype</h4><span class="tag">Time-Gesture</span></div><p>The sky breathes; brushstrokes become short noise bursts; highlights and melodic phrases emerge as separate events.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Afternoon%20beach%20in%20Valencia" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/3kgndHPjQ7g?si=37kDBKaz0uRIbItK" target="_blank" rel="noopener">Listen ↗</a></div></article>
+  </div>
+  <div class="note">In the SuperCollider patch, <strong>Dust.kr</strong> generates sparse triggers and <strong>TExpRand.kr</strong> selects filter frequencies from an exponential distribution. A brushstroke becomes an event with its own temporal shape — an attack, a trace and an ending.</div>
 </div></section>
 
 <section class="study" id="catching"><div class="inner">
-<div class="study-head"><div><div class="study-number">04 / PAINTING STUDY 02</div><h2>Catching up<br>on the beach</h2></div><div class="year">JOAQUÍN SOROLLA / 1908</div></div>
-<p class="study-desc">The second painting tested whether the difference was specific to one composition or embedded in the architecture of the tools. Even with stronger frequency modulation and more active spectral movement, the Csound version returned to duration. The SuperCollider version separated the scene into interacting temporal streams.</p>
-<div class="artwork">
-<div class="art-card"><svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice"><path d="M0 80Q100 35 200 80T500 65" stroke="#f6e5c8" stroke-width="28" fill="none"/><path d="M0 145Q100 110 200 150T500 135" stroke="#8faea5" stroke-width="22" fill="none"/><path d="M0 205Q120 175 240 210T500 195" stroke="#d6b18a" stroke-width="34" fill="none"/><path d="M120 105l15 55m-5-55l18 55M330 110l-10 60m20-60l-10 60" stroke="#596c68" stroke-width="5" stroke-linecap="round"/><path d="M0 235Q120 210 240 238T500 225" stroke="#fff1d2" stroke-width="3" fill="none"/></svg><div class="art-label">Visual source / 02</div><h3>Movement, rhythm<br>& reflected light</h3></div>
-<div class="art-card"><svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice"><path d="M0 75Q80 35 155 75T300 70T500 60M0 115Q100 70 180 115T350 105T500 100" stroke="#9bb9b0" stroke-width="2" fill="none"/><path d="M30 170l22-28 18 42 23-58 17 45 25-22M240 160l18-36 17 54 22-46 17 32 22-18M390 175l20-42 17 52 21-33" stroke="#c9826e" stroke-width="2.5" fill="none"/><g fill="#e9c86c"><circle cx="75" cy="215" r="4"/><circle cx="205" cy="195" r="3"/><circle cx="340" cy="210" r="5"/><circle cx="455" cy="185" r="3"/></g></svg><div class="art-label">Sound interpretation / 02</div><h3>Independent streams<br>of sonic behaviour</h3></div>
-</div>
-<div class="tracks">
-<article class="track"><div class="track-head"><h4>Csound prototype</h4><span class="tag">Time-State</span></div><p>More active modulation brightens the texture, but brushstrokes remain continuous layers and the melody remains an atmospheric field.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Catchig%20up" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/Rm06YkM-mbs?si=CuC94LoeV626O7VR" target="_blank" rel="noopener">Listen ↗</a></div></article>
-<article class="track sc"><div class="track-head"><h4>SuperCollider prototype</h4><span class="tag">Time-Gesture</span></div><p>Brushstrokes, melodic events and the sky unfold at different rates, forming a network of independent processes.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Catching%20up%20on%20the%20beach" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/OE5NLSGF29E?si=yey7dtGaTULXlg0n" target="_blank" rel="noopener">Listen ↗</a></div></article>
-</div>
-<div class="note">The second study reinforces the same observation: changing parameters can intensify a sound texture, but it does not necessarily change its temporal logic. The decisive shift happens when the brushstroke is modelled as an event rather than a layer.</div>
+  <div class="study-head"><div><div class="study-number">04 / PAINTING STUDY 02</div><h2>Catching up<br>on the beach</h2></div><div class="year">JOAQUÍN SOROLLA / 1908</div></div>
+  <p class="study-desc">The second painting tested whether the difference was specific to one composition or embedded in the architecture of the tools. Even with stronger frequency modulation and more active spectral movement, the Csound version returned to duration. The SuperCollider version separated the scene into interacting temporal streams.</p>
+  <div class="artwork">
+    <div class="art-card">
+      <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 80Q100 35 200 80T500 65" stroke="#f6e5c8" stroke-width="28" fill="none"/>
+        <path d="M0 145Q100 110 200 150T500 135" stroke="#8faea5" stroke-width="22" fill="none"/>
+        <path d="M0 205Q120 175 240 210T500 195" stroke="#d6b18a" stroke-width="34" fill="none"/>
+        <path d="M120 105l15 55m-5-55l18 55M330 110l-10 60m20-60l-10 60" stroke="#596c68" stroke-width="5" stroke-linecap="round"/>
+        <path d="M0 235Q120 210 240 238T500 225" stroke="#fff1d2" stroke-width="3" fill="none"/>
+      </svg>
+      <div class="art-label">Visual source / 02</div><h3>Movement, rhythm<br>&amp; reflected light</h3>
+    </div>
+    <div class="art-card">
+      <svg viewBox="0 0 500 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M0 75Q80 35 155 75T300 70T500 60M0 115Q100 70 180 115T350 105T500 100" stroke="#9bb9b0" stroke-width="2" fill="none"/>
+        <path d="M30 170l22-28 18 42 23-58 17 45 25-22M240 160l18-36 17 54 22-46 17 32 22-18M390 175l20-42 17 52 21-33" stroke="#c9826e" stroke-width="2.5" fill="none"/>
+        <g fill="#e9c86c"><circle cx="75" cy="215" r="4"/><circle cx="205" cy="195" r="3"/><circle cx="340" cy="210" r="5"/><circle cx="455" cy="185" r="3"/></g>
+      </svg>
+      <div class="art-label">Sound interpretation / 02</div><h3>Independent streams<br>of sonic behaviour</h3>
+    </div>
+  </div>
+  <div class="tracks">
+    <article class="track"><div class="track-head"><h4>Csound prototype</h4><span class="tag">Time-State</span></div><p>More active modulation brightens the texture, but brushstrokes remain continuous layers and the melody remains an atmospheric field.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Catchig%20up" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/Rm06YkM-mbs?si=CuC94LoeV626O7VR" target="_blank" rel="noopener">Listen ↗</a></div></article>
+    <article class="track sc"><div class="track-head"><h4>SuperCollider prototype</h4><span class="tag">Time-Gesture</span></div><p>Brushstrokes, melodic events and the sky unfold at different rates, forming a network of independent processes.</p><div class="links"><a href="https://github.com/polinastolbova/sorolla/blob/main/Catching%20up%20on%20the%20beach" target="_blank" rel="noopener">View code ↗</a><a href="https://youtu.be/OE5NLSGF29E?si=yey7dtGaTULXlg0n" target="_blank" rel="noopener">Listen ↗</a></div></article>
+  </div>
+  <div class="note">The second study reinforces the same observation: changing parameters can intensify a sound texture, but it does not necessarily change its temporal logic. The decisive shift happens when the brushstroke is modelled as an event rather than a layer.</div>
 </div></section>
 
 <section class="section" id="behaviour"><div class="inner">
-<div class="section-head"><div><div class="index">05 / FROM IMAGE TO SOUND</div><h2>What begins<br>to move?</h2></div><p class="intro">The difference becomes clear when individual visual elements are translated into sound behaviours.</p></div>
-<div class="analysis-grid">
-<article class="analysis-item"><span class="small">01 / SKY</span><h3>Breathing light</h3><p>A slow process controls spectral density. In SuperCollider, the sky becomes a living movement rather than a fixed harmonic structure.</p></article>
-<article class="analysis-item"><span class="small">02 / BRUSHSTROKES</span><h3>Gesture, not layer</h3><p>Short noise bursts, envelopes and stochastic triggers give each brushstroke its own appearance, duration and disappearance.</p></article>
-<article class="analysis-item"><span class="small">03 / MELODY</span><h3>Discrete acts</h3><p>Melodic events emerge with individual frequencies and envelopes. Variable intervals replace the continuous modal line.</p></article>
-<article class="analysis-item"><span class="small">04 / HIGHLIGHTS</span><h3>Impulses of light</h3><p>Stochastic micro-events create flashes and accents, translating visual brightness into momentary sonic activity.</p></article>
-<article class="analysis-item"><span class="small">05 / WATER</span><h3>Changing surface</h3><p>Interference and spectral movement shape an acoustic surface; event-based processes can give it a more articulated rhythm.</p></article>
-<article class="analysis-item"><span class="small">06 / TIME</span><h3>Independent streams</h3><p>Sky, brushstrokes and melody unfold at different speeds, coexisting without strict synchronisation.</p></article>
-</div>
+  <div class="section-head"><div><div class="index">05 / FROM IMAGE TO SOUND</div><h2>What begins<br>to move?</h2></div><p class="intro">The difference becomes clear when individual visual elements are translated into sound behaviours.</p></div>
+  <div class="analysis-grid">
+    <article class="analysis-item"><span class="small">01 / SKY</span><h3>Breathing light</h3><p>A slow process controls spectral density. In SuperCollider, the sky becomes a living movement rather than a fixed harmonic structure.</p></article>
+    <article class="analysis-item"><span class="small">02 / BRUSHSTROKES</span><h3>Gesture, not layer</h3><p>Short noise bursts, envelopes and stochastic triggers give each brushstroke its own appearance, duration and disappearance.</p></article>
+    <article class="analysis-item"><span class="small">03 / MELODY</span><h3>Discrete acts</h3><p>Melodic events emerge with individual frequencies and envelopes. Variable intervals replace the continuous modal line.</p></article>
+    <article class="analysis-item"><span class="small">04 / HIGHLIGHTS</span><h3>Impulses of light</h3><p>Stochastic micro-events create flashes and accents, translating visual brightness into momentary sonic activity.</p></article>
+    <article class="analysis-item"><span class="small">05 / WATER</span><h3>Changing surface</h3><p>Interference and spectral movement shape an acoustic surface; event-based processes can give it a more articulated rhythm.</p></article>
+    <article class="analysis-item"><span class="small">06 / TIME</span><h3>Independent streams</h3><p>Sky, brushstrokes and melody unfold at different speeds, coexisting without strict synchronisation.</p></article>
+  </div>
 </div></section>
 
 <section class="conclusion"><div class="inner">
-<div class="index">06 / CONCLUSION</div><div class="eyebrow">Two tools / Two worlds</div>
-<p class="big">The choice of instrument is a choice of <em>how time behaves.</em></p>
-<p class="conclusion-copy">Csound and SuperCollider are not competitors solving the same task. Csound remains a powerful instrument of duration: it creates extended acoustic spaces, installations and ambient structures in which sound exists as a state. SuperCollider works through gesture: its event-based model supports changing behaviour, real-time dramaturgy and interaction.</p>
-<p class="conclusion-copy">The artistic task determines the technological choice. To sonify Sorolla’s painting is not simply to create a sound backdrop, but to awaken the frozen energy of the painter’s gesture. In these experiments, SuperCollider proved more capable of translating brushstrokes into living sonic touches — restoring not only the atmosphere of the scene, but the physical logic of its making.</p>
+  <div class="index">06 / CONCLUSION</div><div class="eyebrow">Two tools / Two worlds</div>
+  <p class="big">The choice of instrument is a choice of <em>how time behaves.</em></p>
+  <p class="conclusion-copy">Csound and SuperCollider are not competitors solving the same task. Csound remains a powerful instrument of duration: it creates extended acoustic spaces, installations and ambient structures in which sound exists as a state. SuperCollider works through gesture: its event-based model supports changing behaviour, real-time dramaturgy and interaction.</p>
+  <p class="conclusion-copy">The artistic task determines the technological choice. To sonify Sorolla’s painting is not simply to create a sound backdrop, but to awaken the frozen energy of the painter’s gesture. In these experiments, SuperCollider proved more capable of translating brushstrokes into living sonic touches — restoring not only the atmosphere of the scene, but the physical logic of its making.</p>
 </div></section>
 
-<section class="references"><div class="inner">
-<div class="section-head"><div><div class="index">07 / PROJECT MATERIALS</div><h2>Listen. Inspect.<br>Experiment.</h2></div><p class="intro">Source patches and soundscape prototypes from the two painting studies.</p></div>
-<div class="reference-list">
-<div class="reference"><div><strong>Afternoon beach in Valencia</strong><span>SuperCollider / prototype code</span></div><a href="https://github.com/polinastolbova/sorolla/blob/main/Afternoon%20beach%20in%20Valencia" target="_blank" rel="noopener">GitHub ↗</a></div>
-<div class="reference"><div><strong>Afternoon beach in Valencia</strong><span>SuperCollider / soundscape</span></div><a href="https://youtu.be/3kgndHPjQ7g?si=37kDBKaz0uRIbItK" target="_blank" rel="noopener">YouTube ↗</a></div>
-<div class="reference"><div><strong>Catching up</strong><span>Csound / prototype code</span></div><a href="https://github.com/polinastolbova/sorolla/blob/main/Catchig%20up" target="_blank" rel="noopener">GitHub ↗</a></div>
-<div class="reference"><div><strong>Catching up</strong><span>Csound / soundscape</span></div><a href="https://youtu.be/Rm06YkM-mbs?si=CuC94LoeV626O7VR" target="_blank" rel="noopener">YouTube ↗</a></div>
-<div class="reference"><div><strong>Catching up on the beach</strong><span>SuperCollider / prototype code</span></div><a href="https://github.com/polinastolbova/sorolla/blob/main/Catching%20up%20on%20the%20beach" target="_blank" rel="noopener">GitHub ↗</a></div>
-<div class="reference"><div><strong>Catching up on the beach</strong><span>SuperCollider / soundscape</span></div><a href="https://youtu.be/OE5NLSGF29E?si=yey7dtGaTULXlg0n" target="_blank" rel="noopener">YouTube ↗</a></div>
-</div>
+<section class="section" id="materials"><div class="inner">
+  <div class="section-head"><div><div class="index">07 / PROJECT MATERIALS</div><h2>Listen. Inspect.<br>Experiment.</h2></div><p class="intro">Source patches and soundscape prototypes from the two painting studies.</p></div>
+  <div class="reference-list">
+    <div class="reference"><div><strong>Afternoon beach in Valencia</strong><span>SuperCollider / prototype code</span></div><a href="https://github.com/polinastolbova/sorolla/blob/main/Afternoon%20beach%20in%20Valencia" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="reference"><div><strong>Afternoon beach in Valencia</strong><span>SuperCollider / soundscape</span></div><a href="https://youtu.be/3kgndHPjQ7g?si=37kDBKaz0uRIbItK" target="_blank" rel="noopener">YouTube ↗</a></div>
+    <div class="reference"><div><strong>Catching up</strong><span>Csound / prototype code</span></div><a href="https://github.com/polinastolbova/sorolla/blob/main/Catchig%20up" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="reference"><div><strong>Catching up</strong><span>Csound / soundscape</span></div><a href="https://youtu.be/Rm06YkM-mbs?si=CuC94LoeV626O7VR" target="_blank" rel="noopener">YouTube ↗</a></div>
+    <div class="reference"><div><strong>Catching up on the beach</strong><span>SuperCollider / prototype code</span></div><a href="https://github.com/polinastolbova/sorolla/blob/main/Catching%20up%20on%20the%20beach" target="_blank" rel="noopener">GitHub ↗</a></div>
+    <div class="reference"><div><strong>Catching up on the beach</strong><span>SuperCollider / soundscape</span></div><a href="https://youtu.be/OE5NLSGF29E?si=yey7dtGaTULXlg0n" target="_blank" rel="noopener">YouTube ↗</a></div>
+  </div>
+</div></section>
 
+<section class="references" id="references"><div class="inner">
+  <div class="section-head">
+    <div><div class="index">08 / REFERENCES</div><h2>Research &amp;<br>further reading</h2></div>
+    <p class="intro">Selected literature on computer music, algorithmic composition, sound synthesis, sonification and the relationship between sound and interactive environments.</p>
+  </div>
+  <div class="reference-list">
+    <div class="reference"><span class="reference-number">01</span><div class="reference-text">Boulanger, R. (Ed.). (2000). <em>The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming.</em> MIT Press.</div></div>
+    <div class="reference"><span class="reference-number">02</span><div class="reference-text">Chowning, J. M. (1973). The synthesis of complex audio spectra by means of frequency modulation. <em>Journal of the Audio Engineering Society, 21</em>(7), 526–534.</div></div>
+    <div class="reference"><span class="reference-number">03</span><div class="reference-text">Collins, N. (2011). Introduction to algorithmic composition. In <em>The SuperCollider Book</em> (pp. 3–20). MIT Press.</div></div>
+    <div class="reference"><span class="reference-number">04</span><div class="reference-text">Di Scipio, A. (2004). Sound is the interface: From interactive to ecosystemic signal processing. <em>Organised Sound, 8</em>(3), 269–277.</div></div>
+    <div class="reference"><span class="reference-number">05</span><div class="reference-text">Lazzarini, V. (2016). <em>Computer Music Instruments: Foundations, Design and Development.</em> Springer.</div></div>
+    <div class="reference"><span class="reference-number">06</span><div class="reference-text">McCartney, J. (1996). SuperCollider, a new real time synthesis language. <em>International Conference on Mathematics and Computing.</em></div></div>
+    <div class="reference"><span class="reference-number">07</span><div class="reference-text">McCurdy, I. (2010). Real-time granular synthesis in Csound. <em>Csound Journal</em>, (13). <a href="https://csoundjournal.com" target="_blank" rel="noopener">csoundjournal.com ↗</a></div></div>
+    <div class="reference"><span class="reference-number">08</span><div class="reference-text">Roads, C. (2001). <em>Microsound.</em> MIT Press.</div></div>
+    <div class="reference"><span class="reference-number">09</span><div class="reference-text">Roads, C. (2015). <em>Composing Electronic Music: A New Aesthetic.</em> Oxford University Press.</div></div>
+    <div class="reference"><span class="reference-number">10</span><div class="reference-text">Pablo, P., et al. (2024). Real-time acoustic modeling in Unity for interactive media environments. <em>ACM SIGGRAPH Posters.</em></div></div>
+    <div class="reference"><span class="reference-number">11</span><div class="reference-text">Rogozinsky, G. G. (2018). On three classes of sound spaces for sonification systems design. <em>T-Comm, 12</em>(1), 59–64.</div></div>
+    <div class="reference"><span class="reference-number">12</span><div class="reference-text"><strong>Stolbova, P., &amp; Rogozinski, G. (2025).</strong> Generative soundscapes in exhibition contexts: Methods, implementation and perspectives. <em>Organised Sound, 30</em>(3), 375–382. <a href="https://doi.org/10.1017/S1355771825100897" target="_blank" rel="noopener">https://doi.org/10.1017/S1355771825100897 ↗</a></div></div>
+    <div class="reference"><span class="reference-number">13</span><div class="reference-text">Voegelin, S. (2010). <em>Listening to Noise and Silence: Towards a Philosophy of Sound Art.</em> Continuum.</div></div>
+    <div class="reference"><span class="reference-number">14</span><div class="reference-text">Yi, S. (2014). Blue: A modular composition environment for Csound. <em>Computer Music Journal, 38</em>(4), 13–25.</div></div>
+  </div>
 </div></section>
 </main>
+
 <footer><span>EchoForma</span><span>Sound / Space / Experience</span><span>© <span id="year">2026</span></span></footer>
 <script>
-const menuButton=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
-menuButton.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.textContent=open?'×':'☰';});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.textContent='☰';}));
+const menuButton=document.querySelector('.menu-toggle');
+const nav=document.querySelector('.nav');
+menuButton.addEventListener('click',()=>{
+  const open=nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded',String(open));
+  menuButton.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+  menuButton.textContent=open?'×':'☰';
+});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  nav.classList.remove('open');
+  menuButton.setAttribute('aria-expanded','false');
+  menuButton.setAttribute('aria-label','Open navigation');
+  menuButton.textContent='☰';
+}));
 document.getElementById('year').textContent=new Date().getFullYear();
 </script>
-</body></html>
+</body>
+</html>
