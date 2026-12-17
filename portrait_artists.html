@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Masters of the Portrait — EchoForma</title>
+<meta name="description" content="The portrait as a reflection of its age, explored through generative soundscapes.">
+<style>
+:root{
+  --paper:#eee8dc; --paper2:#e3dacb; --ink:#242321; --muted:#71695f;
+  --wine:#713b3d; --wine2:#9b6660; --gold:#b18b54; --line:#c9bdab;
+  --night:#242322; --cream:#f4efe6;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--wine2)}
+.topline{height:7px;background:linear-gradient(90deg,var(--wine) 0 34%,var(--gold) 34% 67%,#3f5149 67%)}
+header{padding:25px clamp(22px,6vw,88px) 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font:600 17px/1.1 Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.brand-mark{width:43px;height:34px;display:block;flex:0 0 auto}
+nav{display:flex;gap:25px;font:11px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:clamp(54px,9vw,120px) clamp(22px,10vw,150px) 68px;text-align:center;position:relative;overflow:hidden}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--wine);margin-bottom:25px}
+h1{font-size:clamp(42px,7vw,92px);font-weight:400;line-height:.98;letter-spacing:-.045em;max-width:950px;margin:0 auto 25px}
+h1 em{color:var(--wine);font-weight:400}
+.hero p{font-size:clamp(17px,2vw,21px);line-height:1.55;color:var(--muted);max-width:670px;margin:0 auto}
+.hero:after{content:"";display:block;width:1px;height:58px;background:var(--gold);margin:42px auto 0}
+.intro{background:var(--night);color:var(--cream);padding:48px clamp(22px,10vw,150px);display:grid;grid-template-columns:1fr 2fr;gap:40px;align-items:start}
+.intro .label{font:10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c9a979;padding-top:7px}
+.intro p{font-size:19px;line-height:1.65;margin:0;max-width:850px;color:#e5ded2}
+main{max-width:1200px;margin:0 auto;padding:86px clamp(22px,5vw,60px) 100px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:38px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.section-head h2{font-size:34px;font-weight:400;margin:0}
+.section-head span{font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{background:#f5f0e7;border:1px solid var(--line);position:relative;min-height:315px;padding:27px 28px 25px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 35px #34291b12}
+.card:before{content:"";position:absolute;inset:10px;border:1px solid #d8cbb8;pointer-events:none}
+.card-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.num{font:11px Arial,sans-serif;letter-spacing:.16em;color:var(--wine)}
+.period{font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:right}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:37px 0 25px;position:relative;z-index:1}
+.artist{font-size:clamp(21px,2.4vw,30px);line-height:1.04}
+.artist:last-child{text-align:right}
+.versus{font:italic 13px Georgia,serif;color:var(--gold)}
+.theme{border-top:1px solid var(--line);padding-top:15px;position:relative;z-index:1}
+.theme strong{display:block;font:10px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--wine);margin-bottom:8px}
+.theme p{font-size:16px;line-height:1.45;margin:0;color:#514b43}
+.card-links{display:flex;gap:22px;margin-top:20px;position:relative;z-index:1}
+.card-links a{font:10px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--wine);padding-bottom:4px;border-bottom:1px solid #c9a99a}
+.card-links a:hover{color:var(--ink);border-color:var(--ink)}
+.card-links span{color:var(--muted);font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.card:nth-child(3n+2){background:#e8e0d4}
+.card:nth-child(3n){background:#e9e5dc}
+.card:nth-child(4n) .num{color:#53675d}
+.card:nth-child(4n) .theme strong{color:#53675d}
+.method{margin-top:90px;background:var(--wine);color:var(--cream);padding:48px clamp(25px,6vw,70px)}
+.method-head{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:1px solid #ffffff40;padding-bottom:20px;margin-bottom:28px}
+.method h2{font-size:32px;font-weight:400;margin:0}
+.method-head span{font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e2c9b8}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.step b{display:block;font:11px Arial,sans-serif;letter-spacing:.16em;color:#e0bb83;margin-bottom:13px}
+.step h3{font-size:20px;font-weight:400;margin:0 0 9px}
+.step p{font-size:14px;line-height:1.55;color:#eaded4;margin:0}
+footer{padding:28px clamp(22px,6vw,88px);display:flex;justify-content:space-between;gap:20px;font:10px Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:760px){
+ header{align-items:flex-start;flex-direction:column}nav{flex-wrap:wrap;gap:15px}
+ .intro{grid-template-columns:1fr;gap:15px}.gallery{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}.section-head{align-items:flex-start;flex-direction:column}
+ .method-head{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:430px){.steps{grid-template-columns:1fr}.card{padding:24px 21px}.pair{gap:7px}.artist{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="topline"></div>
+<header>
+  <a class="brand" href="https://polinastolbova.github.io/echoforma/index.html"><svg class="brand-mark" viewBox="0 0 54 42" role="img" aria-label="EchoForma wave mark" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 9 C11 1, 19 1, 27 9 S43 17, 52 9" fill="none" stroke="#8A9B87" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M2 21 C11 13, 19 13, 27 21 S43 29, 52 21" fill="none" stroke="#C97870" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M2 33 C11 25, 19 25, 27 33 S43 41, 52 33" fill="none" stroke="#8A9B87" stroke-width="2.4" stroke-linecap="round"/>
+    </svg> EchoForma</a>
+  <nav>
+    <a href="https://polinastolbova.github.io/echoforma/index.html">Home</a>
+    <a href="https://polinastolbova.github.io/echoforma/echoforma_projects_updated.html">Projects</a>
+    <a href="https://polinastolbova.github.io/echoforma/research.html#top">Research</a>
+    <a href="mailto:info@echoforma.com">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">EchoForma · A new research direction</div>
+  <h1>Masters of<br>the <em>Portrait</em></h1>
+  <p>The portrait as a reflection of its age — and the age itself, reimagined as a generative soundscape.</p>
+</section>
+
+<section class="intro">
+  <div class="label">From likeness to listening</div>
+  <p>What can a portrait tell us beyond the face? Clothing, gesture, posture, setting and the treatment of light reveal systems of power, ideals of beauty, social roles and private anxieties. This project explores how these historical worlds might be translated into sound — not by illustrating an individual face, but by composing the atmosphere of an era.</p>
+</section>
+
+<main>
+  <div class="section-head">
+    <h2>Portrait dialogues</h2>
+    <span>Nine encounters · Five centuries</span>
+  </div>
+  <section class="gallery">
+    <article class="card">
+      <div class="card-top"><span class="num">01 / DIPTYCH</span><span class="period">Northern Renaissance</span></div>
+      <div class="pair"><div class="artist">Jan van<br>Eyck</div><div class="versus">—</div><div class="artist">Hans<br>Holbein</div></div>
+      <div class="theme"><strong>Material world &amp; intellect</strong><p>Precision of detail, the tangible world and the intelligence encoded in objects.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">02 / DIPTYCH</span><span class="period">Renaissance / Mannerism</span></div>
+      <div class="pair"><div class="artist">Titian</div><div class="versus">—</div><div class="artist">Bronzino</div></div>
+      <div class="theme"><strong>Character &amp; social mask</strong><p>The living, changeable character set against the composed mask of aristocratic identity.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">03 / DIPTYCH</span><span class="period">Baroque · 17th century</span></div>
+      <div class="pair"><div class="artist">Van<br>Dyck</div><div class="versus">—</div><div class="artist">Rembrandt</div></div>
+      <div class="theme"><strong>Nobility &amp; inner life</strong><p>The ideal of noble bearing against psychological depth, vulnerability and age.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">04 / DIPTYCH</span><span class="period">Spain · 17th–19th centuries</span></div>
+      <div class="pair"><div class="artist">Velázquez</div><div class="versus">—</div><div class="artist">Goya</div></div>
+      <div class="theme"><strong>Dignity &amp; grotesque</strong><p>Unforced human dignity set against psychological tension and the grotesque.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">05 / DIPTYCH</span><span class="period">England · 18th century</span></div>
+      <div class="pair"><div class="artist">Reynolds</div><div class="versus">—</div><div class="artist">Gainsborough</div></div>
+      <div class="theme"><strong>Theatricality &amp; nature</strong><p>Staged grandeur and public status contrasted with naturalness and poetic presence.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">06 / DIPTYCH</span><span class="period">Academic art · 19th century</span></div>
+      <div class="pair"><div class="artist">Ingres</div><div class="versus">—</div><div class="artist">Winterhalter</div></div>
+      <div class="theme"><strong>Line &amp; brilliance</strong><p>The discipline of ideal line against the polished spectacle of the social salon.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">07 / DIPTYCH</span><span class="period">Impressionism / Aestheticism</span></div>
+      <div class="pair"><div class="artist">Renoir</div><div class="versus">—</div><div class="artist">Whistler</div></div>
+      <div class="theme"><strong>Sunlight &amp; tonal harmony</strong><p>Sunlit vitality and sensuous presence against the measured musicality of tone.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">08 / DIPTYCH</span><span class="period">Russian modernism · c. 1900</span></div>
+      <div class="pair"><div class="artist">Mikhail<br>Nesterov</div><div class="versus">—</div><div class="artist">Boris<br>Kustodiev</div></div>
+      <div class="theme"><strong>Contemplation &amp; celebration</strong><p>Spiritual inwardness and contemplative silence against festive abundance and vitality.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+    <article class="card">
+      <div class="card-top"><span class="num">09 / DIPTYCH</span><span class="period">20th century</span></div>
+      <div class="pair"><div class="artist">Picasso</div><div class="versus">—</div><div class="artist">Lucian<br>Freud</div></div>
+      <div class="theme"><strong>Fragmented form &amp; bodily truth</strong><p>The disassembly of visible form against an uncompromising, physical presence.</p></div>
+      <div class="card-links">
+        <a href="PASTE_GITHUB_URL_HERE" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="PASTE_YOUTUBE_URL_HERE" target="_blank" rel="noopener">YouTube ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="method">
+    <div class="method-head"><h2>From portrait to soundscape</h2><span>A possible method</span></div>
+    <div class="steps">
+      <div class="step"><b>01 · OBSERVE</b><h3>Read the image</h3><p>Attend to pose, gaze, costume, gesture, setting, texture and light.</p></div>
+      <div class="step"><b>02 · CONTEXTUALISE</b><h3>Reconstruct the age</h3><p>Identify its social codes, values, tensions, technologies and emotional climate.</p></div>
+      <div class="step"><b>03 · TRANSLATE</b><h3>Build sonic material</h3><p>Turn visual and historical qualities into timbre, density, rhythm, space and motion.</p></div>
+      <div class="step"><b>04 · COMPOSE</b><h3>Make an era audible</h3><p>Create a generative soundscape that evokes a historical world rather than narrating a biography.</p></div>
+    </div>
+  </section>
+</main>
+<footer><span>EchoForma · Generative audio research</span><span>Portraits as historical sound worlds</span></footer>
+</body>
+</html>
