@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202a35">
+<title>Italian Renaissance, Reheard — EchoForma</title>
+<meta name="description" content="An interpretation of Italian and Northern Renaissance art through generative audio. An EchoForma research project.">
+<style>
+:root{
+  --bg:#202a35; --paper:#f0eadf; --ink:#28313a; --muted:#b8b8b0;
+  --line:#53606a; --mint:#9cae9e; --mint-pale:#dce0d5;
+  --coral:#a75c4d; --coral-pale:#e7d2c5; --yellow:#c9a96b;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:Arial,Helvetica,sans-serif;
+  --mono:"Courier New",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#eee8dd;font-family:var(--sans);font-weight:400}
+a{color:inherit;text-decoration:none}
+.site-header{
+  height:76px;padding:0 clamp(22px,5vw,76px);display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(32,42,53,.96);
+}
+.brand{display:inline-flex;align-items:center;gap:11px;font-size:17px;font-weight:600;letter-spacing:-.04em}
+.brand-mark{width:39px;height:30px;display:block}
+.site-nav{display:flex;gap:clamp(20px,3vw,42px);align-items:center}
+.site-nav a{font-size:12px;color:#d5d2c9;transition:color .2s}
+.site-nav a:hover{color:var(--coral)}
+main{max-width:1440px;margin:0 auto;padding:0 clamp(22px,5vw,76px)}
+.hero{min-height:570px;padding:76px 0 70px;display:grid;grid-template-columns:1.05fr .95fr;gap:7%;align-items:center}
+.eyebrow,.micro{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#c9a96b}
+.hero h1{font:clamp(52px,7vw,100px)/.94 var(--serif);font-weight:400;letter-spacing:-.065em;margin:28px 0 26px;max-width:750px}
+.hero h1 em{font-style:italic;color:#c9a96b}
+.lead{font:clamp(18px,2vw,23px)/1.48 var(--serif);max-width:580px;color:#e0dbd1}
+.hero-note{font-size:12px;line-height:1.8;color:var(--muted);max-width:460px;margin-top:24px}
+.hero-art{height:385px;position:relative;overflow:hidden;background:var(--mint-pale);border:1px solid #d1dcd5}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid rgba(105,137,126,.65);border-radius:50%;width:115%;height:64%;left:-8%;top:20%;transform:rotate(-17deg)}
+.hero-art:after{width:95%;height:50%;left:5%;top:33%;border-color:rgba(228,161,138,.8);transform:rotate(12deg)}
+.art-sun{position:absolute;width:100px;height:100px;border-radius:50%;background:#f1d9a8;right:13%;top:13%;opacity:.9}
+.art-wave{position:absolute;width:120%;height:42%;left:-10%;bottom:-17%;background:#a8c4b9;clip-path:ellipse(55% 48% at 50% 50%);transform:rotate(-8deg)}
+.art-caption{position:absolute;left:22px;top:20px;font:9px var(--mono);letter-spacing:.14em;color:#71827b}
+.art-index{position:absolute;right:22px;bottom:20px;font:9px var(--mono);letter-spacing:.12em;color:#536a63}
+.intro-band{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:30px 0;display:grid;grid-template-columns:1fr 2fr;gap:8%;align-items:start}
+.intro-band p{margin:0;font:clamp(19px,2.4vw,29px)/1.35 var(--serif);max-width:800px}
+.section-head{padding:90px 0 34px;display:flex;justify-content:space-between;align-items:end;gap:30px}
+.section-head h2{font:clamp(36px,5vw,60px)/1 var(--serif);font-weight:400;letter-spacing:-.045em;margin:13px 0 0}
+.section-head p{font-size:12px;line-height:1.7;color:var(--muted);max-width:310px;margin:0}
+
+.regions{display:flex;flex-direction:column;gap:10px}
+.region-card{
+  color:var(--ink);position:relative;display:grid;
+  grid-template-columns:150px minmax(230px,1.15fr) minmax(250px,.85fr);
+  align-items:center;gap:28px;min-height:180px;padding:25px 30px;
+  border:1px solid rgba(40,49,58,.12);transition:transform .22s,border-color .22s;
+}
+.region-card:hover{transform:translateX(4px);border-color:rgba(40,49,58,.32)}
+.chapter-meta{display:flex;flex-direction:column;gap:12px;align-self:start;padding-top:5px}
+.card-number{font:10px var(--mono);letter-spacing:.12em;color:#8d594c}
+.card-period{font:9px/1.5 var(--mono);letter-spacing:.08em;color:#65736e;text-transform:uppercase}
+.chapter-main h3{font:clamp(31px,3.5vw,43px)/1 var(--serif);font-weight:400;letter-spacing:-.045em;margin:0 0 12px}
+.chapter-main .concept{font:16px/1.45 var(--serif);color:#586562;max-width:500px;margin:0}
+.chapter-detail{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.artist-list{font-size:11px;line-height:1.8;color:#66736e;margin:0}
+.resource-links{display:flex;gap:18px;flex-wrap:wrap}
+.resource-links a{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#765044;border-bottom:1px solid rgba(118,80,68,.35);padding-bottom:3px}
+.resource-links a:hover{color:#202a35;border-color:#202a35}
+.card-france{background:linear-gradient(110deg,#f0eadf 0%,#e7d7c8 100%)}
+.card-england{background:linear-gradient(110deg,#e7e8dc 0%,#d4ddd2 100%)}
+.card-spain{background:linear-gradient(110deg,#eee0cb 0%,#dfc5ae 100%)}
+.card-france19{background:linear-gradient(110deg,#e8e1d8 0%,#d8d0c6 100%)}
+.card-germany{background:linear-gradient(110deg,#dce2d9 0%,#c7d2c9 100%)}
+.method{
+  margin:78px 0 0;padding:38px 42px 34px;background:#e8e1d3;color:#28313a;
+  display:grid;grid-template-columns:1fr 2fr;gap:42px;align-items:start;
+}
+.method-heading h2{font:clamp(34px,4vw,48px)/1.02 var(--serif);font-weight:400;letter-spacing:-.04em;margin:12px 0}
+.method-heading p{font:15px/1.55 var(--serif);color:#53605c;margin:0;max-width:300px}
+.method-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.method-item{border-top:1px solid #c8d0c8;padding-top:13px}
+.method-item b{display:block;font:9px var(--mono);letter-spacing:.1em;color:#8d594c;margin-bottom:10px}
+.method-item span{font:14px/1.5 var(--serif);color:#53605c}
+.footer{margin-top:90px;padding:28px 0 36px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:11px;color:#d0cec6}
+@media(max-width:900px){
+ .region-card{grid-template-columns:110px minmax(0,1fr);gap:18px}
+ .chapter-detail{grid-column:2}
+ .method{grid-template-columns:1fr;gap:26px}
+ .method-heading p{max-width:540px}
+ .method-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .site-header{height:auto;min-height:70px;padding:16px 22px;align-items:flex-start;gap:16px;flex-direction:column}
+ .site-nav{width:100%;gap:22px;flex-wrap:wrap}
+ .hero{grid-template-columns:1fr;padding:60px 0 45px;gap:35px}
+ .hero-art{height:280px}
+ .intro-band{grid-template-columns:1fr;gap:18px}
+ .section-head{padding-top:65px;align-items:flex-start;flex-direction:column}
+ .region-card{grid-template-columns:1fr;gap:16px;padding:24px;min-height:0}
+ .chapter-meta{flex-direction:row;align-items:center;justify-content:space-between}
+ .chapter-detail{grid-column:auto}
+ .method{margin-top:60px;padding:30px 24px}
+}
+@media(max-width:440px){
+ .site-nav{gap:16px}
+ .site-nav a{font-size:11px}
+ .method-list{grid-template-columns:1fr}
+ .footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand"
+     href="https://polinastolbova.github.io/echoforma/index.html"
+     aria-label="EchoForma home">
+    <svg class="brand-mark" viewBox="0 0 44 34" aria-hidden="true">
+      <path d="M3 8 C10 2 16 2 23 8 S36 14 41 8" fill="none" stroke="#a8c4b9" stroke-width="5" stroke-linecap="round"/>
+      <path d="M3 17 C10 11 16 11 23 17 S36 23 41 17" fill="none" stroke="#e4a18a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M3 26 C10 20 16 20 23 26 S36 32 41 26" fill="none" stroke="#a8c4b9" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <span>EchoForma</span>
+  </a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="https://polinastolbova.github.io/echoforma/projects.html">Projects</a>
+    <a href="https://polinastolbova.github.io/echoforma/research.html">Research</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div>
+      <div class="eyebrow">EchoForma / Generative audio research</div>
+      <h1>Italian Art,<br><em>Reheard.</em></h1>
+      <p class="lead">The visual worlds of the Italian and Northern Renaissance, reimagined through sound.</p>
+      <p class="hero-note">A research project exploring how Renaissance artists transformed space, light, colour and the human figure — interpreted through generative audio.</p>
+    </div>
+    <div class="hero-art" aria-label="Abstract composition inspired by painting and sound waves">
+      <span class="art-caption">01 / ART HISTORY AS SOUND</span>
+      <span class="art-sun"></span><span class="art-wave"></span>
+      <span class="art-index">13TH — 16TH CENTURY</span>
+    </div>
+  </section>
+
+  <section class="intro-band">
+    <div class="eyebrow">A different way of listening</div>
+    <p>Not a soundtrack for paintings, but an attempt to hear the artistic thinking of an era: its rhythm, tension, space, light and movement.</p>
+  </section>
+
+  <section id="periods">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">01 / Historical map</div>
+        <h2>Seven Artistic Worlds</h2>
+      </div>
+      <p>Each chapter explores a distinct visual language — from the first experiments in pictorial space to the expressive complexity of the Renaissance.</p>
+    </div>
+
+    <div class="regions editorial-list">
+      <article class="region-card card-france">
+        <div class="chapter-meta"><span class="card-number">01 / IT</span><span class="card-period">13th–14th century</span></div>
+        <div class="chapter-main"><h3>Italy</h3><p class="concept">Beyond the flatness of the icon: the emergence of volume, space and human emotion</p></div>
+        <div class="chapter-detail"><p class="artist-list">Giotto · Duccio · Simone Martini</p><div class="resource-links"><a href="PASTE_GITHUB_URL_HERE">GitHub ↗</a><a href="PASTE_YOUTUBE_URL_HERE">YouTube ↗</a></div></div>
+      </article>
+      <article class="region-card card-england">
+        <div class="chapter-meta"><span class="card-number">02 / FL</span><span class="card-period">15th century</span></div>
+        <div class="chapter-main"><h3>Florence</h3><p class="concept">Science, linear perspective, anatomy and the expressive power of line</p></div>
+        <div class="chapter-detail"><p class="artist-list">Brunelleschi · Donatello · Masaccio · Botticelli</p><div class="resource-links"><a href="PASTE_GITHUB_URL_HERE">GitHub ↗</a><a href="PASTE_YOUTUBE_URL_HERE">YouTube ↗</a></div></div>
+      </article>
+      <article class="region-card card-spain">
+        <div class="chapter-meta"><span class="card-number">03 / HR</span><span class="card-period">Late 15th–early 16th century</span></div>
+        <div class="chapter-main"><h3>The High Renaissance</h3><p class="concept">Ideal harmony, heroic scale and the pursuit of universal form</p></div>
+        <div class="chapter-detail"><p class="artist-list">Leonardo da Vinci · Raphael · Michelangelo</p><div class="resource-links"><a href="PASTE_GITHUB_URL_HERE">GitHub ↗</a><a href="PASTE_YOUTUBE_URL_HERE">YouTube ↗</a></div></div>
+      </article>
+      <article class="region-card card-france19">
+        <div class="chapter-meta"><span class="card-number">04 / IT</span><span class="card-period">15th century</span></div>
+        <div class="chapter-main"><h3>Regional Schools of Italy</h3><p class="concept">The lyricism of Umbria, the antique rigour of Padua and the luminous atmosphere of Venice</p></div>
+        <div class="chapter-detail"><p class="artist-list">Perugino · Mantegna · Giovanni Bellini</p><div class="resource-links"><a href="PASTE_GITHUB_URL_HERE">GitHub ↗</a><a href="PASTE_YOUTUBE_URL_HERE">YouTube ↗</a></div></div>
+      </article>
+      <article class="region-card card-germany">
+        <div class="chapter-meta"><span class="card-number">05 / VE</span><span class="card-period">16th century</span></div>
+        <div class="chapter-main"><h3>Venice</h3><p class="concept">The triumph of <em>colore</em>, atmospheric light and theatrical drama</p></div>
+        <div class="chapter-detail"><p class="artist-list">Giorgione · Titian · Veronese · Tintoretto</p><div class="resource-links"><a href="PASTE_GITHUB_URL_HERE">GitHub ↗</a><a href="PASTE_YOUTUBE_URL_HERE">YouTube ↗</a></div></div>
+      </article>
+      <article class="region-card card-france">
+        <div class="chapter-meta"><span class="card-number">06 / IT</span><span class="card-period">16th century</span></div>
+        <div class="chapter-main"><h3>Mannerism</h3><p class="concept">Subjectivity, elongated forms and intricate visual metaphor</p></div>
+        <div class="chapter-detail"><p class="artist-list">Pontormo · Bronzino · Parmigianino</p><div class="resource-links"><a href="PASTE_GITHUB_URL_HERE">GitHub ↗</a><a href="PASTE_YOUTUBE_URL_HERE">YouTube ↗</a></div></div>
+      </article>
+      <article class="region-card card-england">
+        <div class="chapter-meta"><span class="card-number">07 / NL</span><span class="card-period">15th–16th century</span></div>
+        <div class="chapter-main"><h3>The Netherlands</h3><p class="concept">Oil technique, the magic of detail, grotesque imagery and a philosophy of nature</p></div>
+        <div class="chapter-detail"><p class="artist-list">Jan van Eyck · Rogier van der Weyden · Hieronymus Bosch · Pieter Bruegel the Elder</p><div class="resource-links"><a href="PASTE_GITHUB_URL_HERE">GitHub ↗</a><a href="PASTE_YOUTUBE_URL_HERE">YouTube ↗</a></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="method" id="approach">
+    <div class="method-heading">
+      <div class="eyebrow">02 / Method</div>
+      <h2>From Image to Sound</h2>
+      <p>Generative audio as a way of interpreting artistic language — not illustrating it.</p>
+    </div>
+    <div class="method-list">
+      <div class="method-item"><b>01 / CONTEXT</b><span>Historical and aesthetic background of each period.</span></div>
+      <div class="method-item"><b>02 / VISUAL ANALYSIS</b><span>Composition, line, colour, light, texture and movement.</span></div>
+      <div class="method-item"><b>03 / SOUND MAPPING</b><span>Translating visual and conceptual qualities into sound processes.</span></div>
+      <div class="method-item"><b>04 / GENERATION</b><span>Algorithmic composition and a designed listening experience.</span></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>EchoForma / Italian Art, Reheard</span>
+    <span>Generative audio · Art history · Sound research</span>
+  </footer>
+</main>
+</body>
+</html>
