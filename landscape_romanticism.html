@@ -1,0 +1,860 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Landscape as a State of Mind | Romanticism in Art</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f3efe5;
+  --paper2: #e9e1d3;
+  --green: #30483e;
+  --green-dark: #20362e;
+  --gold: #b18b54;
+  --ink: #26352f;
+  --muted: #77786f;
+  --line: rgba(48,72,62,.2);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Manrope', sans-serif;
+  line-height: 1.8;
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  height: 75px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 20;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(243,239,229,.95);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-links a { transition: color .25s; }
+.nav-links a:hover { color: var(--gold); }
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+
+    background:
+        linear-gradient(
+            rgba(24, 43, 48, 0.48),
+            rgba(24, 43, 48, 0.58)
+        ),
+        url("https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=2000&q=85");
+
+    background-size: cover;
+    background-position: center;
+    color: #fff;
+}
+
+.hero::after {
+  content: "XIX";
+  position: absolute;
+  right: 7%;
+  bottom: -100px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 400px;
+  color: rgba(255,255,255,.035);
+  pointer-events: none;
+}
+
+.hero-content {
+  max-width: 850px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: #d3b77f;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  margin-bottom: 30px;
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+  font-size: clamp(65px, 9vw, 115px);
+  line-height: .87;
+  margin-bottom: 35px;
+}
+
+.hero-description {
+  max-width: 590px;
+  color: #e1e2d9;
+  font-size: 16px;
+  font-weight: 300;
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 55px;
+  color: #d3b77f;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.hero-meta::before {
+  content: "";
+  width: 55px;
+  height: 1px;
+  background: var(--gold);
+}
+
+section { padding: 110px 10%; }
+
+.section-number {
+  color: var(--gold);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(43px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.05;
+  margin-bottom: 35px;
+}
+
+.lead {
+  max-width: 850px;
+  color: #555d54;
+  font-size: 16px;
+}
+
+.lead p { margin-bottom: 20px; }
+
+.quote {
+  max-width: 850px;
+  margin: 55px 0;
+  padding: 28px 40px;
+  border-left: 2px solid var(--gold);
+  background: rgba(255,255,255,.3);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  line-height: 1.35;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  margin-top: 45px;
+}
+
+.info-card {
+  padding: 32px;
+  background: var(--paper2);
+  border: 1px solid var(--line);
+}
+
+.info-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 31px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.info-card p {
+  color: #60665e;
+  font-size: 14px;
+}
+
+.dark {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.dark .lead { color: #d4dcd3; }
+.dark .section-number { color: #d1b27b; }
+
+.dark-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  margin-top: 50px;
+}
+
+.dark-grid h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 500;
+  margin-bottom: 18px;
+}
+
+.dark-grid p {
+  color: #d5ddd4;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.artwork {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+  margin: 70px 0 100px;
+}
+
+.artwork:last-child { margin-bottom: 0; }
+
+.artwork:nth-child(even) .art-visual { order: 2; }
+
+.art-visual {
+  background: var(--paper2);
+  min-height: 390px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid var(--line);
+  position: relative;
+  padding: 35px;
+  text-align: center;
+}
+
+.art-visual::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(177,139,84,.45);
+  pointer-events: none;
+}
+
+.art-visual-content { position: relative; z-index: 1; }
+
+.art-visual .small-label {
+  display: block;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  margin-bottom: 22px;
+}
+
+.art-visual .art-title {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  line-height: 1.05;
+  margin-bottom: 25px;
+}
+
+.art-visual a {
+  display: inline-block;
+  color: var(--green);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 7px;
+  transition: .25s;
+}
+
+.art-visual a:hover {
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.art-caption {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 15px;
+  text-align: center;
+}
+
+.art-info .year {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.art-info h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.art-info .author {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.art-info p {
+  font-size: 14px;
+  margin-bottom: 17px;
+  color: #525a52;
+}
+
+.art-facts {
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.comparison { background: var(--paper2); }
+
+.comparison-intro {
+  max-width: 800px;
+  color: #62685f;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin-top: 45px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+  font-size: 13px;
+}
+
+th {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 25px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--green);
+  padding: 20px 17px;
+  border-bottom: 2px solid var(--gold);
+}
+
+td {
+  padding: 21px 17px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+td:first-child {
+  color: var(--green);
+  font-weight: 700;
+  width: 18%;
+}
+
+.conclusion-content {
+  max-width: 900px;
+  font-size: 15px;
+  color: #555d54;
+}
+
+.conclusion-content p { margin-bottom: 22px; }
+
+.final-thought {
+  margin-top: 45px;
+  padding: 35px 40px;
+  background: var(--green);
+  color: var(--paper);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 29px;
+  line-height: 1.35;
+}
+
+.sources { background: #e7e0d3; }
+
+.sources-intro {
+  color: var(--muted);
+  max-width: 800px;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.sources ol {
+  padding-left: 23px;
+  max-width: 950px;
+}
+
+.sources li {
+  padding: 8px 0 8px 7px;
+  color: #535b52;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(48,72,62,.1);
+}
+
+footer {
+  padding: 45px 10%;
+  background: var(--green-dark);
+  color: #dce1d8;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+}
+
+.back-top {
+  color: #d3b77f;
+  text-transform: uppercase;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media(max-width: 850px) {
+  nav { padding: 0 5%; }
+  .nav-links { gap: 12px; font-size: 9px; }
+  section { padding: 80px 7%; }
+  .artwork { gap: 35px; }
+  .art-visual { min-height: 330px; }
+}
+
+@media(max-width: 650px) {
+  nav { height: 65px; }
+  .logo { font-size: 20px; }
+  .nav-links { gap: 10px; }
+  .nav-links a:nth-child(2),
+  .nav-links a:nth-child(3),
+  .nav-links a:nth-child(4) { display: none; }
+
+  .hero {
+    min-height: 85vh;
+    padding: 130px 7% 80px;
+  }
+
+  .hero h1 { font-size: 65px; }
+  .hero::after { font-size: 220px; }
+
+  .info-grid, .dark-grid, .artwork {
+    grid-template-columns: 1fr;
+  }
+
+  .artwork:nth-child(even) .art-visual { order: 0; }
+  .art-info h3 { font-size: 39px; }
+  .quote { padding: 23px; font-size: 25px; }
+  .final-thought { padding: 25px; font-size: 25px; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#top" class="logo">Landscape / Romanticism</a>
+  <div class="nav-links">
+    <a href="#intro">Introduction</a>
+    <a href="#theory">Romanticism</a>
+    <a href="#artworks">Paintings</a>
+    <a href="#comparison">Comparison</a>
+    <a href="#sources">References</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-content">
+    <div class="eyebrow">Art History · 19th Century</div>
+    <h1>Landscape<br>as a State<br>of Mind</h1>
+    <p class="hero-description">
+      The Romantic perception of nature in European painting,
+      explored through the works of John Constable and Ivan Aivazovsky.
+    </p>
+    <div class="hero-meta">An Art Historical Study</div>
+  </div>
+</header>
+
+<section id="intro">
+  <div class="section-number">01 / Introduction</div>
+  <h2 class="section-title">Nature as a Reflection of the Inner World</h2>
+
+  <div class="lead">
+    <p>
+      The Romantic landscape occupies a special place in the history
+      of European art. Nature is no longer merely a background to human
+      activity; it becomes an independent artistic image capable of
+      expressing emotions, personal experiences and philosophical ideas.
+    </p>
+    <p>
+      Romantic painters were fascinated by natural forces, changing
+      weather, atmospheric effects and the vastness of the surrounding
+      world. Nature could be experienced as a source of harmony and
+      inspiration, but also as an embodiment of anxiety and the sublime.
+    </p>
+    <p>
+      This study examines the characteristics of the Romantic landscape
+      through two maritime paintings: John Constable's
+      <em>Chain Pier, Brighton</em> and Ivan Aivazovsky's
+      <em>Moonlit Night. Seashore</em>.
+    </p>
+  </div>
+
+  <div class="quote">
+    Landscape is not simply an image of a place,
+    but a way of expressing the emotional relationship
+    between humanity and the natural world.
+  </div>
+
+  <div class="section-number">Research Framework</div>
+  <h2 class="section-title" style="font-size:42px">Aim and Objectives</h2>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Aim of the Study</h3>
+      <p>
+        To identify the main features of the Romantic perception
+        of nature and explore how they are expressed in the works
+        of John Constable and Ivan Aivazovsky.
+      </p>
+    </div>
+
+    <div class="info-card">
+      <h3>Research Objectives</h3>
+      <p>
+        To examine the artistic principles of Romanticism;
+        explore the European Romantic landscape; analyse both paintings;
+        and compare their composition, lighting, colour and representation
+        of human presence.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="theory">
+  <div class="section-number">02 / Theoretical Background</div>
+  <h2 class="section-title">Romanticism and the Image of Nature</h2>
+
+  <div class="lead">
+    <p>
+      Romanticism emerged as an artistic movement that placed particular
+      importance on individuality, emotion, imagination and the inner
+      world of the human being. Within Romantic art, nature acquired
+      a powerful expressive role.
+    </p>
+  </div>
+
+  <div class="dark-grid">
+    <div>
+      <h3>The Romantic Artist</h3>
+      <p>
+        For the Romantic artist, personal experience, creative freedom
+        and emotional expression were essential. The aim was not simply
+        to reproduce the visible world, but to communicate the feelings
+        it inspired.
+      </p>
+      <p>
+        Landscape became a space in which humanity encountered nature,
+        sometimes representing solitude, anxiety or spiritual elevation.
+      </p>
+    </div>
+
+    <div>
+      <h3>The European Landscape Tradition</h3>
+      <p>
+        The European Romantic landscape developed through contrasts
+        of light and shadow, changing atmospheric conditions,
+        expressive skies and the power of water.
+      </p>
+      <p>
+        Seascapes held a special place in this tradition, offering
+        artists an opportunity to explore the scale of natural forces
+        and the emotional response they provoke.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="artworks">
+  <div class="section-number">03 / Analysis of the Paintings</div>
+  <h2 class="section-title">Two Visions of the Sea</h2>
+
+  <article class="artwork">
+    <div>
+      <div class="art-visual">
+        <div class="art-visual-content">
+          <span class="small-label">Artwork Reference</span>
+          <span class="art-title">Chain Pier,<br>Brighton</span>
+          <a href="https://www.tate.org.uk/art/artworks/constable-chain-pier-brighton-n00327"
+             target="_blank" rel="noopener noreferrer">
+            View the Painting ↗
+          </a>
+        </div>
+      </div>
+      <div class="art-caption">
+        John Constable. <em>Chain Pier, Brighton</em>. 1827
+      </div>
+    </div>
+
+    <div class="art-info">
+      <div class="year">1827 · Great Britain</div>
+      <h3>Chain Pier, Brighton</h3>
+      <div class="author">John Constable · Tate Britain</div>
+
+      <p>
+        In Constable's painting, the seascape takes on a narrative
+        and dramatic character. The space is filled with movement:
+        the sea, the sky and the shoreline form a unified,
+        constantly changing environment.
+      </p>
+
+      <p>
+        Everyday life in the coastal setting plays an important role.
+        Human figures and details of the shore are integrated into
+        the natural environment, helping to establish the scale
+        of the scene.
+      </p>
+
+      <p>
+        The expressive sky and the changing state of the sea intensify
+        the emotional atmosphere of the composition. Nature is not static:
+        it appears as a living and constantly changing force.
+      </p>
+
+      <div class="art-facts">
+        Location: Tate Britain · Dimensions: 127 × 182 cm
+      </div>
+    </div>
+  </article>
+
+  <article class="artwork">
+    <div>
+      <div class="art-visual">
+        <div class="art-visual-content">
+          <span class="small-label">Artwork Reference</span>
+          <span class="art-title">Moonlit Night.<br>Seashore</span>
+          <a href="https://rusmuseum.ru/"
+             target="_blank" rel="noopener noreferrer">
+            Visit the Russian Museum ↗
+          </a>
+        </div>
+      </div>
+      <div class="art-caption">
+        Ivan Aivazovsky. <em>Moonlit Night. Seashore</em>. 1885
+      </div>
+    </div>
+
+    <div class="art-info">
+      <div class="year">1885 · Russia</div>
+      <h3>Moonlit Night. Seashore</h3>
+      <div class="author">
+        Ivan Konstantinovich Aivazovsky · State Russian Museum
+      </div>
+
+      <p>
+        In Aivazovsky's work, the seascape is presented through
+        the atmosphere of nocturnal contemplation. Moonlight plays
+        the central role, creating a distinctive emotional quality
+        throughout the composition.
+      </p>
+
+      <p>
+        Light is reflected on the surface of the water, creating
+        a sense of depth and gentle movement. The contrast between
+        dark areas and the illuminated sea helps convey the quiet
+        and expressive character of the night landscape.
+      </p>
+
+      <p>
+        Unlike the dramatic representation of nature in Constable's
+        painting, Aivazovsky's work emphasizes intimacy, contemplation
+        and a sense of unity between humanity and nature.
+      </p>
+
+      <div class="art-facts">
+        Location: State Russian Museum · Dimensions: 18 × 23 cm
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="comparison" id="comparison">
+  <div class="section-number">04 / Comparative Analysis</div>
+  <h2 class="section-title">Similarities and Differences</h2>
+
+  <p class="comparison-intro">
+    Both paintings explore maritime subjects, yet the artists
+    organize pictorial space differently and create distinct
+    emotional interpretations of nature.
+  </p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>John Constable</th>
+          <th>Ivan Aivazovsky</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Space</td>
+          <td>A broad and expansive maritime landscape.</td>
+          <td>An intimate view of the shore and the sea.</td>
+        </tr>
+        <tr>
+          <td>Time of Day</td>
+          <td>Daylight.</td>
+          <td>Moonlit night.</td>
+        </tr>
+        <tr>
+          <td>Lighting</td>
+          <td>Changing natural light and an expressive sky.</td>
+          <td>Soft moonlight and its reflection on the water.</td>
+        </tr>
+        <tr>
+          <td>Emotional Mood</td>
+          <td>Drama, movement and the tension of natural forces.</td>
+          <td>Silence, contemplation and a meditative atmosphere.</td>
+        </tr>
+        <tr>
+          <td>Human Presence</td>
+          <td>Connected with everyday life in the coastal environment.</td>
+          <td>Secondary to the overall atmosphere of the scene.</td>
+        </tr>
+        <tr>
+          <td>Image of the Sea</td>
+          <td>An active, changing and expressive natural force.</td>
+          <td>A space of light, reflections and gentle movement.</td>
+        </tr>
+        <tr>
+          <td>Shared Features</td>
+          <td colspan="2">
+            The sea, the shore, the horizon and human presence;
+            an attempt to communicate the emotional impact of nature.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="conclusion">
+  <div class="section-number">05 / Conclusion</div>
+  <h2 class="section-title">Nature as an Artistic Experience</h2>
+
+  <div class="conclusion-content">
+    <p>
+      A comparison of John Constable's <em>Chain Pier, Brighton</em>
+      and Ivan Aivazovsky's <em>Moonlit Night. Seashore</em>
+      reveals the diversity of the Romantic perception of the sea.
+    </p>
+
+    <p>
+      Constable creates a large-scale and narrative image of the coastal
+      environment, emphasizing movement, changing weather conditions
+      and the interaction between humanity and nature.
+    </p>
+
+    <p>
+      Aivazovsky, in contrast, turns to an intimate nocturnal landscape
+      in which moonlight, reflections on the water and an overall
+      atmosphere of tranquillity become the principal expressive elements.
+    </p>
+
+    <p>
+      Although both artists focus on maritime subjects, they create
+      different emotional interpretations of nature. In both paintings,
+      landscape becomes a means of expressing artistic vision
+      and inner experience.
+    </p>
+  </div>
+
+  <div class="final-thought">
+    Two paintings, two states of nature:
+    from the movement and drama of the sea
+    to the silence and contemplation of a moonlit shore.
+  </div>
+</section>
+
+<section class="sources" id="sources">
+  <div class="section-number">06 / Bibliography</div>
+  <h2 class="section-title">Selected References</h2>
+
+  <p class="sources-intro">
+    The following authors and publications are associated with
+    the research. Full bibliographic details should be checked
+    against the original reference list before submission.
+  </p>
+
+  <ol>
+    <li>Ilyina, T. V. Studies on the History of European Art.</li>
+    <li>Shamshurina, L. S. Research on Art History.</li>
+    <li>Benois, A. N. Works on the History of Painting.</li>
+    <li>Ramazanov, N. A. Materials on the History of Russian Art.</li>
+    <li>Nekrasova, E. A. Studies on European Art.</li>
+    <li>Razdolskaya, V. I. Studies on the History of European Painting.</li>
+    <li>Turchin, V. S. Research on Romanticism in Art.</li>
+    <li>Antonova, E. L., and Turkina, V. G. Materials on Art History.</li>
+    <li>Manin, V. S. Studies on Russian Art.</li>
+    <li>Leslie, C. R. Materials on the Life and Work of John Constable.</li>
+    <li>Chegodaev, A. D. Studies on Western European Art.</li>
+    <li>Barsamov, N. S. Studies on Ivan Aivazovsky.</li>
+    <li>Oleinik, M. S. Research on the History of Painting.</li>
+    <li>Angaladyan, R. Studies on Art.</li>
+    <li>Nikolskaya, T. M. Research on Artistic Culture.</li>
+    <li>Orlova, E. G. Studies on Art History.</li>
+    <li>Tate. <em>The Great Landscapes: Constable</em>. Collection Catalogue.</li>
+  </ol>
+</section>
+
+<footer>
+  <div class="footer-logo">Landscape / Romanticism</div>
+  <div>A Study of European Painting · 19th Century</div>
+  <a class="back-top" href="#top">Back to Top ↑</a>
+</footer>
+
+</body>
+</html>
