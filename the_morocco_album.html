@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e9e5dc">
+<meta name="theme-color" content="#EFECE6">
 <title>The Morocco Album — EchoForma</title>
 <meta name="description" content="A sonic interpretation of Eugène Delacroix's 1832 journey to Morocco, through sketchbooks, letters, colour and the politics of looking.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,120 +11,178 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
- --paper:#e9e5dc;--paper-light:#f3f0e8;--ink:#282b27;--muted:#70736b;--line:#c9c4b8;
- --teal:#9bb8b2;--coral:#d58e76;--deep:#334b46;--ochre:#b58a54;--rust:#9a5e46;
- --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',monospace;--nav:76px;
+  --paper:#EFECE6;
+  --paper-light:#F6F3ED;
+  --paper-card:#E5E0D5;
+  --ink:#1F2421;
+  --deep:#182220;
+  --muted:#4A524D;
+  --line:#C9C4B8;
+  --teal:#5E8B7E;
+  --coral:#D97757;
+  --ochre:#B58A54;
+  --rust:#A85F46;
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif;
+  --mono:'DM Mono',monospace;
+  --nav:76px;
+  --content:1120px;
 }
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav) + 18px)}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 var(--sans)}
-a{color:inherit;text-decoration:none}button{font:inherit}
-.site-header{height:var(--nav);padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;background:rgba(233,229,220,.96);backdrop-filter:blur(12px)}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.site-header{
+  min-height:var(--nav);padding:0 max(32px,calc((100vw - var(--content))/2));
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30;
+  background:rgba(239,236,230,.97);backdrop-filter:blur(12px)
+}
 .brand{display:inline-flex;align-items:center;gap:12px;font:22px var(--serif);letter-spacing:-.045em;white-space:nowrap}
 .brand-mark{width:43px;height:31px;display:block}
-.nav{display:flex;gap:32px;align-items:center;font-size:12px;color:#59615b}
-.nav a{position:relative;padding:8px 0}.nav a:hover,.nav a.active{color:var(--deep)}
-.nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:1px;background:var(--coral)}
-.menu-toggle{display:none;background:none;border:0;font-size:22px;color:var(--ink)}
-.progress{height:2px;position:fixed;top:var(--nav);left:0;right:0;z-index:29;background:#d7d1c5}.progress span{display:block;height:100%;width:0;background:var(--coral)}
+.nav{display:flex;gap:32px;align-items:center;font-size:12px;color:var(--muted)}
+.nav a{position:relative;padding:8px 0}
+.nav a:hover,.nav a.active{color:var(--deep)}
+.nav a.active:after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;background:var(--coral)}
+.menu-toggle{display:none;background:none;border:1px solid var(--line);padding:7px 11px;color:var(--ink);cursor:pointer}
+.progress{height:2px;position:fixed;top:var(--nav);left:0;right:0;z-index:29;background:#D7D1C5}
+.progress span{display:block;height:100%;width:0;background:var(--coral)}
 .eyebrow,.label,.meta{font:10px var(--mono);letter-spacing:.17em;text-transform:uppercase}
 .eyebrow,.label{color:var(--rust)}
-.hero{min-height:690px;padding:105px 8vw 85px;position:relative;overflow:hidden;display:flex;align-items:center}
-.hero-copy{position:relative;z-index:2;max-width:760px}
+.hero{min-height:690px;padding:105px 32px 85px;position:relative;overflow:hidden;display:flex;align-items:center}
+.hero-copy{position:relative;z-index:2;width:100%;max-width:var(--content);margin:0 auto}
 .hero h1{font:400 clamp(64px,10vw,138px)/.91 var(--serif);letter-spacing:-.07em;margin:28px 0 32px}
 .hero h1 em{color:var(--rust);font-weight:400}
-.hero-lede{font:400 clamp(18px,2.1vw,23px)/1.55 var(--serif);max-width:590px;color:#555c53}
+.hero-lede{font:400 clamp(18px,2.1vw,23px)/1.55 var(--serif);max-width:590px;color:var(--muted)}
 .hero-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:42px}
-.button{display:inline-flex;align-items:center;gap:22px;padding:13px 17px;background:var(--deep);color:#f5f1e8;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:.2s}
-.button:hover{background:#243a35;transform:translateY(-2px)}
+.button{display:inline-flex;align-items:center;gap:22px;padding:13px 17px;background:var(--deep);color:var(--paper);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:background .2s,transform .2s}
+.button:hover{background:#263B35;transform:translateY(-2px)}
 .button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.hero-art{position:absolute;right:2vw;top:7%;width:min(47vw,650px);height:88%;opacity:.94}
+.hero-art{position:absolute;right:max(2vw,calc((100vw - 1440px)/2));top:7%;width:min(47vw,650px);height:88%;opacity:.78;pointer-events:none}
 .hero-art svg{width:100%;height:100%}
-.hero-index{position:absolute;right:4vw;bottom:36px;writing-mode:vertical-rl;font:10px var(--mono);letter-spacing:.15em;color:var(--muted)}
-.hero-caption{position:absolute;left:8vw;bottom:30px;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
-.section{padding:100px 8vw}
-.section-head{display:grid;grid-template-columns:1fr 2fr;gap:8vw;margin-bottom:58px}
-.section h2,.chapter h2{font:400 clamp(40px,5.4vw,70px)/1.03 var(--serif);letter-spacing:-.05em;margin:0}
-.intro{font:19px/1.6 var(--serif);color:#555c53;max-width:650px;margin:18px 0 0}
+.hero-index{position:absolute;right:32px;bottom:36px;writing-mode:vertical-rl;font:10px var(--mono);letter-spacing:.15em;color:var(--muted)}
+.hero-caption{position:absolute;left:max(32px,calc((100vw - var(--content))/2));bottom:30px;font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.section{padding:100px 32px}
+.section>*,
+.chapter>*{width:100%;max-width:var(--content);margin-left:auto;margin-right:auto}
+.section-head{display:grid;grid-template-columns:1fr 2fr;gap:64px;margin-bottom:58px}
+.section h2,.chapter h2{font:400 clamp(40px,5.4vw,70px)/1.03 var(--serif);letter-spacing:-.05em;margin-top:0;margin-bottom:0}
+.intro{font:19px/1.6 var(--serif);color:var(--muted);max-width:650px;margin:18px 0 0}
 .about{background:var(--paper-light);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:10vw}
-.statement{font:italic clamp(28px,3.3vw,43px)/1.25 var(--serif);color:var(--deep);max-width:530px}
-.copy p{color:#596057;margin:0 0 16px}
-.note{border-left:2px solid var(--coral);padding:4px 0 4px 18px;margin-top:30px;font-size:13px;color:#666b62}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.about-left .label{margin-bottom:20px}
+.about-left h2{margin-bottom:28px}
+.statement{font:italic clamp(28px,3.3vw,43px)/1.25 var(--serif);color:var(--deep);max-width:530px;margin:0}
+.copy p{color:var(--ink);margin:0 0 16px}
+.note{border-left:2px solid var(--coral);padding:8px 0 8px 18px;margin-top:26px;font-size:13px;color:var(--muted)}
 .layers{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:60px}
 .layer{border-top:1px solid var(--line);padding-top:17px}
 .layer b{display:block;color:var(--rust);font:10px var(--mono);letter-spacing:.14em;margin-bottom:12px}
 .layer h3{font:24px var(--serif);font-weight:400;margin:0 0 7px}
 .layer p{font-size:13px;color:var(--muted);margin:0}
-.journey{background:#dfe3dc}
+.journey{background:var(--deep);color:var(--paper)}
+.journey .label{color:#E9A184}
+.journey .intro{color:#D1D8D2}
 .route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:58px;position:relative}
-.route:before{content:"";position:absolute;top:16px;left:5%;right:5%;height:1px;background:#aab2a7}
+.route:before{content:"";position:absolute;top:16px;left:5%;right:5%;height:1px;background:rgba(239,236,230,.34)}
 .stop{position:relative;padding:48px 25px 0 0}
-.stop:before{content:"";position:absolute;top:9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--rust);border:4px solid #dfe3dc;box-shadow:0 0 0 1px var(--rust)}
-.stop .date{font:10px var(--mono);color:var(--rust);letter-spacing:.12em}
-.stop h3{font:27px var(--serif);font-weight:400;margin:9px 0}
-.stop p{font-size:13px;color:#5e665e;margin:0;max-width:230px}
-.chapters{background:var(--paper)}
-.chapter{padding:95px 8vw;border-top:1px solid var(--line)}
-.chapter:nth-child(even){background:var(--paper-light)}
-.chapter-top{display:grid;grid-template-columns:1fr 1.6fr;gap:8vw;margin-bottom:48px}
+.stop:before{content:"";position:absolute;top:9px;left:0;width:14px;height:14px;border-radius:50%;background:var(--coral);border:4px solid var(--deep);box-shadow:0 0 0 1px var(--coral)}
+.stop .date{font:10px var(--mono);color:#E9A184;letter-spacing:.12em}
+.stop h3{font:27px var(--serif);font-weight:400;margin:9px 0;color:var(--paper)}
+.stop p{font-size:13px;color:#D1D8D2;margin:0;max-width:230px}
+.journey .note{color:#D1D8D2;border-color:var(--coral)}
+.chapter{padding:95px 32px;border-top:1px solid var(--line)}
+.chapter:nth-of-type(even){background:var(--paper-light)}
+.chapter-top{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;margin-bottom:48px}
 .chapter h2{margin-top:14px}
 .chapter-deck{font:italic 24px/1.45 var(--serif);color:var(--deep);max-width:650px;margin:28px 0 0}
-.chapter-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:9vw}
-.prose{max-width:720px}
-.prose p{color:#565e56;margin:0 0 17px}
+.chapter-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);gap:64px;align-items:start}
+.prose{max-width:none;min-width:0}
+.prose p{color:var(--ink);margin:0 0 17px}
 .prose p.lead{font:20px/1.6 var(--serif);color:var(--ink)}
 .prose h3{font:28px var(--serif);font-weight:400;margin:34px 0 12px}
-.visual{height:280px;margin:30px 0 10px;position:relative;overflow:hidden;background:linear-gradient(145deg,#b8b9a7,#c99a73 45%,#687d70)}
+.media-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:30px 0 10px;align-items:stretch}
+.media-visual{min-width:0}
+.visual{height:100%;min-height:250px;margin:0;position:relative;overflow:hidden;background:linear-gradient(145deg,#B8B9A7,#C99A73 45%,#687D70)}
 .visual:before{content:"";position:absolute;inset:30% -10% -30%;border-radius:50% 50% 0 0;background:rgba(56,76,65,.72);transform:rotate(-8deg)}
 .visual:after{content:"";position:absolute;inset:55% -5% -35%;border-radius:50% 50% 0 0;background:rgba(154,94,70,.7);transform:rotate(7deg)}
-.visual .glow{position:absolute;width:110px;height:110px;border-radius:50%;right:18%;top:15%;background:#e5c28d;filter:blur(2px);opacity:.85}
-.visual.v2{background:linear-gradient(135deg,#d2c7ad,#8d9c8d 50%,#435b50)}
-.visual.v3{background:linear-gradient(180deg,#c7c9bd,#e2ded1 50%,#768b82)}
-.visual.v4{background:linear-gradient(130deg,#6e7775,#c78f6c 48%,#394d4a)}
-.visual.v5{background:linear-gradient(180deg,#9aa9a5,#d4cfc0 55%,#5d726a)}
-.caption{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:28px}
-.aside-card{border-top:1px solid var(--line);padding-top:15px;margin-bottom:28px}
-.aside-card .label{margin-bottom:10px}
+.visual .glow{position:absolute;width:110px;height:110px;border-radius:50%;right:18%;top:15%;background:#E5C28D;filter:blur(2px);opacity:.85}
+.visual.v2{background:linear-gradient(135deg,#D2C7AD,#8D9C8D 50%,#435B50)}
+.visual.v3{background:linear-gradient(180deg,#C7C9BD,#E2DED1 50%,#768B82)}
+.visual.v4{background:linear-gradient(130deg,#6E7775,#C78F6C 48%,#394D4A)}
+.caption{font:9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 0}
+.video-frame{position:relative;width:100%;aspect-ratio:16/9;min-height:250px;background:var(--deep);overflow:hidden;border:1px solid rgba(24,34,32,.18)}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-placeholder{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:10px;color:var(--paper);font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:20px;pointer-events:none}
+.video-frame iframe[src*="VIDEO_ID"] + .video-placeholder{display:flex}
+.video-placeholder strong{font:italic 22px var(--serif);letter-spacing:0;text-transform:none;color:#E9A184}
+.aside-card{background:var(--paper-card);border:1px solid #C9C2B5;padding:20px;margin:0 0 18px;transition:transform .2s,border-color .2s}
+.aside-card:hover{transform:translateY(-2px);border-color:var(--teal)}
+.aside-card .label{margin-bottom:10px;color:#465A50}
 .aside-card p{font-size:13px;color:var(--muted);margin:0}
-.sound-card{margin-top:45px;padding:32px 35px;background:var(--deep);color:#f2eee5;display:grid;grid-template-columns:1fr 1fr;gap:35px;position:relative;overflow:hidden}
-.sound-card:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;right:-100px;top:-145px;box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff06}
-.sound-card .label{color:#e1b58d}
+.sound-card{margin-top:45px;padding:32px 35px;background:var(--deep);color:var(--paper);display:grid;grid-template-columns:1fr 1fr;gap:35px;position:relative;overflow:hidden}
+.sound-card:after{content:"";position:absolute;width:300px;height:300px;border:1px solid #ffffff25;border-radius:50%;right:-100px;top:-145px;box-shadow:0 0 0 30px #ffffff08,0 0 0 65px #ffffff06;pointer-events:none}
+.sound-card .label{color:#E9A184}
 .sound-card h3{font:30px var(--serif);font-weight:400;margin:9px 0}
-.sound-card p{font-size:13px;color:#d0d6ce;max-width:440px;margin:0}
+.sound-card p{font-size:13px;color:#D1D8D2;max-width:440px;margin:0}
 .sound-links{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center}
 .sound-link{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid #ffffff35;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.sound-link span:last-child{color:#e1b58d;font-size:16px}
-.sound-link.pending{opacity:.55;cursor:default}
-.method{background:#d7d9d0}
-.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:8vw}
+.sound-link span:last-child{color:#E9A184;font-size:16px}
+.sound-link.pending{opacity:.68;cursor:default}
+.method{background:#E1E2DA}
+.method-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px}
 .method-list{counter-reset:method}
-.method-item{counter-increment:method;border-top:1px solid #b8bcb2;padding:17px 0;display:grid;grid-template-columns:38px 1fr;gap:15px}
+.method-item{counter-increment:method;border-top:1px solid #B8BCB2;padding:17px 0;display:grid;grid-template-columns:38px 1fr;gap:15px}
 .method-item:before{content:"0" counter(method);font:10px var(--mono);color:var(--rust);padding-top:5px}
 .method-item h3{font:22px var(--serif);font-weight:400;margin:0 0 5px}
-.method-item p{font-size:13px;color:#626a61;margin:0}
+.method-item p{font-size:13px;color:var(--muted);margin:0}
 .references{background:var(--paper-light)}
-.refs-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:8vw}
-.refs-grid ol{margin:0;padding-left:20px;color:#5d645c;font-size:13px}
+.refs-grid{display:grid;grid-template-columns:1fr 1.7fr;gap:64px}
+.refs-grid ol{margin:0;padding-left:20px;color:var(--muted);font-size:13px}
 .refs-grid li{padding:0 0 13px 8px}
-.footer{padding:34px 8vw;background:#293b35;color:#e3e5dc;display:flex;justify-content:space-between;gap:20px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.footer{padding:34px max(32px,calc((100vw - var(--content))/2));background:var(--deep);color:var(--paper);display:flex;justify-content:space-between;gap:20px;font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}
 .footer a{color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 @media(max-width:850px){
- .nav{display:none;position:absolute;top:var(--nav);left:0;right:0;background:var(--paper);padding:22px 7vw;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:12px}
- .nav.open{display:flex}.menu-toggle{display:block}
- .hero{min-height:690px;padding:85px 7vw 85px;align-items:flex-start}.hero-art{width:90vw;height:48%;top:auto;bottom:22px;right:-15vw;opacity:.62}
- .hero h1{font-size:clamp(62px,14vw,100px)}.hero-index{display:none}
- .section,.chapter{padding:75px 7vw}.section-head,.chapter-top,.refs-grid{grid-template-columns:1fr;gap:18px}
- .about-grid,.chapter-body,.method-grid{grid-template-columns:1fr;gap:35px}
- .layers{grid-template-columns:1fr 1fr;gap:25px}
- .route{grid-template-columns:1fr 1fr;row-gap:25px}.route:before{display:none}
- .stop{padding:28px 15px 0 0}.stop:before{top:0}
- .sound-card{grid-template-columns:1fr;padding:27px 24px}
- .footer{flex-direction:column}
+  .nav{display:none;position:absolute;top:var(--nav);left:0;right:0;background:var(--paper);padding:22px 32px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:12px}
+  .nav.open{display:flex}
+  .menu-toggle{display:block}
+  .hero{min-height:690px;padding:85px 32px}
+  .hero-art{width:90vw;height:48%;top:auto;bottom:22px;right:-15vw;opacity:.48}
+  .hero h1{font-size:clamp(62px,14vw,100px)}
+  .hero-index{display:none}
+  .section,.chapter{padding:75px 32px}
+  .section-head,.chapter-top,.refs-grid{grid-template-columns:1fr;gap:18px}
+  .about-grid,.chapter-body,.method-grid{grid-template-columns:1fr;gap:35px}
+  .about-grid{gap:32px}
+  .layers{grid-template-columns:1fr 1fr;gap:25px}
+  .route{grid-template-columns:1fr 1fr;row-gap:25px}
+  .route:before{display:none}
+  .stop{padding:28px 15px 0 0}
+  .stop:before{top:0}
+  .sound-card{grid-template-columns:1fr;padding:27px 24px}
 }
-@media(max-width:480px){.layers{grid-template-columns:1fr}.route{grid-template-columns:1fr}.stop{padding-left:24px}.stop:before{left:0}}
+@media(max-width:768px){
+  .media-grid{grid-template-columns:1fr;gap:18px}
+  .visual{min-height:230px}
+  .video-frame{min-height:0}
+}
+@media(max-width:480px){
+  .site-header{padding:0 20px}
+  .section,.chapter{padding:64px 20px}
+  .hero{padding:75px 20px}
+  .hero-caption{left:20px;right:20px;bottom:18px}
+  .layers,.route{grid-template-columns:1fr}
+  .stop{padding:28px 0 0 24px}
+  .stop:before{left:0}
+  .footer{padding:28px 20px;flex-direction:column}
+  .media-grid{gap:14px}
+  .sound-card{padding:25px 20px}
+}
 </style>
 </head>
-<body>
+<body id="top">
 <div class="progress"><span id="progressBar"></span></div>
 <header class="site-header">
   <a class="brand"
@@ -145,7 +203,8 @@ a{color:inherit;text-decoration:none}button{font:inherit}
     <span>EchoForma</span>
   </a>
 
-  <nav class="site-nav" aria-label="Main navigation">
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation">☰</button>
+  <nav class="nav" id="nav" aria-label="Main navigation">
     <a href="https://polinastolbova.github.io/echoforma/projects.html">Projects</a>
     <a href="https://polinastolbova.github.io/echoforma/research.html">Research</a>
   </nav>
@@ -181,22 +240,26 @@ a{color:inherit;text-decoration:none}button{font:inherit}
 </section>
 
 <section class="section about" id="about">
- <div class="section-head"><div class="label">01 / Project premise</div><div><h2>Not a reconstruction.<br>An act of listening.</h2><p class="intro">What can a sound work learn from a painter's travel album? What remains audible in a fragment of writing, a quick sketch, a colour note or a remembered street?</p></div></div>
- <div class="about-grid">
-  <div class="statement">“I am completely overwhelmed by everything I have seen.” — Delacroix, Tangier, January 1832</div>
-  <div class="copy">
-   <p>In 1832, Eugène Delacroix travelled to North Africa as part of a French diplomatic mission led by the Comte de Mornay. During approximately six months in Morocco and the wider region, he filled notebooks with drawings, watercolours and written observations. The journey became a lasting source of images and ideas for his work.</p>
-   <p><em>The Morocco Album</em> approaches this archive as a score — not a literal score with fixed notes, but a collection of fragments that can be translated into sonic form. A street description may suggest layers of activity; a note about light may become a shift in spectral colour; the rhythm of a sentence may inform duration or pacing.</p>
-   <p>The resulting soundscapes are contemporary interpretations. They do not claim to reproduce the acoustic reality of Morocco in 1832.</p>
-   <div class="note"><strong>Research position.</strong> Delacroix's account is a situated European gaze, produced within a diplomatic and colonial context. The project keeps that position visible rather than treating the album as a transparent or complete portrait of Moroccan life.</div>
+  <div class="about-grid">
+    <div class="about-left">
+      <div class="label">01 / Project premise</div>
+      <h2>Not a reconstruction.<br>An act of listening.</h2>
+      <p class="intro">What can a sound work learn from a painter's travel album? What remains audible in a fragment of writing, a quick sketch, a colour note or a remembered street?</p>
+      <p class="statement">“I am completely overwhelmed by everything I have seen.” — Delacroix, Tangier, January 1832</p>
+    </div>
+    <div class="copy">
+      <p>In 1832, Eugène Delacroix travelled to North Africa as part of a French diplomatic mission led by the Comte de Mornay. During approximately six months in Morocco and the wider region, he filled notebooks with drawings, watercolours and written observations. The journey became a lasting source of images and ideas for his work.</p>
+      <p><em>The Morocco Album</em> approaches this archive as a score — not a literal score with fixed notes, but a collection of fragments that can be translated into sonic form. A street description may suggest layers of activity; a note about light may become a shift in spectral colour; the rhythm of a sentence may inform duration or pacing.</p>
+      <p>The resulting soundscapes are contemporary interpretations. They do not claim to reproduce the acoustic reality of Morocco in 1832.</p>
+      <div class="note"><strong>Research position.</strong> Delacroix's account is a situated European gaze, produced within a diplomatic and colonial context. The project keeps that position visible rather than treating the album as a transparent or complete portrait of Moroccan life.</div>
+    </div>
   </div>
- </div>
- <div class="layers">
-  <div class="layer"><b>01 / ARCHIVE</b><h3>Sketchbooks</h3><p>Fragments, gestures, dates, annotations and the immediacy of looking.</p></div>
-  <div class="layer"><b>02 / LANGUAGE</b><h3>Letters</h3><p>Descriptions, impressions and the rhythm of a travelling observer's words.</p></div>
-  <div class="layer"><b>03 / MATERIAL</b><h3>Colour</h3><p>Ochres, greens, reds and changing light as parameters for sonic design.</p></div>
-  <div class="layer"><b>04 / CRITIQUE</b><h3>Perspective</h3><p>Who observes, who is represented, and whose voices remain outside the archive?</p></div>
- </div>
+  <div class="layers">
+    <div class="layer"><b>01 / ARCHIVE</b><h3>Sketchbooks</h3><p>Fragments, gestures, dates, annotations and the immediacy of looking.</p></div>
+    <div class="layer"><b>02 / LANGUAGE</b><h3>Letters</h3><p>Descriptions, impressions and the rhythm of a travelling observer's words.</p></div>
+    <div class="layer"><b>03 / MATERIAL</b><h3>Colour</h3><p>Ochres, greens, reds and changing light as parameters for sonic design.</p></div>
+    <div class="layer"><b>04 / CRITIQUE</b><h3>Perspective</h3><p>Who observes, who is represented, and whose voices remain outside the archive?</p></div>
+  </div>
 </section>
 
 <section class="section journey" id="journey">
@@ -218,7 +281,26 @@ a{color:inherit;text-decoration:none}button{font:inherit}
    <p>The notebook is therefore not a stable, complete account. It is fragmentary by nature, shaped by the speed of travel and the limits of what could be seen, remembered or recorded. This incompleteness is part of its expressive force.</p>
    <h3>Sonic translation</h3>
    <p>For sound, the sketchbook suggests short gestures, interrupted phrases, unstable textures and layers that appear only briefly. A generative system could treat each note as an event: a small sonic mark whose duration and density respond to the pace of the written observation.</p>
-   <div class="visual"><span class="glow"></span></div><div class="caption">Visual study / fragment, gesture, annotation</div>
+   <div class="media-grid">
+      <div class="media-visual">
+        <!-- IMAGE PLACEHOLDER: replace this abstract illustration with the section-specific archival image for sketchbook. -->
+        <div class="visual"><span class="glow"></span></div>
+        <div class="caption">Visual study / fragment, gesture, annotation</div>
+      </div>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID_1"
+          title="Notebook fragments video"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+        <div class="video-placeholder" aria-hidden="true">
+          <strong>Video coming soon</strong>
+          <span>Replace VIDEO_ID_1 with a YouTube video ID</span>
+        </div>
+      </div>
+    </div>
   </div>
   <aside><div class="aside-card"><div class="label">Archive prompt</div><p>What is recorded immediately? What is added later? How does the time between seeing and writing alter the record?</p></div><div class="aside-card"><div class="label">Sound prompt</div><p>Build a composition from brief events and pauses. Let some gestures remain unfinished or recur in altered form.</p></div></aside>
  </div>
@@ -234,7 +316,26 @@ a{color:inherit;text-decoration:none}button{font:inherit}
    <p>Rather than treating the letters as neutral descriptions, this project listens to their rhetorical energy: the speed of the sentence, the accumulation of details, the sudden shift from observation to judgement.</p>
    <h3>Sonic translation</h3>
    <p>Text can become temporal material. Sentence length might shape phrase duration; punctuation might create pauses; recurring words or images might become motifs. A spoken voice is not required: the structure of language itself can be translated into synthesis and rhythm.</p>
-   <div class="visual v2"><span class="glow"></span></div><div class="caption">Visual study / writing as rhythm and duration</div>
+   <div class="media-grid">
+      <div class="media-visual">
+        <!-- IMAGE PLACEHOLDER: replace this abstract illustration with the section-specific archival image for letters. -->
+        <div class="visual v2"><span class="glow"></span></div>
+        <div class="caption">Visual study / writing as rhythm and duration</div>
+      </div>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID_2"
+          title="The rhythm of a letter video"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+        <div class="video-placeholder" aria-hidden="true">
+          <strong>Video coming soon</strong>
+          <span>Replace VIDEO_ID_2 with a YouTube video ID</span>
+        </div>
+      </div>
+    </div>
   </div>
   <aside><div class="aside-card"><div class="label">Text fragment</div><p>“At every step, there are pictures ready-made...” — Delacroix, letter from Meknes, 2 April 1832. Translation adapted from the supplied Russian text.</p></div><div class="aside-card"><div class="label">Sound prompt</div><p>Translate one paragraph into a sequence of sonic events. Preserve its rhythm, but do not simply read it aloud.</p></div></aside>
  </div>
@@ -250,7 +351,26 @@ a{color:inherit;text-decoration:none}button{font:inherit}
    <p>This offers a productive bridge to sound. A colour-to-sound translation should not rely on simplistic fixed correspondences. Instead, it can establish a consistent artistic system in which colour relationships inform spectral balance, harmonic density, noise content and dynamics.</p>
    <h3>Sonic translation</h3>
    <p>Ochre might suggest a warm, resonant spectrum; green could inform a more complex balance of partials; red might be associated with increased intensity or saturation. These are compositional choices, not universal colour meanings. The mapping should be documented and open to revision.</p>
-   <div class="visual v3"><span class="glow"></span></div><div class="caption">Visual study / palette as a field of sonic parameters</div>
+   <div class="media-grid">
+      <div class="media-visual">
+        <!-- IMAGE PLACEHOLDER: replace this abstract illustration with the section-specific archival image for colour. -->
+        <div class="visual v3"><span class="glow"></span></div>
+        <div class="caption">Visual study / palette as a field of sonic parameters</div>
+      </div>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID_3"
+          title="A chromatic soundscape video"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+        <div class="video-placeholder" aria-hidden="true">
+          <strong>Video coming soon</strong>
+          <span>Replace VIDEO_ID_3 with a YouTube video ID</span>
+        </div>
+      </div>
+    </div>
   </div>
   <aside><div class="aside-card"><div class="label">Palette study</div><p>Ochre / rust / deep green / mineral blue / chalk white. A provisional palette drawn from the descriptions in the research text.</p></div><div class="aside-card"><div class="label">Sound prompt</div><p>Design a small palette of timbres. Define what each colour changes in the sound, then test how the colours interact.</p></div></aside>
  </div>
@@ -266,7 +386,26 @@ a{color:inherit;text-decoration:none}button{font:inherit}
    <p>The project treats these passages as invitations to research the cultural practices they refer to — not as permission to invent their sounds. Where possible, sound materials should come from documented recordings, contemporary practitioners, historical research and clearly credited sources.</p>
    <h3>Sonic translation</h3>
    <p>A sound work might explore the structure of a public space, the movement between interior and exterior, or the layering of events during a celebration. It should distinguish researched sound material from the artist's own imagined or synthesised interpretation.</p>
-   <div class="visual v4"><span class="glow"></span></div><div class="caption">Visual study / public space, interior, encounter</div>
+   <div class="media-grid">
+      <div class="media-visual">
+        <!-- IMAGE PLACEHOLDER: replace this abstract illustration with the section-specific archival image for everyday. -->
+        <div class="visual v4"><span class="glow"></span></div>
+        <div class="caption">Visual study / public space, interior, encounter</div>
+      </div>
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/VIDEO_ID_4"
+          title="Spaces of encounter video"
+          loading="lazy"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+        <div class="video-placeholder" aria-hidden="true">
+          <strong>Video coming soon</strong>
+          <span>Replace VIDEO_ID_4 with a YouTube video ID</span>
+        </div>
+      </div>
+    </div>
   </div>
   <aside><div class="aside-card"><div class="label">Research question</div><p>Whose everyday life enters the notebook? Whose voice is mediated by Delacroix, and whose is absent?</p></div><div class="aside-card"><div class="label">Sound prompt</div><p>Construct a layered environment while keeping a clear distinction between field recordings, sourced material and synthetic interpretation.</p></div></aside>
  </div>
@@ -303,16 +442,39 @@ a{color:inherit;text-decoration:none}button{font:inherit}
 </main>
 <footer class="footer"><div>© EchoForma · The Morocco Album</div><div>Archive / Listening / Generative sound</div><a href="#top">Back to top ↑</a></footer>
 <script>
-const nav=document.getElementById('nav');
-document.getElementById('menuToggle').addEventListener('click',()=>{
- const open=nav.classList.toggle('open');
- document.getElementById('menuToggle').setAttribute('aria-expanded',String(open));
-});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
-window.addEventListener('scroll',()=>{
- const d=document.documentElement,max=d.scrollHeight-d.clientHeight;
- document.getElementById('progressBar').style.width=(max>0?d.scrollTop/max*100:0)+'%';
-});
+const nav = document.getElementById('nav');
+const menuToggle = document.getElementById('menuToggle');
+const progressBar = document.getElementById('progressBar');
+
+if (nav && menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    menuToggle.textContent = isOpen ? '×' : '☰';
+  });
+
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.textContent = '☰';
+    });
+  });
+}
+
+function updateReadingProgress() {
+  const documentElement = document.documentElement;
+  const scrollableHeight = documentElement.scrollHeight - documentElement.clientHeight;
+  const progress = scrollableHeight > 0
+    ? (documentElement.scrollTop / scrollableHeight) * 100
+    : 0;
+  if (progressBar) progressBar.style.width = `${progress}%`;
+}
+window.addEventListener('scroll', updateReadingProgress, { passive: true });
+window.addEventListener('resize', updateReadingProgress);
+updateReadingProgress();
 </script>
 </body>
 </html>
