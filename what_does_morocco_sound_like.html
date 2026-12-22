@@ -226,6 +226,41 @@
       font-family: var(--serif);
       font-size: 16px;
     }
+    .related-study {
+      margin-top: 24px;
+      padding: 17px 19px 16px;
+      border: 1px solid rgba(21, 45, 53, .2);
+      border-left: 3px solid var(--majorelle);
+      background: rgba(255, 248, 236, .58);
+    }
+    .related-study-kicker {
+      margin: 0 0 8px;
+      color: var(--terracotta-dark);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .related-study-copy {
+      margin: 0;
+      color: var(--ink-soft);
+      font-family: var(--serif);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .related-study-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 13px;
+      color: var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .related-study-link:hover { color: var(--terracotta-dark); }
 
     /* Project / patch cards */
     .projects { padding: 68px var(--gutter) 88px; }
@@ -275,7 +310,8 @@
       top: 72px;
       width: 170px;
       height: 105px;
-      opacity: .85;
+      opacity: .3;
+      z-index: 0;
       pointer-events: none;
       background-repeat: no-repeat;
       background-size: 100% 100%;
@@ -295,7 +331,7 @@
     .project-card.storm { border-top: 4px solid var(--saffron); background: #eee5c9; }
     .project-card.medina { border-top: 4px solid var(--majorelle); background: #e2e9e7; }
     .project-card.blue-city { border-top: 4px solid var(--blue); background: #dcebf0; }
-    .project-card.pd { border-top: 4px solid var(--tile); background: #e6e8d6; }
+    .project-card.pd { border-top: 4px solid var(--tile); background: #e6e8d6; grid-column: 1 / -1; }
     .card-top {
       position: relative;
       z-index: 1;
@@ -507,6 +543,17 @@
           These are artistic sound studies, not documentary recordings.
           Field recordings can become a next layer of the project.
         </div>
+
+        <aside class="related-study" aria-label="Related archival research">
+          <p class="related-study-kicker">Related archival research</p>
+          <p class="related-study-copy">
+            Exploring the visual and historical context behind these landscapes
+            in <em>The Morocco Album</em> (Eugène Delacroix).
+          </p>
+          <a class="related-study-link" href="the_morocco_album.html">
+            View Delacroix Study <span aria-hidden="true">↗</span>
+          </a>
+        </aside>
       </div>
     </section>
 
@@ -514,7 +561,7 @@
       <div class="projects-heading">
         <div>
           <p class="section-kicker">The sound sketches</p>
-          <h2>Four environments.<br>Several ways of listening.</h2>
+          <h2>Five environments.<br>Several ways of listening.</h2>
         </div>
         <p>Open a sketch to watch its sound in motion ↗</p>
       </div>
