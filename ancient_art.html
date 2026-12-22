@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,13 +12,39 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:inherit}.topline{height:4px;background:linear-gradient(90deg,#49392f,#9b7653,#d2b792,#5c4638)}
 .site-header{max-width:var(--width);margin:auto;padding:23px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:inline-flex;align-items:center;gap:10px;color:#303a43;text-decoration:none;font-size:21px;font-weight:750;letter-spacing:-.055em;white-space:nowrap}.brand-mark{width:36px;height:29px;display:block;flex:none}.nav{display:flex;align-items:center;gap:30px;font-size:11px;letter-spacing:.11em;text-transform:uppercase;color:#626d72}.nav a{text-decoration:none;padding:5px 0 7px;border-bottom:1px solid transparent;transition:.2s}.nav a:hover,.nav a:focus-visible{color:#303a43;border-color:var(--coral);outline:none}
 main{overflow:hidden}.hero{max-width:var(--width);min-height:570px;margin:auto;padding:75px var(--gutter) 66px;display:grid;grid-template-columns:1.1fr .9fr;gap:45px;align-items:center}.eyebrow,.label{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ochre)}.eyebrow{display:flex;align-items:center;gap:10px;margin-bottom:22px}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(234,161,139,.16)}h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(54px,7.7vw,100px);font-weight:400;line-height:.92;letter-spacing:-.065em;margin:0 0 25px;max-width:740px}h1 em{color:var(--brown);font-weight:400}.lead{max-width:620px;font-family:Georgia,serif;font-size:clamp(18px,2vw,23px);line-height:1.5;color:#65574b;margin:0}.hero-note{margin-top:30px;padding-left:17px;border-left:1px solid var(--ochre);max-width:440px;color:var(--muted);font-size:12px}.hero-art{height:390px;position:relative;overflow:hidden;border:1px solid rgba(93,69,53,.2);background:radial-gradient(ellipse at 50% 70%,#c49a68 0,#8a6749 20%,#4b4035 48%,#252a27 100%)}.hero-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(255,255,255,.07) 32px),linear-gradient(90deg,transparent 49.8%,rgba(255,255,255,.12) 50%,transparent 50.2%);mix-blend-mode:screen}.hero-art:after{content:"";position:absolute;width:58%;height:68%;left:21%;bottom:-10%;border:1px solid rgba(228,199,154,.65);border-radius:50% 50% 4% 4%;clip-path:polygon(0 100%,8% 30%,27% 12%,50% 0,74% 14%,94% 34%,100% 100%);background:linear-gradient(135deg,rgba(195,155,105,.1),rgba(226,188,132,.35));box-shadow:0 0 70px rgba(220,169,102,.22)}.sun{position:absolute;width:125px;height:125px;border-radius:50%;left:calc(50% - 62px);top:50px;background:radial-gradient(circle,#f1d7a8 0,#c99a61 38%,rgba(201,154,97,.04) 72%,transparent 73%);filter:blur(1px)}.hero-art-label{position:absolute;z-index:2;bottom:17px;left:19px;right:19px;display:flex;justify-content:space-between;color:#f2e7d5;font:9px "Courier New",monospace;letter-spacing:.14em;text-transform:uppercase}
-.rule{max-width:var(--width);margin:auto;padding:0 var(--gutter)}.rule span{height:1px;background:var(--line);display:block}.intro{max-width:var(--width);margin:auto;padding:55px var(--gutter) 38px;display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}.intro h2,.collection-head h2,.closing h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em}.intro h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:10px 0 0}.intro-copy{max-width:690px;color:#62584f;font-size:14px}.intro-copy p{margin:0 0 12px}.collection{max-width:var(--width);margin:auto;padding:30px var(--gutter) 88px}.collection-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:23px}.collection-head h2{font-size:34px;margin:8px 0 0}.collection-head p{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}.period-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.period-card{background:var(--card);border:1px solid rgba(93,69,53,.14);box-shadow:0 14px 40px rgba(54,43,33,.055);display:grid;grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);min-height:285px;overflow:hidden;transition:transform .25s,border-color .25s}.period-card:hover{transform:translateY(-3px);border-color:rgba(155,116,76,.55)}.period-art{position:relative;min-height:100%;overflow:hidden;background:#5b4938}.period-art:before,.period-art:after{content:"";position:absolute}.period-art .art-index{position:absolute;z-index:2;left:15px;top:15px;color:#f3e7d6;font:10px "Courier New",monospace;letter-spacing:.12em}.period-art .motif{position:absolute;inset:0;display:grid;place-items:center;color:rgba(242,222,188,.9);font-family:Georgia,serif;font-size:clamp(55px,7vw,90px);text-shadow:0 5px 28px rgba(0,0,0,.2)}
-.art-paleo{background:radial-gradient(ellipse at 50% 75%,#bd8b5a,#604633 55%,#292824)}.art-paleo:before{width:56%;height:36%;left:22%;top:35%;border:8px solid #d5b68b;border-radius:50% 50% 44% 42%;transform:rotate(-12deg);opacity:.8}.art-paleo:after{width:17%;height:27%;left:42%;top:27%;border:5px solid #e4c69c;border-radius:50% 50% 38% 38%;box-shadow:0 80px 0 -18px #d6b68b;opacity:.8}
-.art-sumer{background:linear-gradient(160deg,#b88e5d,#705039 54%,#302b25)}.art-sumer:before{left:18%;right:18%;bottom:18%;height:52%;background:repeating-linear-gradient(0deg,#d1ad79 0 15px,#8d6848 16px 21px);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}.art-sumer:after{left:35%;top:14%;width:30%;height:34%;background:repeating-linear-gradient(0deg,#dfbd8b 0 13px,#99724d 14px 18px);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%)}
-.art-babylon{background:linear-gradient(145deg,#283a42,#98724e 58%,#382b25)}.art-babylon:before{inset:18% 12%;background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(238,199,145,.7) 14px 18px),repeating-linear-gradient(90deg,transparent 0 24px,rgba(238,199,145,.5) 25px 28px);border:1px solid rgba(238,199,145,.7)}.art-babylon:after{width:38%;height:38%;left:31%;top:32%;border:5px double #e1bd89;border-radius:50% 50% 8% 8%;opacity:.8}
-.art-egypt{background:linear-gradient(160deg,#d0b17d,#856443 58%,#38332a)}.art-egypt:before{left:14%;right:14%;bottom:16%;height:60%;background:linear-gradient(135deg,#e1c28d,#8c6844);clip-path:polygon(0 100%,50% 0,100% 100%);filter:drop-shadow(0 8px 15px rgba(0,0,0,.2))}.art-egypt:after{left:45%;top:20%;width:10%;height:38%;border-radius:45% 45% 15% 15%;background:#dfc18e;box-shadow:-42px 35px 0 -12px #dfc18e,42px 35px 0 -12px #dfc18e}
-.art-persia{background:radial-gradient(ellipse at 50% 40%,#c49b67,#6a4c36 65%,#282925)}.art-persia:before{left:12%;right:12%;bottom:18%;height:48%;border:8px solid #e1c28e;border-bottom:0;border-radius:50% 50% 0 0}.art-persia:after{left:23%;right:23%;bottom:18%;height:32%;border-left:6px solid #d8b783;border-right:6px solid #d8b783;box-shadow:24px 0 0 -18px #d8b783,-24px 0 0 -18px #d8b783}
-.art-steppe{background:linear-gradient(160deg,#3b4742,#9b7650 60%,#292a25)}.art-steppe:before{width:58%;height:58%;left:21%;top:21%;border:8px solid #d5b17b;border-radius:48% 52% 50% 50%;transform:rotate(45deg);box-shadow:inset 0 0 0 12px rgba(213,177,123,.12)}.art-steppe:after{width:35%;height:35%;left:33%;top:32%;border:5px solid #e0c18c;border-radius:50% 50% 5% 50%;transform:rotate(-25deg)}
+.rule{max-width:var(--width);margin:auto;padding:0 var(--gutter)}.rule span{height:1px;background:var(--line);display:block}.intro{max-width:var(--width);margin:auto;padding:55px var(--gutter) 38px;display:grid;grid-template-columns:.8fr 1.2fr;gap:65px}.intro h2,.collection-head h2,.closing h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.045em}.intro h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin:10px 0 0}.intro-copy{max-width:690px;color:#62584f;font-size:14px}.intro-copy p{margin:0 0 12px}.collection{max-width:var(--width);margin:auto;padding:30px var(--gutter) 88px}.collection-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:23px}.collection-head h2{font-size:34px;margin:8px 0 0}.collection-head p{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0}.period-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.period-card{background:var(--card);border:1px solid rgba(93,69,53,.14);box-shadow:0 14px 40px rgba(54,43,33,.055);display:grid;grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);min-height:285px;overflow:hidden;transition:transform .25s,border-color .25s}.period-card:hover{transform:translateY(-3px);border-color:rgba(155,116,76,.55)}
+
+/* Abstract acoustic artwork — shared visual language for all six cards */
+.period-art{position:relative;min-height:100%;overflow:hidden;background:#292722}
+.period-art:before,.period-art:after{content:none}
+.period-art .art-index{position:absolute;z-index:3;left:15px;top:15px;color:#f3e7d6;font:10px "Courier New",monospace;letter-spacing:.12em}
+.period-art .art-graphic{position:absolute;inset:0;width:100%;height:100%;display:block}
+.period-art .art-graphic .architecture{fill:none;stroke:#e5cda9;stroke-width:.75;opacity:.25}
+.period-art .art-graphic .fine-line{fill:none;stroke:#e5cda9;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.period-art .art-graphic .soft-line{fill:none;stroke:#e8c99d;stroke-width:1;stroke-linecap:round;opacity:.55}
+.period-art .art-graphic .glow-line{fill:none;stroke:#f3d9ae;stroke-width:1;stroke-linecap:round;filter:url(#softGlow)}
+.period-art .art-graphic .light-point{fill:#f4d8ac;filter:url(#softGlow)}
+.period-art .art-graphic .subtle-point{fill:#d7b78d;opacity:.55}
+.period-art .art-graphic .grid-pattern{fill:url(#architectureGrid);opacity:.25}
+
+/* 01 — Deep Time: cave echo */
+.art-paleo{background:radial-gradient(ellipse at 50% 52%,#98704e 0%,#594333 34%,#302b27 72%,#222522 100%)}
+
+/* 02 — First Cities: terraced perspective */
+.art-sumer{background:radial-gradient(ellipse at 50% 42%,#896447 0%,#514032 42%,#292925 100%)}
+
+/* 03 — Imperial Cities: monumental coordinate order */
+.art-babylon{background:radial-gradient(ellipse at 50% 50%,#786047 0%,#453a30 43%,#242725 100%)}
+
+/* 04 — Eternity: vertical axis of light */
+.art-egypt{background:radial-gradient(ellipse at 50% 42%,#9a7854 0%,#574536 38%,#292824 100%)}
+
+/* 05 — The Royal Road: movement and procession */
+.art-persia{background:radial-gradient(ellipse at 68% 42%,#94704c 0%,#594332 42%,#292724 100%)}
+
+/* 06 — Open Horizon: wind across the steppe */
+.art-steppe{background:radial-gradient(ellipse at 50% 75%,#8d7658 0%,#4c493b 38%,#262925 100%)}
+
 .period-content{padding:23px 24px;display:flex;flex-direction:column;align-items:flex-start}.period-content .number{font:10px "Courier New",monospace;color:var(--ochre);letter-spacing:.12em}.period-content h3{font-family:Georgia,serif;font-size:clamp(22px,2.4vw,29px);font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:9px 0 14px}.meta{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);margin:0 0 5px}.period-content p{font-size:12px;color:#62584f;margin:0 0 11px}.period-content .sound-line{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);width:100%;font-family:Georgia,serif;font-style:italic;color:#57483b;font-size:13px}.period-content .sound-line span{display:block;font:9px "Courier New",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--ochre);font-style:normal;margin-bottom:4px}
 .closing{background:var(--brown-dark);color:#f3ebe0;padding:65px var(--gutter)}.closing-inner{max-width:1100px;margin:auto}.closing .label{color:#d8bd9b}.closing h2{font-size:clamp(31px,4.7vw,55px);line-height:1.12;max-width:900px;margin:16px 0}.closing h2 em{color:#d7b58a}.closing p{max-width:660px;color:#d0c4b5;font-size:13px}.project-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.project-links a{border:1px solid rgba(243,235,224,.4);padding:11px 16px;text-decoration:none;font-size:10px;letter-spacing:.12em;text-transform:uppercase;transition:.2s}.project-links a:hover{background:#f3ebe0;color:var(--brown-dark)}footer{max-width:var(--width);margin:auto;padding:27px var(--gutter) 34px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:10px}footer a{color:var(--brown);text-decoration:none}footer a:hover{text-decoration:underline}
 a:focus-visible{outline:2px solid var(--ochre);outline-offset:4px}
@@ -44,12 +71,175 @@ a:focus-visible{outline:2px solid var(--ochre);outline-offset:4px}
 <section class="intro"><div><div class="label">The research question</div><h2>What if we could listen to an artwork?</h2></div><div class="intro-copy"><p>Ancient art was never only an image or an object. It belonged to places, ceremonies, political systems, landscapes and everyday practices. Its materials carried weight; its spaces shaped movement; repeated forms created rhythm and meaning.</p><p>This project translates those cultural and visual ideas into speculative sound environments. The sound descriptions below are creative interpretations and starting points for composition — not reconstructions of historical music or claims about how the past definitively sounded.</p></div></section>
 <section class="collection" id="periods"><div class="collection-head"><div><div class="label">The collection / 01—06</div><h2>Six worlds, six soundscapes</h2></div><p>Select a cultural landscape to explore</p></div>
 <div class="period-grid">
-<article class="period-card"><div class="period-art art-paleo"><span class="art-index">01 / DEEP TIME</span><span class="motif" aria-hidden="true">◉</span></div><div class="period-content"><div class="number">01 — DEEP TIME</div><h3>Palaeolithic<br>&amp; Neolithic</h3><div class="meta">Art &amp; material</div><p>Cave painting, small-scale sculpture, carved objects and megalithic structures.</p><div class="meta">Cultural imagination</div><p>Hunting magic, fertility, cycles of life and cosmic order.</p><div class="sound-line"><span>Sound study / proposal</span>Breath, stone resonance, footsteps and the pulse of a communal ritual.</div></div></article>
-<article class="period-card"><div class="period-art art-sumer"><span class="art-index">02 / FIRST CITIES</span><span class="motif" aria-hidden="true">𒀭</span></div><div class="period-content"><div class="number">02 — FIRST CITIES</div><h3>Sumer<br>&amp; Akkad</h3><div class="meta">Art &amp; material</div><p>Mudbrick architecture, ziggurats and votive statues of worshippers.</p><div class="meta">Cultural imagination</div><p>Perpetual devotion to the gods and the authority of the warrior-king.</p><div class="sound-line"><span>Sound study / proposal</span>Layered murmurs, measured steps and a low architectural drone.</div></div></article>
-<article class="period-card"><div class="period-art art-babylon"><span class="art-index">03 / IMPERIAL CITIES</span><span class="motif" aria-hidden="true">𒆳</span></div><div class="period-content"><div class="number">03 — IMPERIAL CITIES</div><h3>Babylon<br>&amp; Assyria</h3><div class="meta">Art &amp; material</div><p>Glazed brick, monumental stone reliefs and protective lamassu figures.</p><div class="meta">Cultural imagination</div><p>Sacred urban grandeur, royal spectacle and the power of empire.</p><div class="sound-line"><span>Sound study / proposal</span>Bronze-like resonance, ceremonial rhythm and distant urban reverberation.</div></div></article>
-<article class="period-card"><div class="period-art art-egypt"><span class="art-index">04 / ETERNITY</span><span class="motif" aria-hidden="true">𓂀</span></div><div class="period-content"><div class="number">04 — ETERNITY</div><h3>Ancient<br>Egypt</h3><div class="meta">Art &amp; material</div><p>Pyramids, rock-cut temples and canonical sculpture.</p><div class="meta">Cultural imagination</div><p>The afterlife, the continuity of the <em>ka</em> and the relationship between divine and human presence.</p><div class="sound-line"><span>Sound study / proposal</span>Long stone echoes, sustained tones and a slow ceremonial breath.</div></div></article>
-<article class="period-card"><div class="period-art art-persia"><span class="art-index">05 / THE ROYAL ROAD</span><span class="motif" aria-hidden="true">✧</span></div><div class="period-content"><div class="number">05 — THE ROYAL ROAD</div><h3>Achaemenid<br>Persia</h3><div class="meta">Art &amp; material</div><p>Terraced palaces such as Persepolis, monumental reliefs and precious-metal vessels including rhyta.</p><div class="meta">Cultural imagination</div><p>Cultural synthesis and the ceremonial grandeur of a vast imperial system.</p><div class="sound-line"><span>Sound study / proposal</span>Metallic timbres, processional movement and interwoven musical colours.</div></div></article>
-<article class="period-card"><div class="period-art art-steppe"><span class="art-index">06 / OPEN HORIZON</span><span class="motif" aria-hidden="true">✺</span></div><div class="period-content"><div class="number">06 — OPEN HORIZON</div><h3>Scythians<br>&amp; Steppe Nomads</h3><div class="meta">Art &amp; material</div><p>Gold, bronze, felt and wood; animal-style ornament and portable objects.</p><div class="meta">Cultural imagination</div><p>Mobility, animal symbolism, transformation and the dynamics of the steppe.</p><div class="sound-line"><span>Sound study / proposal</span>Wind, moving textiles, bells and agile motifs travelling across open space.</div></div></article>
+
+<!-- 01 / DEEP TIME -->
+<article class="period-card">
+<div class="period-art art-paleo">
+  <span class="art-index">01 / DEEP TIME</span>
+  <svg class="art-graphic" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid01" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" class="architecture"/>
+      </pattern>
+      <radialGradient id="echoGlow01">
+        <stop offset="0" stop-color="#f2d5a5" stop-opacity=".85"/>
+        <stop offset=".25" stop-color="#d5aa77" stop-opacity=".35"/>
+        <stop offset="1" stop-color="#d5aa77" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="blur01"><feGaussianBlur stdDeviation="13"/></filter>
+    </defs>
+    <rect width="400" height="320" fill="url(#grid01)" opacity=".25"/>
+    <ellipse cx="200" cy="158" rx="105" ry="92" fill="url(#echoGlow01)" filter="url(#blur01)"/>
+    <circle cx="200" cy="158" r="52" fill="none" stroke="#f0d2a4" stroke-width="1" opacity=".8"/>
+    <circle cx="200" cy="158" r="91" fill="none" stroke="#e6c49a" stroke-width="1" opacity=".55"/>
+    <circle cx="200" cy="158" r="2" fill="#f5dfbd"/>
+  </svg>
+</div>
+<div class="period-content"><div class="number">01 — DEEP TIME</div><h3>Palaeolithic<br>&amp; Neolithic</h3><div class="meta">Art &amp; material</div><p>Cave painting, small-scale sculpture, carved objects and megalithic structures.</p><div class="meta">Cultural imagination</div><p>Hunting magic, fertility, cycles of life and cosmic order.</p><div class="sound-line"><span>Sound study / proposal</span>Breath, stone resonance, footsteps and the pulse of a communal ritual.</div></div>
+</article>
+
+<!-- 02 / FIRST CITIES -->
+<article class="period-card">
+<div class="period-art art-sumer">
+  <span class="art-index">02 / FIRST CITIES</span>
+  <svg class="art-graphic" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid02" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" class="architecture"/>
+      </pattern>
+      <linearGradient id="beam02" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f3d9b2" stop-opacity="0"/>
+        <stop offset=".48" stop-color="#f3d9b2" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#f3d9b2" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="blur02"><feGaussianBlur stdDeviation="16"/></filter>
+    </defs>
+    <rect width="400" height="320" fill="url(#grid02)" opacity=".25"/>
+    <rect x="187" y="24" width="26" height="270" fill="url(#beam02)" opacity=".7" filter="url(#blur02)"/>
+    <path d="M48 250H352 M70 226H330 M92 202H308 M114 178H286 M136 154H264" class="fine-line" opacity=".72"/>
+    <path d="M48 250V240H70V226H92V216H114V202H136V192H158V178H180V168H202V154H224" class="soft-line" opacity=".55"/>
+    <path d="M352 250V240H330V226H308V216H286V202H264V192H242V178H220V168H198V154H176" class="soft-line" opacity=".55"/>
+    <path d="M200 45V275" stroke="#f1d5aa" stroke-width="1" opacity=".7"/>
+    <circle cx="200" cy="156" r="3" class="light-point"/>
+  </svg>
+</div>
+<div class="period-content"><div class="number">02 — FIRST CITIES</div><h3>Sumer<br>&amp; Akkad</h3><div class="meta">Art &amp; material</div><p>Mudbrick architecture, ziggurats and votive statues of worshippers.</p><div class="meta">Cultural imagination</div><p>Perpetual devotion to the gods and the authority of the warrior-king.</p><div class="sound-line"><span>Sound study / proposal</span>Layered murmurs, measured steps and a low architectural drone.</div></div>
+</article>
+
+<!-- 03 / IMPERIAL CITIES -->
+<article class="period-card">
+<div class="period-art art-babylon">
+  <span class="art-index">03 / IMPERIAL CITIES</span>
+  <svg class="art-graphic" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid03" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M32 0H0V32" class="architecture"/>
+      </pattern>
+      <radialGradient id="center03">
+        <stop offset="0" stop-color="#e6c18c" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#e6c18c" stop-opacity="0"/>
+      </radialGradient>
+      <filter id="blur03"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <rect width="400" height="320" fill="url(#grid03)" opacity=".25"/>
+    <ellipse cx="200" cy="160" rx="100" ry="100" fill="url(#center03)" filter="url(#blur03)"/>
+    <path d="M60 160H340 M200 35V285 M95 55L305 265 M305 55L95 265" class="fine-line" opacity=".6"/>
+    <path d="M130 45V275 M270 45V275 M45 100H355 M45 220H355" class="soft-line" opacity=".38"/>
+    <rect x="145" y="105" width="110" height="110" fill="none" stroke="#e9c99c" stroke-width="1" opacity=".85"/>
+    <rect x="158" y="118" width="84" height="84" fill="none" stroke="#e9c99c" stroke-width="1" opacity=".42"/>
+    <circle cx="200" cy="160" r="2.5" class="light-point"/>
+  </svg>
+</div>
+<div class="period-content"><div class="number">03 — IMPERIAL CITIES</div><h3>Babylon<br>&amp; Assyria</h3><div class="meta">Art &amp; material</div><p>Glazed brick, monumental stone reliefs and protective lamassu figures.</p><div class="meta">Cultural imagination</div><p>Sacred urban grandeur, royal spectacle and the power of empire.</p><div class="sound-line"><span>Sound study / proposal</span>Bronze-like resonance, ceremonial rhythm and distant urban reverberation.</div></div>
+</article>
+
+<!-- 04 / ETERNITY -->
+<article class="period-card">
+<div class="period-art art-egypt">
+  <span class="art-index">04 / ETERNITY</span>
+  <svg class="art-graphic" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid04" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" class="architecture"/>
+      </pattern>
+      <linearGradient id="axis04" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#e9c99d" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#f5dfbd" stop-opacity=".9"/>
+        <stop offset="1" stop-color="#e9c99d" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="vertical04" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f2d8b0" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#f2d8b0" stop-opacity=".65"/>
+        <stop offset="1" stop-color="#f2d8b0" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="blur04"><feGaussianBlur stdDeviation="15"/></filter>
+    </defs>
+    <rect width="400" height="320" fill="url(#grid04)" opacity=".25"/>
+    <rect x="183" y="15" width="34" height="290" fill="url(#vertical04)" filter="url(#blur04)" opacity=".8"/>
+    <rect x="197" y="15" width="6" height="290" fill="url(#vertical04)" opacity=".75"/>
+    <path d="M48 160H352" stroke="url(#axis04)" stroke-width="1"/>
+    <path d="M75 160H325" class="soft-line" opacity=".45"/>
+    <circle cx="200" cy="160" r="3" class="light-point"/>
+  </svg>
+</div>
+<div class="period-content"><div class="number">04 — ETERNITY</div><h3>Ancient<br>Egypt</h3><div class="meta">Art &amp; material</div><p>Pyramids, rock-cut temples and canonical sculpture.</p><div class="meta">Cultural imagination</div><p>The afterlife, the continuity of the <em>ka</em> and the relationship between divine and human presence.</p><div class="sound-line"><span>Sound study / proposal</span>Long stone echoes, sustained tones and a slow ceremonial breath.</div></div>
+</article>
+
+<!-- 05 / THE ROYAL ROAD -->
+<article class="period-card">
+<div class="period-art art-persia">
+  <span class="art-index">05 / THE ROYAL ROAD</span>
+  <svg class="art-graphic" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid05" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" class="architecture"/>
+      </pattern>
+      <linearGradient id="diagonal05" x1="0" y1="1" x2="1" y2="0">
+        <stop offset="0" stop-color="#c99b6b" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#d9b58a" stop-opacity=".2"/>
+        <stop offset="1" stop-color="#f0d5ac" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="blur05"><feGaussianBlur stdDeviation="20"/></filter>
+    </defs>
+    <rect width="400" height="320" fill="url(#grid05)" opacity=".25"/>
+    <path d="M20 300L380 20" stroke="url(#diagonal05)" stroke-width="100" filter="url(#blur05)"/>
+    <path d="M28 247C90 200 128 104 200 92C272 80 310 154 372 73" class="fine-line"/>
+    <path d="M28 275C96 226 142 132 207 120C275 108 318 180 372 102" class="soft-line"/>
+    <path d="M28 247C90 200 128 104 200 92C272 80 310 154 372 73" stroke="#f0d6b1" stroke-width="1" opacity=".22" filter="url(#blur05)"/>
+    <circle cx="200" cy="92" r="2.5" class="light-point"/>
+  </svg>
+</div>
+<div class="period-content"><div class="number">05 — THE ROYAL ROAD</div><h3>Achaemenid<br>Persia</h3><div class="meta">Art &amp; material</div><p>Terraced palaces such as Persepolis, monumental reliefs and precious-metal vessels including rhyta.</p><div class="meta">Cultural imagination</div><p>Cultural synthesis and the ceremonial grandeur of a vast imperial system.</p><div class="sound-line"><span>Sound study / proposal</span>Metallic timbres, processional movement and interwoven musical colours.</div></div>
+</article>
+
+<!-- 06 / OPEN HORIZON -->
+<article class="period-card">
+<div class="period-art art-steppe">
+  <span class="art-index">06 / OPEN HORIZON</span>
+  <svg class="art-graphic" viewBox="0 0 400 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="grid06" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M40 0H0V40" class="architecture"/>
+      </pattern>
+      <linearGradient id="horizon06" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d5b68b" stop-opacity="0"/>
+        <stop offset=".65" stop-color="#d5b68b" stop-opacity=".2"/>
+        <stop offset="1" stop-color="#d5b68b" stop-opacity="0"/>
+      </linearGradient>
+      <filter id="blur06"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <rect width="400" height="320" fill="url(#grid06)" opacity=".25"/>
+    <rect x="0" y="145" width="400" height="100" fill="url(#horizon06)" filter="url(#blur06)"/>
+    <path d="M0 166C42 155 63 155 100 165S158 175 200 165S263 155 300 165S363 175 400 165" class="fine-line"/>
+    <path d="M0 178C42 167 63 167 100 177S158 187 200 177S263 167 300 177S363 187 400 177" class="soft-line"/>
+    <path d="M0 154C42 143 63 143 100 153S158 163 200 153S263 143 300 153S363 163 400 153" class="soft-line" opacity=".38"/>
+    <path d="M0 205H400" stroke="#e4c69e" stroke-width="1" opacity=".18"/>
+    <circle cx="200" cy="165" r="2.5" class="light-point"/>
+  </svg>
+</div>
+<div class="period-content"><div class="number">06 — OPEN HORIZON</div><h3>Scythians<br>&amp; Steppe Nomads</h3><div class="meta">Art &amp; material</div><p>Gold, bronze, felt and wood; animal-style ornament and portable objects.</p><div class="meta">Cultural imagination</div><p>Mobility, animal symbolism, transformation and the dynamics of the steppe.</p><div class="sound-line"><span>Sound study / proposal</span>Wind, moving textiles, bells and agile motifs travelling across open space.</div></div>
+</article>
+
 </div></section>
 <section class="closing"><div class="closing-inner"><div class="label">EchoForma / Research in progress</div><h2>From the trace of an image<br>to the <em>resonance of a world.</em></h2><p>This page is a framework for an evolving collection of sound experiments. Each section can later be expanded with historical references, artwork documentation, generative-audio notes, listening examples and process materials.</p><div class="project-links"><a href="https://github.com/USERNAME/REPOSITORY" target="_blank" rel="noopener noreferrer">Project on GitHub ↗</a><a href="https://www.youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener noreferrer">Listen on YouTube ↗</a></div></div></section>
 </main>
