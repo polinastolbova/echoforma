@@ -4,6 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Central Asia, Sounding — EchoForma</title>
 <meta name="description" content="An open concept for a virtual sound museum of Central Asia, explored through generative audio.">
 
@@ -20,6 +21,7 @@
  --gold:#C98A32;
  --pale:#f7f0e3;
  --line:#cbb99b;
+ --container:1120px;
 }
 
 *{box-sizing:border-box}
@@ -36,6 +38,13 @@ body{
 a{color:inherit;text-decoration:none}
 a:hover{color:var(--clay)}
 
+.container{
+ width:100%;
+ max-width:var(--container);
+ margin:0 auto;
+ padding:0 32px;
+}
+
 .topline{
  height:6px;
  background:linear-gradient(
@@ -51,13 +60,20 @@ a:hover{color:var(--clay)}
 
 /* HEADER */
 
-header{
- padding:23px clamp(22px,6vw,88px);
+.site-header{
+ width:100%;
+ border-bottom:1px solid var(--line);
+ background:var(--sand);
+}
+
+.site-header-inner{
+ max-width:var(--container);
+ margin:0 auto;
+ padding:20px 32px;
  display:flex;
  justify-content:space-between;
  align-items:center;
  gap:24px;
- border-bottom:1px solid var(--line);
 }
 
 .brand{
@@ -67,21 +83,32 @@ header{
  font:600 16px Arial,sans-serif;
  letter-spacing:.17em;
  text-transform:uppercase;
+ color:var(--ink);
 }
 
 .brand-mark{
- width:43px;
+ width:44px;
  height:34px;
  display:block;
+ flex-shrink:0;
 }
 
-nav{
+.site-nav{
  display:flex;
- gap:24px;
+ align-items:center;
+ gap:32px;
  font:10px Arial,sans-serif;
- letter-spacing:.15em;
+ letter-spacing:.17em;
  text-transform:uppercase;
  color:#69736c;
+}
+
+.site-nav a{
+ transition:color .2s ease;
+}
+
+.site-nav a:hover{
+ color:var(--clay);
 }
 
 /* HERO */
@@ -92,7 +119,7 @@ nav{
   radial-gradient(ellipse at 12% 90%,#B8533570 0%,transparent 42%),
   linear-gradient(118deg,#1B3B5A 0%,#28465B 36%,#783F36 70%,#B85335 100%);
  color:var(--pale);
- padding:clamp(75px,11vw,145px) clamp(22px,10vw,150px) 90px;
+ padding:clamp(75px,11vw,145px) 0 90px;
  position:relative;
  overflow:hidden;
  min-height:640px;
@@ -134,16 +161,17 @@ nav{
 .hero-content{
  position:relative;
  z-index:2;
- max-width:900px;
+ max-width:760px;
 }
 
 .hero-geometry{
  position:absolute;
- right:8%;
- top:12%;
- width:250px;
- height:250px;
- opacity:.30;
+ right:calc((100% - min(100%, var(--container))) / 2 + 35px);
+ top:50%;
+ transform:translateY(-50%);
+ width:220px;
+ height:220px;
+ opacity:1;
  pointer-events:none;
 }
 
@@ -187,11 +215,15 @@ h1 em{
 /* MANIFESTO */
 
 .manifesto{
- padding:60px clamp(22px,10vw,150px);
  background:var(--pale);
+ padding:60px 0;
+}
+
+.manifesto-inner{
  display:grid;
  grid-template-columns:1fr 2fr;
- gap:45px;
+ gap:55px;
+ align-items:start;
 }
 
 .manifesto .kicker{
@@ -206,15 +238,14 @@ h1 em{
  font-size:20px;
  line-height:1.65;
  margin:0;
- max-width:900px;
+ max-width:800px;
 }
 
 /* MAIN */
 
 main{
- max-width:1260px;
- margin:0 auto;
- padding:86px clamp(22px,5vw,62px) 100px;
+ width:100%;
+ padding:86px 0 100px;
 }
 
 .section-head{
@@ -347,8 +378,7 @@ main{
 .prototype{
  margin-top:55px;
  padding:32px 36px;
- background:
-  linear-gradient(115deg,#1B3B5A 0%,#29485b 58%,#8F4332 100%);
+ background:linear-gradient(115deg,#1B3B5A 0%,#29485b 58%,#8F4332 100%);
  color:#f7f0e3;
  position:relative;
  overflow:hidden;
@@ -428,7 +458,7 @@ main{
 .concept{
  margin-top:85px;
  background:#ddc8a7;
- padding:44px clamp(22px,5vw,55px);
+ padding:44px 40px;
 }
 
 .concept-head{
@@ -530,7 +560,7 @@ main{
  margin-top:75px;
  background:linear-gradient(115deg,#1B3B5A,#503d3a 100%);
  color:var(--pale);
- padding:43px clamp(22px,5vw,55px);
+ padding:43px 40px;
 }
 
 .principle .kicker{
@@ -551,8 +581,14 @@ main{
 /* FOOTER */
 
 footer{
- padding:27px clamp(22px,6vw,88px);
+ width:100%;
  border-top:1px solid var(--line);
+}
+
+.footer-inner{
+ max-width:var(--container);
+ margin:0 auto;
+ padding:27px 32px;
  display:flex;
  justify-content:space-between;
  gap:20px;
@@ -582,21 +618,47 @@ footer{
  .prototype-links{
   margin-top:5px;
  }
+
+ .hero-geometry{
+  right:30px;
+  width:175px;
+  height:175px;
+  opacity:.75;
+ }
+
+ .hero-content{
+  max-width:650px;
+ }
+
 }
 
 @media(max-width:650px){
 
- header{
-  align-items:flex-start;
-  flex-direction:column;
+ .container{
+  padding-left:22px;
+  padding-right:22px;
  }
 
- nav{
-  flex-wrap:wrap;
-  gap:14px;
+ .site-header-inner{
+  padding:18px 22px;
+  align-items:center;
  }
 
- .manifesto{
+ .site-nav{
+  gap:17px;
+  font-size:9px;
+ }
+
+ .brand{
+  font-size:14px;
+  gap:8px;
+ }
+
+ .brand-mark{
+  width:36px;
+ }
+
+ .manifesto-inner{
   grid-template-columns:1fr;
   gap:15px;
  }
@@ -615,19 +677,24 @@ footer{
 
  .hero{
   min-height:570px;
- }
-
- .hero:after{
-  width:100%;
-  right:-35%;
+  padding:75px 0;
  }
 
  .hero-geometry{
-  width:155px;
-  height:155px;
-  right:4%;
-  top:5%;
-  opacity:.22;
+  width:125px;
+  height:125px;
+  right:12px;
+  top:12%;
+  transform:none;
+  opacity:.48;
+ }
+
+ .hero-content{
+  max-width:100%;
+ }
+
+ .hero h1{
+  font-size:clamp(54px,13vw,78px);
  }
 
  .prototype{
@@ -646,9 +713,33 @@ footer{
   text-align:center;
  }
 
- footer{
+ .concept{
+  padding:32px 23px;
+ }
+
+ .principle{
+  padding:35px 23px;
+ }
+
+ .footer-inner{
+  padding:25px 22px;
   flex-direction:column;
  }
+
+}
+
+@media(max-width:390px){
+
+ .site-header-inner{
+  align-items:flex-start;
+  flex-direction:column;
+  gap:15px;
+ }
+
+ .site-nav{
+  gap:22px;
+ }
+
 }
 </style>
 </head>
@@ -657,45 +748,131 @@ footer{
 
 <div class="topline"></div>
 
-<header>
- <a class="brand" href="https://polinastolbova.github.io/echoforma/index.html">
-  <svg class="brand-mark" viewBox="0 0 54 42" role="img" aria-label="EchoForma wave mark" xmlns="http://www.w3.org/2000/svg">
-   <path d="M2 9 C11 1,19 1,27 9 S43 17,52 9" fill="none" stroke="#8A9B87" stroke-width="2.4" stroke-linecap="round"/>
-   <path d="M2 21 C11 13,19 13,27 21 S43 29,52 21" fill="none" stroke="#C97870" stroke-width="2.4" stroke-linecap="round"/>
-   <path d="M2 33 C11 25,19 25,27 33 S43 41,52 33" fill="none" stroke="#8A9B87" stroke-width="2.4" stroke-linecap="round"/>
-  </svg>
-  EchoForma
- </a>
+<!-- ECHOFORMA HEADER -->
 
- <nav>
-  <a href="https://polinastolbova.github.io/echoforma/index.html">Home</a>
-  <a href="https://polinastolbova.github.io/echoforma/echoforma_projects_updated.html">Projects</a>
-  <a href="https://polinastolbova.github.io/echoforma/research.html#top">Research</a>
-  <a href="mailto:info@echoforma.com">Contact</a>
- </nav>
+<header class="site-header">
+ <div class="site-header-inner">
+
+  <a class="brand"
+     href="https://github.io"
+     aria-label="EchoForma home">
+
+   <svg class="brand-mark"
+        viewBox="0 0 44 34"
+        aria-hidden="true">
+
+    <path d="M3 8 C10 2 16 2 23 8 S36 14 41 8"
+          fill="none"
+          stroke="#a8c4b9"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+    <path d="M3 17 C10 11 16 11 23 17 S36 23 41 17"
+          fill="none"
+          stroke="#e4a18a"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+    <path d="M3 26 C10 20 16 20 23 26 S36 32 41 26"
+          fill="none"
+          stroke="#a8c4b9"
+          stroke-width="5"
+          stroke-linecap="round"/>
+
+   </svg>
+
+   <span>EchoForma</span>
+  </a>
+
+  <nav class="site-nav" aria-label="Main navigation">
+   <a href="https://github.io">Projects</a>
+   <a href="https://github.io">Research</a>
+  </nav>
+
+ </div>
 </header>
 
 <!-- HERO -->
 
 <section class="hero">
 
- <svg class="hero-geometry" viewBox="0 0 250 250" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <circle cx="125" cy="125" r="95" stroke="#F0D5A9" stroke-width="1"/>
-  <circle cx="125" cy="125" r="67" stroke="#F0D5A9" stroke-width="1"/>
-  <path d="M125 30 L220 125 L125 220 L30 125 Z" stroke="#F0D5A9" stroke-width="1.2"/>
-  <path d="M30 125 H220 M125 30 V220" stroke="#F0D5A9" stroke-width="1"/>
-  <path d="M70 70 L180 180 M180 70 L70 180" stroke="#F0D5A9" stroke-width=".8"/>
-  <circle cx="125" cy="125" r="7" stroke="#F0D5A9" stroke-width="1.5"/>
+ <!-- SHANYRAK -->
+
+ <svg class="hero-geometry shanyrak-mark"
+      viewBox="0 0 240 240"
+      width="220"
+      height="220"
+      fill="none"
+      stroke="rgba(255, 255, 255, 0.28)"
+      stroke-width="1.4"
+      aria-hidden="true">
+
+  <!-- Outer and inner shanyrak rings -->
+
+  <circle cx="120" cy="120" r="68" stroke-width="2"/>
+  <circle cx="120" cy="120" r="62"/>
+  <circle cx="120" cy="120" r="108"
+          stroke-dasharray="3 5"
+          opacity="0.5"/>
+
+  <!-- Radial roof poles (uyki) -->
+
+  <g opacity="0.6">
+
+   <line x1="120" y1="52" x2="120" y2="12"/>
+   <line x1="120" y1="188" x2="120" y2="228"/>
+
+   <line x1="52" y1="120" x2="12" y2="120"/>
+   <line x1="188" y1="120" x2="228" y2="120"/>
+
+   <line x1="72" y1="72" x2="44" y2="44"/>
+   <line x1="168" y1="168" x2="196" y2="196"/>
+
+   <line x1="168" y1="72" x2="196" y2="44"/>
+   <line x1="72" y1="168" x2="44" y2="196"/>
+
+   <line x1="94" y1="57" x2="78" y2="20"/>
+   <line x1="146" y1="183" x2="162" y2="220"/>
+
+   <line x1="146" y1="57" x2="162" y2="20"/>
+   <line x1="94" y1="183" x2="78" y2="220"/>
+
+   <line x1="57" y1="94" x2="20" y2="78"/>
+   <line x1="183" y1="146" x2="220" y2="162"/>
+
+   <line x1="183" y1="94" x2="220" y2="78"/>
+   <line x1="57" y1="146" x2="20" y2="162"/>
+
+  </g>
+
+  <!-- Shanyrak central cross structure -->
+
+  <path d="M 62 98 Q 120 112 178 98" stroke-width="1.8"/>
+  <path d="M 58 120 Q 120 132 182 120" stroke-width="1.8"/>
+  <path d="M 62 142 Q 120 152 178 142" stroke-width="1.8"/>
+
+  <path d="M 98 62 Q 112 120 98 178" stroke-width="1.8"/>
+  <path d="M 120 58 Q 132 120 120 182" stroke-width="1.8"/>
+  <path d="M 142 62 Q 152 120 142 178" stroke-width="1.8"/>
+
  </svg>
 
- <div class="hero-content">
-  <div class="eyebrow">EchoForma · An open museum concept</div>
+ <div class="container">
+  <div class="hero-content">
 
-  <h1>Central Asia,<br><em>Sounding</em></h1>
+   <div class="eyebrow">
+    EchoForma · An open museum concept
+   </div>
 
-  <p>Towards a virtual museum of Central Asia — a place to explore landscapes, nomadic cultures, histories and living traditions through generative audio.</p>
+   <h1>Central Asia,<br><em>Sounding</em></h1>
 
-  <div class="hero-note">A territory · Many voices · An evolving sound museum</div>
+   <p>Towards a virtual museum of Central Asia — a place to explore landscapes, nomadic cultures, histories and living traditions through generative audio.</p>
+
+   <div class="hero-note">
+    A territory · Many voices · An evolving sound museum
+   </div>
+
+  </div>
  </div>
 
 </section>
@@ -703,262 +880,286 @@ footer{
 <!-- MANIFESTO -->
 
 <section class="manifesto">
- <div class="kicker">An idea before an institution</div>
+ <div class="container">
 
- <p>What if a museum could be entered through listening? What if it did not simply display objects, but opened pathways into the sounds, spaces, memories and cultural worlds of Central Asia? This is an early concept for an audio-led or virtual museum: an evolving environment where generative sound becomes a way to explore the region — its immense landscapes, its histories of movement and exchange, and the many communities that shape it.</p>
+  <div class="manifesto-inner">
+
+   <div class="kicker">
+    An idea before an institution
+   </div>
+
+   <p>What if a museum could be entered through listening? What if it did not simply display objects, but opened pathways into the sounds, spaces, memories and cultural worlds of Central Asia? This is an early concept for an audio-led or virtual museum: an evolving environment where generative sound becomes a way to explore the region — its immense landscapes, its histories of movement and exchange, and the many communities that shape it.</p>
+
+  </div>
+
+ </div>
 </section>
 
 <main>
+ <div class="container">
 
- <!-- POSSIBLE WORLDS -->
-
- <div class="section-head">
-  <h2>Possible worlds to explore</h2>
-  <span>An open research map · Not a fixed taxonomy</span>
- </div>
-
- <p class="lead">The first ideas begin with elemental environments and ways of life. They are invitations to research, not claims that one sound or one musical language can represent the whole region. Each theme would need local voices, historical sources and careful collaboration.</p>
-
- <section class="landscapes">
-
-  <!-- 01 THE STEPPE -->
-
-  <article class="landscape">
-
-   <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M2 59 Q27 52 49 58 T108 57" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M2 68 Q28 62 52 66 T108 65" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M2 76 Q35 71 60 74 T108 73" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M20 48 Q42 39 61 47 T105 44" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-   </svg>
-
-   <div class="no">01 / ENVIRONMENT</div>
-   <h3>The Steppe</h3>
-   <p>Distance, horizon, wind, seasonal change and the sensation of moving through an immense open space.</p>
-   <div class="sonic">
-    <b>Generative possibility</b>
-    Slow-moving layers, broad spatial fields, wind-like noise and subtle shifts in density.
-   </div>
-  </article>
-
-  <!-- 02 THE YURT -->
-
-  <article class="landscape">
-
-   <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M12 69 A43 43 0 0 1 98 69" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M24 69 A31 31 0 0 1 86 69" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M12 69 H98" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M55 26 V69 M33 38 L55 69 L77 38" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-   </svg>
-
-   <div class="no">02 / DWELLING</div>
-   <h3>The Yurt</h3>
-   <p>A portable home: circular space, felt, wood, fire, family life, assembly and the intimacy of shelter.</p>
-   <div class="sonic">
-    <b>Generative possibility</b>
-    Close resonances, soft impacts, circular spatial motion and a changing balance of interior and exterior sound.
-   </div>
-  </article>
-
-  <!-- 03 THE DESERT -->
-
-  <article class="landscape">
-
-   <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M2 64 Q25 40 48 59 Q73 78 108 44" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M2 72 Q28 50 51 68 Q77 84 108 57" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M2 79 Q30 61 55 76 Q81 88 108 69" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M72 18 Q83 11 94 18" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-   </svg>
-
-   <div class="no">03 / ENVIRONMENT</div>
-   <h3>The Desert</h3>
-   <p>Heat, wind-shaped surfaces, sparse life, mirage, silence and the perception of time across an open terrain.</p>
-   <div class="sonic">
-    <b>Generative possibility</b>
-    Fine-grained textures, long pauses, filtered high frequencies and slow spectral transformations.
-   </div>
-  </article>
-
-  <!-- 04 THE MOUNTAINS -->
-
-  <article class="landscape">
-
-   <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M3 73 L29 37 L43 55 L65 16 L106 73" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M29 37 L38 49 L43 55" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M56 31 L65 16 L76 35" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M3 73 H106" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-   </svg>
-
-   <div class="no">04 / ENVIRONMENT</div>
-   <h3>The Mountains</h3>
-   <p>Altitude, glaciers, valleys, passes, water sources and the changing acoustic character of enclosed and exposed spaces.</p>
-   <div class="sonic">
-    <b>Generative possibility</b>
-    Contrasts of near and far, resonant low layers, water patterns and shifting reverberant spaces.
-   </div>
-  </article>
-
-  <!-- 05 NOMADIC ROUTES -->
-
-  <article class="landscape">
-
-   <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M55 8 L94 42 L55 76 L16 42 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M55 21 L80 42 L55 63 L30 42 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M55 8 V21 M94 42 H80 M55 76 V63 M16 42 H30" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <circle cx="55" cy="42" r="5" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-   </svg>
-
-   <div class="no">05 / WAYS OF LIFE</div>
-   <h3>Nomadic Routes</h3>
-   <p>Movement, seasonal migration, animal husbandry, trade routes, encounters and knowledge carried across generations.</p>
-   <div class="sonic">
-    <b>Generative possibility</b>
-    Recurring motifs, mobile sound sources, rhythmic cycles and transformations linked to a journey.
-   </div>
-  </article>
-
-  <!-- 06 VOICE & INSTRUMENT -->
-
-  <article class="landscape">
-
-   <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M3 43 Q14 15 25 43 T47 43 T69 43 T91 43 T108 43" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M3 43 Q14 28 25 43 T47 43 T69 43 T91 43 T108 43" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-    <path d="M3 43 H108" stroke="rgba(255,255,255,0.22)" stroke-width=".8"/>
-    <path d="M14 24 V62 M36 17 V69 M58 25 V61 M80 18 V68 M101 28 V58" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-   </svg>
-
-   <div class="no">06 / LIVING HERITAGE</div>
-   <h3>Voice &amp; Instrument</h3>
-   <p>Oral traditions, poetry, storytelling, music-making and the diversity of local practices across the region.</p>
-   <div class="sonic">
-    <b>Generative possibility</b>
-    Voice-led material, instrumental timbres and generative structures developed with cultural practitioners.
-   </div>
-  </article>
-
- </section>
-
- <!-- EXISTING PROTOTYPE -->
-
- <section class="prototype">
-
-  <div class="prototype-content">
-   <div class="prototype-label">
-    00 / EXISTING PROTOTYPE — National Historical Museum, Bishkek
-   </div>
-
-   <h2>Central Asia, Sounding · Bishkek</h2>
-
-   <div class="prototype-subtitle">
-    An existing sound experiment and a starting point for further development.
-   </div>
-  </div>
-
-  <div class="prototype-links">
-   <a class="prototype-btn"
-      href="https://youtu.be"
-      target="_blank"
-      rel="noopener noreferrer">
-    YouTube ↗
-   </a>
-
-   <a class="prototype-btn"
-      href="https://github.com"
-      target="_blank"
-      rel="noopener noreferrer">
-    GitHub ↗
-   </a>
-  </div>
-
- </section>
-
- <!-- MUSEUM CONCEPT -->
-
- <section class="concept">
-
-  <div class="concept-head">
-   <h2>What kind of museum?</h2>
-   <span>Three possible formats</span>
-  </div>
-
-  <div class="modes">
-
-   <div class="mode">
-    <b>01 · AUDIO MUSEUM</b>
-    <h3>A museum made of sound</h3>
-    <p>A sequence of listening environments, sound works and generative compositions. Visitors explore through headphones, speakers or immersive installations.</p>
-   </div>
-
-   <div class="mode">
-    <b>02 · VIRTUAL MUSEUM</b>
-    <h3>A navigable sound world</h3>
-    <p>A digital space with rooms, routes and territories. Visitors move between themes, discover stories and activate evolving sonic environments.</p>
-   </div>
-
-   <div class="mode">
-    <b>03 · HYBRID MUSEUM</b>
-    <h3>A living archive</h3>
-    <p>A growing platform combining sound art, field recordings, oral histories, commissioned works, research materials and interactive listening.</p>
-   </div>
-
-  </div>
- </section>
-
- <!-- BEYOND LANDSCAPE -->
-
- <section class="possibility">
+  <!-- POSSIBLE WORLDS -->
 
   <div class="section-head">
-   <h2>Beyond landscape</h2>
-   <span>Future directions</span>
+   <h2>Possible worlds to explore</h2>
+   <span>An open research map · Not a fixed taxonomy</span>
   </div>
 
-  <div class="possibility-grid">
+  <p class="lead">The first ideas begin with elemental environments and ways of life. They are invitations to research, not claims that one sound or one musical language can represent the whole region. Each theme would need local voices, historical sources and careful collaboration.</p>
 
-   <article>
-    <div class="tag">COLLECTIONS &amp; OBJECTS</div>
-    <h3>Objects with a sonic life</h3>
-    <p>Everyday tools, textiles, craft, archaeological objects and artworks could become starting points for sound-based interpretation — connecting material, use, memory and context.</p>
+  <section class="landscapes">
+
+   <!-- 01 THE STEPPE -->
+
+   <article class="landscape">
+
+    <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <path d="M2 59 Q27 52 49 58 T108 57" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M2 68 Q28 62 52 66 T108 65" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M2 76 Q35 71 60 74 T108 73" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M20 48 Q42 39 61 47 T105 44" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    </svg>
+
+    <div class="no">01 / ENVIRONMENT</div>
+    <h3>The Steppe</h3>
+    <p>Distance, horizon, wind, seasonal change and the sensation of moving through an immense open space.</p>
+
+    <div class="sonic">
+     <b>Generative possibility</b>
+     Slow-moving layers, broad spatial fields, wind-like noise and subtle shifts in density.
+    </div>
    </article>
 
-   <article>
-    <div class="tag">PEOPLE &amp; MEMORY</div>
-    <h3>Many voices, many histories</h3>
-    <p>Oral histories, languages, poetry, personal memories and contemporary perspectives could form a polyphonic museum rather than a single authoritative narrative.</p>
+   <!-- 02 THE YURT -->
+
+   <article class="landscape">
+
+    <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <path d="M12 69 A43 43 0 0 1 98 69" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M24 69 A31 31 0 0 1 86 69" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M12 69 H98" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M55 26 V69 M33 38 L55 69 L77 38" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    </svg>
+
+    <div class="no">02 / DWELLING</div>
+    <h3>The Yurt</h3>
+    <p>A portable home: circular space, felt, wood, fire, family life, assembly and the intimacy of shelter.</p>
+
+    <div class="sonic">
+     <b>Generative possibility</b>
+     Close resonances, soft impacts, circular spatial motion and a changing balance of interior and exterior sound.
+    </div>
    </article>
 
-   <article>
-    <div class="tag">TIME &amp; EXCHANGE</div>
-    <h3>Routes across centuries</h3>
-    <p>Trade, migration, cities, borders, empires and cultural exchange could be explored as changing networks of movement, contact and transformation.</p>
+   <!-- 03 THE DESERT -->
+
+   <article class="landscape">
+
+    <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <path d="M2 64 Q25 40 48 59 Q73 78 108 44" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M2 72 Q28 50 51 68 Q77 84 108 57" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M2 79 Q30 61 55 76 Q81 88 108 69" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M72 18 Q83 11 94 18" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    </svg>
+
+    <div class="no">03 / ENVIRONMENT</div>
+    <h3>The Desert</h3>
+    <p>Heat, wind-shaped surfaces, sparse life, mirage, silence and the perception of time across an open terrain.</p>
+
+    <div class="sonic">
+     <b>Generative possibility</b>
+     Fine-grained textures, long pauses, filtered high frequencies and slow spectral transformations.
+    </div>
    </article>
 
-   <article>
-    <div class="tag">CONTEMPORARY CULTURE</div>
-    <h3>Central Asia now</h3>
-    <p>Urban sound, new music, changing environments and contemporary artistic practices would keep the museum connected to the present, not only to heritage.</p>
+   <!-- 04 THE MOUNTAINS -->
+
+   <article class="landscape">
+
+    <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <path d="M3 73 L29 37 L43 55 L65 16 L106 73" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M29 37 L38 49 L43 55" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M56 31 L65 16 L76 35" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M3 73 H106" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    </svg>
+
+    <div class="no">04 / ENVIRONMENT</div>
+    <h3>The Mountains</h3>
+    <p>Altitude, glaciers, valleys, passes, water sources and the changing acoustic character of enclosed and exposed spaces.</p>
+
+    <div class="sonic">
+     <b>Generative possibility</b>
+     Contrasts of near and far, resonant low layers, water patterns and shifting reverberant spaces.
+    </div>
    </article>
 
-  </div>
- </section>
+   <!-- 05 NOMADIC ROUTES -->
 
- <!-- GUIDING PRINCIPLE -->
+   <article class="landscape">
 
- <section class="principle">
-  <div class="kicker">A guiding principle</div>
-  <p>Not to invent a single sound for Central Asia, but to create a space where its many landscapes, cultures, memories and voices can be heard in their complexity — through listening, research and generative imagination.</p>
- </section>
+    <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <path d="M55 8 L94 42 L55 76 L16 42 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M55 21 L80 42 L55 63 L30 42 Z" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M55 8 V21 M94 42 H80 M55 76 V63 M16 42 H30" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <circle cx="55" cy="42" r="5" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    </svg>
 
+    <div class="no">05 / WAYS OF LIFE</div>
+    <h3>Nomadic Routes</h3>
+    <p>Movement, seasonal migration, animal husbandry, trade routes, encounters and knowledge carried across generations.</p>
+
+    <div class="sonic">
+     <b>Generative possibility</b>
+     Recurring motifs, mobile sound sources, rhythmic cycles and transformations linked to a journey.
+    </div>
+   </article>
+
+   <!-- 06 VOICE & INSTRUMENT -->
+
+   <article class="landscape">
+
+    <svg class="card-ornament" viewBox="0 0 110 85" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+     <path d="M3 43 Q14 15 25 43 T47 43 T69 43 T91 43 T108 43" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M3 43 Q14 28 25 43 T47 43 T69 43 T91 43 T108 43" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+     <path d="M3 43 H108" stroke="rgba(255,255,255,0.22)" stroke-width=".8"/>
+     <path d="M14 24 V62 M36 17 V69 M58 25 V61 M80 18 V68 M101 28 V58" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+    </svg>
+
+    <div class="no">06 / LIVING HERITAGE</div>
+    <h3>Voice &amp; Instrument</h3>
+    <p>Oral traditions, poetry, storytelling, music-making and the diversity of local practices across the region.</p>
+
+    <div class="sonic">
+     <b>Generative possibility</b>
+     Voice-led material, instrumental timbres and generative structures developed with cultural practitioners.
+    </div>
+   </article>
+
+  </section>
+
+  <!-- EXISTING PROTOTYPE -->
+
+  <section class="prototype">
+
+   <div class="prototype-content">
+    <div class="prototype-label">
+     00 / EXISTING PROTOTYPE — National Historical Museum, Bishkek
+    </div>
+
+    <h2>Central Asia, Sounding · Bishkek</h2>
+
+    <div class="prototype-subtitle">
+     An existing sound experiment and a starting point for further development.
+    </div>
+   </div>
+
+   <div class="prototype-links">
+
+    <a class="prototype-btn"
+       href="https://youtu.be"
+       target="_blank"
+       rel="noopener noreferrer">
+     YouTube ↗
+    </a>
+
+    <a class="prototype-btn"
+       href="https://github.com"
+       target="_blank"
+       rel="noopener noreferrer">
+     GitHub ↗
+    </a>
+
+   </div>
+
+  </section>
+
+  <!-- MUSEUM CONCEPT -->
+
+  <section class="concept">
+
+   <div class="concept-head">
+    <h2>What kind of museum?</h2>
+    <span>Three possible formats</span>
+   </div>
+
+   <div class="modes">
+
+    <div class="mode">
+     <b>01 · AUDIO MUSEUM</b>
+     <h3>A museum made of sound</h3>
+     <p>A sequence of listening environments, sound works and generative compositions. Visitors explore through headphones, speakers or immersive installations.</p>
+    </div>
+
+    <div class="mode">
+     <b>02 · VIRTUAL MUSEUM</b>
+     <h3>A navigable sound world</h3>
+     <p>A digital space with rooms, routes and territories. Visitors move between themes, discover stories and activate evolving sonic environments.</p>
+    </div>
+
+    <div class="mode">
+     <b>03 · HYBRID MUSEUM</b>
+     <h3>A living archive</h3>
+     <p>A growing platform combining sound art, field recordings, oral histories, commissioned works, research materials and interactive listening.</p>
+    </div>
+
+   </div>
+  </section>
+
+  <!-- BEYOND LANDSCAPE -->
+
+  <section class="possibility">
+
+   <div class="section-head">
+    <h2>Beyond landscape</h2>
+    <span>Future directions</span>
+   </div>
+
+   <div class="possibility-grid">
+
+    <article>
+     <div class="tag">COLLECTIONS &amp; OBJECTS</div>
+     <h3>Objects with a sonic life</h3>
+     <p>Everyday tools, textiles, craft, archaeological objects and artworks could become starting points for sound-based interpretation — connecting material, use, memory and context.</p>
+    </article>
+
+    <article>
+     <div class="tag">PEOPLE &amp; MEMORY</div>
+     <h3>Many voices, many histories</h3>
+     <p>Oral histories, languages, poetry, personal memories and contemporary perspectives could form a polyphonic museum rather than a single authoritative narrative.</p>
+    </article>
+
+    <article>
+     <div class="tag">TIME &amp; EXCHANGE</div>
+     <h3>Routes across centuries</h3>
+     <p>Trade, migration, cities, borders, empires and cultural exchange could be explored as changing networks of movement, contact and transformation.</p>
+    </article>
+
+    <article>
+     <div class="tag">CONTEMPORARY CULTURE</div>
+     <h3>Central Asia now</h3>
+     <p>Urban sound, new music, changing environments and contemporary artistic practices would keep the museum connected to the present, not only to heritage.</p>
+    </article>
+
+   </div>
+  </section>
+
+  <!-- GUIDING PRINCIPLE -->
+
+  <section class="principle">
+   <div class="kicker">A guiding principle</div>
+   <p>Not to invent a single sound for Central Asia, but to create a space where its many landscapes, cultures, memories and voices can be heard in their complexity — through listening, research and generative imagination.</p>
+  </section>
+
+ </div>
 </main>
 
+<!-- FOOTER -->
+
 <footer>
- <span>EchoForma · Generative audio research</span>
- <span>Central Asia, Sounding · Open concept</span>
+ <div class="footer-inner">
+  <span>EchoForma · Generative audio research</span>
+  <span>Central Asia, Sounding · Open concept</span>
+ </div>
 </footer>
 
 </body>
