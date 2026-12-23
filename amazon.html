@@ -1,0 +1,1465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0D1410">
+
+<title>Amazon Jungle — EchoForma</title>
+<meta name="description" content="An experimental generative soundscape study exploring the acoustic ecology of the Amazon rainforest through pure digital synthesis.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --forest:#0D1410;
+  --forest-2:#141F19;
+  --forest-3:#1B2921;
+  --paper:#EFECE6;
+  --muted:#9AA69E;
+  --gold:#D6C79C;
+  --gold-dim:rgba(214,199,156,.42);
+  --teal:#5E8B7E;
+  --coral:#D97757;
+  --line:rgba(214,199,156,.17);
+
+  --serif:"Playfair Display",Georgia,serif;
+  --sans:"DM Sans",Arial,sans-serif;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  margin:0;
+  background:var(--forest);
+  color:var(--paper);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{
+  color:inherit;
+}
+
+.container{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:0 32px;
+}
+
+/* --------------------------------
+   HEADER
+-------------------------------- */
+
+.site-header{
+  width:100%;
+  max-width:1120px;
+  margin:0 auto;
+  padding:25px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+  position:relative;
+  z-index:5;
+}
+
+.brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  text-decoration:none;
+  color:var(--paper);
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:-.06em;
+}
+
+.brand-mark{
+  width:37px;
+  height:29px;
+  display:block;
+}
+
+.site-nav{
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.site-nav a{
+  color:var(--paper);
+  text-decoration:none;
+  font-size:11px;
+  letter-spacing:.08em;
+  opacity:.75;
+  transition:opacity .2s,color .2s;
+}
+
+.site-nav a:hover{
+  opacity:1;
+  color:var(--gold);
+}
+
+/* --------------------------------
+   HERO
+-------------------------------- */
+
+.hero{
+  max-width:1120px;
+  margin:0 auto;
+  padding:5px 32px 0;
+}
+
+.hero-visual{
+  min-height:650px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+
+  /* Replace this image with the attached rainforest image.
+     Save it as: images/amazon_hero.jpg */
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7,13,9,.78) 0%,
+      rgba(7,13,9,.48) 48%,
+      rgba(7,13,9,.13) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7,13,9,.84) 0%,
+      rgba(7,13,9,.12) 65%,
+      rgba(7,13,9,.08) 100%
+    ),
+    url("images/amazon_hero.jpg");
+
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  border:1px solid rgba(214,199,156,.12);
+}
+
+.hero-visual:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(
+      ellipse at 72% 25%,
+      rgba(214,199,156,.11),
+      transparent 42%
+    );
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:790px;
+  padding:65px 58px 57px;
+}
+
+.eyebrow{
+  margin:0 0 25px;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.23em;
+  text-transform:uppercase;
+}
+
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(62px,9vw,108px);
+  font-weight:400;
+  line-height:.98;
+  letter-spacing:-.065em;
+  margin:0 0 25px;
+  color:var(--paper);
+}
+
+.hero-subtitle{
+  max-width:660px;
+  font-family:var(--serif);
+  font-size:clamp(19px,2.4vw,27px);
+  line-height:1.35;
+  color:#E2D9C6;
+  margin:0 0 19px;
+}
+
+.hero-description{
+  max-width:660px;
+  color:rgba(239,236,230,.76);
+  font-size:12px;
+  line-height:1.85;
+  margin:0;
+}
+
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 25px;
+  margin-top:32px;
+  color:rgba(239,236,230,.65);
+  font-size:9px;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.hero-meta span:before{
+  content:"";
+  display:inline-block;
+  width:5px;
+  height:5px;
+  margin:0 9px 1px 0;
+  background:var(--gold);
+  border-radius:50%;
+}
+
+/* --------------------------------
+   DECORATIVE WAVE
+-------------------------------- */
+
+.wave{
+  display:block;
+  width:100%;
+  height:49px;
+  margin:17px 0 20px;
+  overflow:visible;
+}
+
+.wave path{
+  fill:none;
+  stroke:var(--gold);
+  stroke-width:1;
+  opacity:.65;
+}
+
+.wave path:nth-child(2){
+  opacity:.34;
+  stroke-width:.8;
+}
+
+.wave path:nth-child(3){
+  opacity:.2;
+  stroke-width:.7;
+}
+
+/* --------------------------------
+   GENERAL SECTIONS
+-------------------------------- */
+
+.section{
+  padding:100px 0;
+  border-bottom:1px solid var(--line);
+}
+
+.section-heading{
+  display:grid;
+  grid-template-columns:.75fr 1.4fr;
+  gap:65px;
+  align-items:start;
+  margin-bottom:45px;
+}
+
+.section-index{
+  color:var(--gold);
+  font-family:var(--serif);
+  font-size:17px;
+  margin-bottom:10px;
+}
+
+.section-kicker{
+  color:var(--teal);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin:0;
+}
+
+.section h2{
+  font-family:var(--serif);
+  font-size:clamp(34px,4vw,49px);
+  line-height:1.12;
+  letter-spacing:-.045em;
+  font-weight:400;
+  margin:10px 0 0;
+}
+
+.section-intro{
+  max-width:700px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin:0;
+}
+
+/* --------------------------------
+   SECTION 01 — PREMISE
+-------------------------------- */
+
+.premise-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:75px;
+  align-items:center;
+}
+
+.premise-statement{
+  font-family:var(--serif);
+  font-size:clamp(36px,4.7vw,57px);
+  line-height:1.14;
+  letter-spacing:-.045em;
+  font-weight:400;
+  color:var(--paper);
+  margin:0;
+  max-width:470px;
+}
+
+.premise-statement em{
+  color:var(--gold);
+  font-style:normal;
+}
+
+.premise-copy{
+  border-left:1px solid var(--gold-dim);
+  padding-left:28px;
+}
+
+.premise-copy p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.95;
+  margin:0 0 17px;
+}
+
+.premise-copy p:last-child{
+  margin-bottom:0;
+}
+
+.premise-copy strong{
+  color:var(--paper);
+  font-weight:500;
+}
+
+/* --------------------------------
+   SECTION 02 — SIX LAYERS
+-------------------------------- */
+
+.layers-section{
+  padding-top:95px;
+  padding-bottom:105px;
+}
+
+.layers-intro{
+  max-width:690px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.85;
+  margin:17px 0 0;
+}
+
+.layers-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-auto-rows:1fr;
+  gap:17px;
+  align-items:stretch;
+}
+
+.layer-card{
+  min-height:380px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:27px 28px 23px;
+  background:linear-gradient(
+    145deg,
+    rgba(26,42,33,.98),
+    rgba(17,30,23,.98)
+  );
+  border:1px solid rgba(214,199,156,.13);
+  position:relative;
+  overflow:hidden;
+  transition:border-color .25s,transform .25s,background .25s;
+}
+
+.layer-card:hover{
+  border-color:rgba(214,199,156,.4);
+  transform:translateY(-3px);
+}
+
+.layer-card.completed{
+  border:1px solid var(--gold);
+  box-shadow:inset 0 0 0 1px rgba(214,199,156,.12);
+}
+
+.layer-card.completed:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:70px;
+  height:2px;
+  background:var(--gold);
+}
+
+.layer-main{
+  flex:1;
+}
+
+.layer-topline{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:15px;
+  margin-bottom:20px;
+}
+
+.layer-number{
+  font-family:var(--serif);
+  font-size:18px;
+  color:var(--gold);
+}
+
+.layer-tag{
+  max-width:68%;
+  padding:6px 9px;
+  border:1px solid rgba(94,139,126,.38);
+  background:rgba(94,139,126,.09);
+  color:#9DB9AC;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.12em;
+  line-height:1.5;
+  text-align:right;
+  text-transform:uppercase;
+}
+
+.completed .layer-tag{
+  border-color:rgba(214,199,156,.7);
+  color:var(--gold);
+  background:rgba(214,199,156,.08);
+}
+
+.layer-card h3{
+  max-width:430px;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(23px,2.5vw,29px);
+  line-height:1.15;
+  letter-spacing:-.035em;
+  color:var(--paper);
+  margin:0 0 18px;
+}
+
+.method-label{
+  display:block;
+  color:var(--teal);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.15em;
+  text-transform:uppercase;
+  margin-bottom:8px;
+}
+
+.layer-card p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin:0;
+}
+
+.layer-bottom{
+  margin-top:22px;
+}
+
+.layer-status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#8F9A91;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+}
+
+.layer-status:before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--coral);
+  flex:none;
+}
+
+.completed .layer-status{
+  color:var(--gold);
+}
+
+.completed .layer-status:before{
+  background:var(--gold);
+}
+
+.layer-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:16px;
+}
+
+.layer-link{
+  display:inline-flex;
+  align-items:center;
+  padding:9px 12px;
+  border:1px solid rgba(214,199,156,.38);
+  color:var(--gold);
+  text-decoration:none;
+  font-size:8px;
+  font-weight:700;
+  letter-spacing:.11em;
+  transition:background .2s,color .2s,border-color .2s;
+}
+
+.layer-link:hover{
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--forest);
+}
+
+/* --------------------------------
+   SECTION 03 — FEATURED PROTOTYPE
+-------------------------------- */
+
+.prototype-section{
+  padding-top:95px;
+  padding-bottom:105px;
+}
+
+.prototype-grid{
+  display:grid;
+  grid-template-columns:.85fr 1.25fr;
+  gap:55px;
+  align-items:center;
+}
+
+.prototype-copy{
+  padding:10px 0;
+}
+
+.prototype-label{
+  color:var(--gold);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  margin:0 0 17px;
+}
+
+.prototype-copy h3{
+  font-family:var(--serif);
+  font-size:36px;
+  font-weight:400;
+  line-height:1.15;
+  letter-spacing:-.04em;
+  margin:0 0 19px;
+}
+
+.prototype-copy p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin:0 0 16px;
+}
+
+.prototype-copy strong{
+  color:var(--paper);
+  font-weight:500;
+}
+
+.prototype-meta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+  margin-top:24px;
+}
+
+.prototype-meta span{
+  padding:7px 10px;
+  color:#AFC0B5;
+  border:1px solid rgba(94,139,126,.35);
+  font-size:8px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+.video-frame{
+  width:100%;
+  position:relative;
+  aspect-ratio:16/9;
+  background:#080D09;
+  border:1px solid rgba(214,199,156,.28);
+  box-shadow:0 25px 65px rgba(0,0,0,.25);
+  overflow:hidden;
+}
+
+.video-frame iframe{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.video-caption{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:13px;
+  color:#7F8C82;
+  font-size:8px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+/* --------------------------------
+   CLOSING STATEMENT
+-------------------------------- */
+
+.closing{
+  position:relative;
+  overflow:hidden;
+  padding:85px 0 80px;
+  background:
+    radial-gradient(
+      ellipse at 82% 40%,
+      rgba(94,139,126,.15),
+      transparent 42%
+    ),
+    linear-gradient(130deg,#17221B,#101912);
+  border-top:1px solid rgba(214,199,156,.19);
+  border-bottom:1px solid rgba(214,199,156,.19);
+}
+
+.closing-inner{
+  position:relative;
+  z-index:2;
+}
+
+.closing-kicker{
+  color:var(--gold);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  margin:0 0 22px;
+}
+
+.closing h2{
+  max-width:850px;
+  font-family:var(--serif);
+  font-size:clamp(39px,6vw,72px);
+  line-height:1.08;
+  font-weight:400;
+  letter-spacing:-.05em;
+  margin:0;
+}
+
+.closing h2 em{
+  color:var(--gold);
+  font-style:normal;
+}
+
+.closing-description{
+  max-width:650px;
+  margin:23px 0 0;
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.closing-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:32px;
+}
+
+.closing-button{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:43px;
+  padding:0 17px;
+  border:1px solid rgba(214,199,156,.5);
+  color:var(--gold);
+  text-decoration:none;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  transition:background .2s,color .2s;
+}
+
+.closing-button.primary{
+  background:var(--gold);
+  color:var(--forest);
+  border-color:var(--gold);
+}
+
+.closing-button:hover{
+  background:var(--paper);
+  border-color:var(--paper);
+  color:var(--forest);
+}
+
+/* --------------------------------
+   FOOTER
+-------------------------------- */
+
+.site-footer{
+  max-width:1120px;
+  margin:0 auto;
+  padding:26px 32px 31px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  color:#7F8C82;
+  font-size:9px;
+  letter-spacing:.04em;
+}
+
+.footer-links{
+  display:flex;
+  gap:22px;
+}
+
+.footer-links a{
+  color:var(--paper);
+  text-decoration:none;
+  opacity:.7;
+  transition:opacity .2s,color .2s;
+}
+
+.footer-links a:hover{
+  opacity:1;
+  color:var(--gold);
+}
+
+/* --------------------------------
+   RESPONSIVE
+-------------------------------- */
+
+@media(max-width:850px){
+  .hero-visual{
+    min-height:590px;
+  }
+
+  .section-heading{
+    grid-template-columns:1fr;
+    gap:18px;
+  }
+
+  .premise-grid{
+    gap:38px;
+  }
+
+  .prototype-grid{
+    grid-template-columns:1fr;
+    gap:30px;
+  }
+
+  .prototype-copy{
+    max-width:650px;
+  }
+}
+
+@media(max-width:620px){
+  .container{
+    padding:0 23px;
+  }
+
+  .site-header{
+    padding:20px 23px;
+  }
+
+  .brand{
+    font-size:20px;
+  }
+
+  .brand-mark{
+    width:32px;
+  }
+
+  .site-nav{
+    gap:17px;
+  }
+
+  .site-nav a{
+    font-size:9px;
+  }
+
+  .hero{
+    padding:5px 14px 0;
+  }
+
+  .hero-visual{
+    min-height:640px;
+    background-position:58% center;
+  }
+
+  .hero-content{
+    padding:42px 25px 36px;
+  }
+
+  .hero h1{
+    font-size:clamp(58px,13vw,78px);
+  }
+
+  .hero-subtitle{
+    font-size:21px;
+  }
+
+  .hero-meta{
+    gap:10px 15px;
+  }
+
+  .section{
+    padding:70px 0;
+  }
+
+  .section-heading{
+    margin-bottom:30px;
+  }
+
+  .section h2{
+    font-size:37px;
+  }
+
+  .premise-grid{
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .premise-statement{
+    font-size:43px;
+  }
+
+  .premise-copy{
+    padding-left:19px;
+  }
+
+  .layers-grid{
+    grid-template-columns:1fr;
+  }
+
+  .layer-card{
+    min-height:350px;
+    padding:23px 22px 21px;
+  }
+
+  .layer-card h3{
+    font-size:27px;
+  }
+
+  .prototype-copy h3{
+    font-size:32px;
+  }
+
+  .closing{
+    padding:66px 0;
+  }
+
+  .closing h2{
+    font-size:43px;
+  }
+
+  .site-footer{
+    padding:23px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(max-width:390px){
+  .site-header{
+    gap:10px;
+  }
+
+  .brand{
+    font-size:18px;
+    gap:7px;
+  }
+
+  .site-nav{
+    gap:11px;
+  }
+
+  .hero-content{
+    padding-left:20px;
+    padding-right:20px;
+  }
+
+  .hero h1{
+    font-size:55px;
+  }
+
+  .layer-topline{
+    flex-wrap:wrap;
+  }
+
+  .layer-tag{
+    max-width:100%;
+    text-align:left;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{
+    scroll-behavior:auto;
+  }
+
+  *,
+  *:before,
+  *:after{
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="site-header">
+  <a class="brand" href="https://github.io" aria-label="EchoForma home">
+    <svg class="brand-mark" viewBox="0 0 44 34" aria-hidden="true">
+      <path d="M3 8 C10 2 16 2 23 8 S36 14 41 8"
+        fill="none" stroke="#a8c4b9" stroke-width="5"
+        stroke-linecap="round"/>
+      <path d="M3 17 C10 11 16 11 23 17 S36 23 41 17"
+        fill="none" stroke="#e4a18a" stroke-width="5"
+        stroke-linecap="round"/>
+      <path d="M3 26 C10 20 16 20 23 26 S36 32 41 26"
+        fill="none" stroke="#a8c4b9" stroke-width="5"
+        stroke-linecap="round"/>
+    </svg>
+    <span>EchoForma</span>
+  </a>
+
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="https://github.io">Projects</a>
+    <a href="https://github.io">Research</a>
+  </nav>
+</header>
+
+
+<main>
+
+  <!-- HERO -->
+
+  <section class="hero">
+    <div class="hero-visual">
+
+      <div class="hero-content">
+        <p class="eyebrow">
+          ECHOFORMA • ACOUSTIC ECOLOGY &amp; PURE SYNTHESIS
+        </p>
+
+        <h1>Amazon<br>Jungle</h1>
+
+        <p class="hero-subtitle">
+          Synthesizing the organic complexity of a rainforest
+          without a single field recording.
+        </p>
+
+        <p class="hero-description">
+          An experimental multi-language audio study exploring how
+          oscillators, stochastic noise, and physical modeling
+          (Max/MSP, Csound, SuperCollider, Pure Data) can reconstruct
+          the living biophony of the Amazon.
+        </p>
+
+        <div class="hero-meta">
+          <span>Acoustic ecology</span>
+          <span>Pure synthesis</span>
+          <span>Four sound engines</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- SECTION 01 — THE PREMISE -->
+
+  <section class="section" id="premise">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-index">01 /</div>
+          <p class="section-kicker">The Premise</p>
+          <h2>Nature through pure code.</h2>
+        </div>
+
+        <p class="section-intro">
+          An exploration of synthetic ecology: how complex,
+          interdependent natural sound structures might emerge
+          from simple computational processes.
+        </p>
+      </div>
+
+      <div class="premise-grid">
+
+        <h3 class="premise-statement">
+          Can pure mathematics <em>breathe</em> like a living forest?
+        </h3>
+
+        <div class="premise-copy">
+          <p>
+            This project does not pursue an elaborate museum or
+            curatorial concept. It begins with a more direct
+            research interest: <strong>the acoustic behaviour of
+            a tropical ecosystem</strong> and the possibility of
+            reconstructing its density through digital sound synthesis.
+          </p>
+
+          <p>
+            The Amazon rainforest is approached as a complex
+            acoustic environment — chaotic, layered, continuous
+            and constantly changing. Rather than relying on field
+            recordings, the study asks whether oscillators,
+            stochastic processes, modulation and physical models
+            can generate an equally compelling sense of organic life.
+          </p>
+
+          <p>
+            The objective is not documentary imitation, but an
+            autonomous synthetic ecosystem in which multiple
+            sound processes coexist, overlap and evolve over time.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 02 — SIX ACOUSTIC LAYERS -->
+
+  <section class="section layers-section" id="layers">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-index">02 /</div>
+          <p class="section-kicker">
+            Six Acoustic Layers, Four Languages
+          </p>
+          <h2>A synthetic rainforest in six layers.</h2>
+        </div>
+
+        <div>
+          <p class="section-intro">
+            Each layer focuses on a different acoustic phenomenon
+            within the rainforest. Together, they form a modular
+            generative environment in which separate processes
+            can operate independently or combine into a larger
+            continuous soundscape.
+          </p>
+          <p class="section-intro" style="margin-top:12px">
+            The first Max/MSP study is the completed prototype.
+            The remaining layers are currently research and
+            development concepts.
+          </p>
+        </div>
+      </div>
+
+
+      <div class="layers-grid">
+
+        <!-- LAYER 01 -->
+
+        <article class="layer-card completed">
+          <div class="layer-main">
+
+            <div class="layer-topline">
+              <span class="layer-number">01 /</span>
+              <span class="layer-tag">
+                Max/MSP • Completed Study
+              </span>
+            </div>
+
+            <h3>Canopy Wind &amp; Dense Foliage</h3>
+
+            <svg class="wave" viewBox="0 0 420 55" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 29 C35 4 65 4 100 29 S165 54 205 27 S275 1 315 27 S380 53 420 23"/>
+              <path d="M0 34 C35 13 65 13 100 34 S165 52 205 31 S275 9 315 31 S380 49 420 29"/>
+              <path d="M0 23 C35 0 65 0 100 23 S165 47 205 23 S275 3 315 23 S380 47 420 17"/>
+            </svg>
+
+            <span class="method-label">Synthesis method</span>
+            <p>
+              Multi-band filtered noise modulated by slow random
+              LFOs, simulating humid wind moving through high
+              tropical leaves.
+            </p>
+          </div>
+
+          <div class="layer-bottom">
+            <div class="layer-status">Completed study</div>
+
+            <div class="layer-links">
+              <a class="layer-link"
+                 href="https://youtu.be"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                YouTube ↗
+              </a>
+
+              <a class="layer-link"
+                 href="https://github.com"
+                 target="_blank"
+                 rel="noopener noreferrer">
+                Max Patch (GitHub) ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+
+        <!-- LAYER 02 -->
+
+        <article class="layer-card">
+          <div class="layer-main">
+
+            <div class="layer-topline">
+              <span class="layer-number">02 /</span>
+              <span class="layer-tag">
+                Csound • Time-State
+              </span>
+            </div>
+
+            <h3>Tropical Downpour &amp; River Flow</h3>
+
+            <svg class="wave" viewBox="0 0 420 55" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 27 C25 15 45 39 70 27 S115 15 140 27 S185 39 210 27 S255 15 280 27 S325 39 350 27 S395 15 420 27"/>
+              <path d="M0 34 C25 22 45 46 70 34 S115 22 140 34 S185 46 210 34 S255 22 280 34 S325 46 350 34 S395 22 420 34"/>
+              <path d="M0 20 C25 8 45 32 70 20 S115 8 140 20 S185 32 210 20 S255 8 280 20 S325 32 350 20 S395 8 420 20"/>
+            </svg>
+
+            <span class="method-label">Synthesis method</span>
+            <p>
+              Granular synthesis and dense stochastic micro-droplet
+              fields merging into the continuous low-frequency
+              resonance of the Amazon river.
+            </p>
+          </div>
+
+          <div class="layer-bottom">
+            <div class="layer-status">Code &amp; audio in progress</div>
+          </div>
+        </article>
+
+
+        <!-- LAYER 03 -->
+
+        <article class="layer-card">
+          <div class="layer-main">
+
+            <div class="layer-topline">
+              <span class="layer-number">03 /</span>
+              <span class="layer-tag">
+                SuperCollider • Time-Gesture
+              </span>
+            </div>
+
+            <h3>Insect Chorus &amp; Cicada Pulses</h3>
+
+            <svg class="wave" viewBox="0 0 420 55" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 30 L15 30 L20 8 L25 48 L30 30 L55 30 L60 13 L65 43 L70 30 L95 30 L100 5 L105 49 L110 30 L140 30 L145 16 L150 42 L155 30 L190 30 L195 7 L200 48 L205 30 L235 30 L240 14 L245 44 L250 30 L280 30 L285 6 L290 48 L295 30 L330 30 L335 14 L340 43 L345 30 L375 30 L380 7 L385 47 L390 30 L420 30"/>
+              <path d="M0 36 L15 36 L20 18 L25 44 L30 36 L55 36 L60 21 L65 44 L70 36 L95 36 L100 14 L105 45 L110 36 L140 36 L145 22 L150 44 L155 36 L190 36 L195 16 L200 45 L205 36 L235 36 L240 22 L245 43 L250 36 L280 36 L285 15 L290 45 L295 36 L330 36 L335 20 L340 43 L345 36 L375 36 L380 15 L385 44 L390 36 L420 36"/>
+              <path d="M0 23 L420 23"/>
+            </svg>
+
+            <span class="method-label">Synthesis method</span>
+            <p>
+              Frequency modulation (FM) synthesis and high-frequency
+              rhythmic patterns interacting as an autonomous
+              bioacoustic network.
+            </p>
+          </div>
+
+          <div class="layer-bottom">
+            <div class="layer-status">Code &amp; audio in progress</div>
+          </div>
+        </article>
+
+
+        <!-- LAYER 04 -->
+
+        <article class="layer-card">
+          <div class="layer-main">
+
+            <div class="layer-topline">
+              <span class="layer-number">04 /</span>
+              <span class="layer-tag">
+                SuperCollider • Physical Modeling
+              </span>
+            </div>
+
+            <h3>Bird Calls &amp; Forest Reverberation</h3>
+
+            <svg class="wave" viewBox="0 0 420 55" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 35 C20 35 25 7 45 7 S70 35 90 35 S115 13 135 13 S160 35 180 35 S205 2 225 2 S250 35 270 35 S295 16 315 16 S340 35 360 35 S385 8 405 8 S415 20 420 20"/>
+              <path d="M0 42 C20 42 25 17 45 17 S70 42 90 42 S115 23 135 23 S160 42 180 42 S205 12 225 12 S250 42 270 42 S295 26 315 26 S340 42 360 42 S385 18 405 18 S415 29 420 29"/>
+              <path d="M0 29 C20 29 25 1 45 1 S70 29 90 29 S115 7 135 7 S160 29 180 29 S205 0 225 0 S250 29 270 29 S295 10 315 10 S340 29 360 29 S385 1 405 1 S415 14 420 14"/>
+            </svg>
+
+            <span class="method-label">Synthesis method</span>
+            <p>
+              Resonant waveguide tubes and formant filters enveloped
+              in long, diffuse spatial reflections under the
+              forest canopy.
+            </p>
+          </div>
+
+          <div class="layer-bottom">
+            <div class="layer-status">Code &amp; audio in progress</div>
+          </div>
+        </article>
+
+
+        <!-- LAYER 05 -->
+
+        <article class="layer-card">
+          <div class="layer-main">
+
+            <div class="layer-topline">
+              <span class="layer-number">05 /</span>
+              <span class="layer-tag">
+                Pure Data • Procedural Matrix
+              </span>
+            </div>
+
+            <h3>Undergrowth &amp; Micro-Movements</h3>
+
+            <svg class="wave" viewBox="0 0 420 55" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 28 C30 28 30 17 50 17 S75 42 95 42 S125 10 145 10 S175 34 195 34 S225 20 245 20 S275 43 295 43 S325 14 345 14 S375 31 395 31 S410 24 420 24"/>
+              <path d="M0 35 C30 35 30 25 50 25 S75 48 95 48 S125 17 145 17 S175 41 195 41 S225 28 245 28 S275 49 295 49 S325 21 345 21 S375 38 395 38 S410 31 420 31"/>
+              <path d="M0 21 C30 21 30 10 50 10 S75 35 95 35 S125 3 145 3 S175 27 195 27 S225 13 245 13 S275 36 295 36 S325 7 345 7 S375 24 395 24 S410 17 420 17"/>
+            </svg>
+
+            <span class="method-label">Synthesis method</span>
+            <p>
+              Minimalist event-driven network generating random
+              water drips from leaves, subtle branch fractures,
+              and damp earth textures.
+            </p>
+          </div>
+
+          <div class="layer-bottom">
+            <div class="layer-status">Code &amp; audio in progress</div>
+          </div>
+        </article>
+
+
+        <!-- LAYER 06 -->
+
+        <article class="layer-card">
+          <div class="layer-main">
+
+            <div class="layer-topline">
+              <span class="layer-number">06 /</span>
+              <span class="layer-tag">
+                Csound • Generative Score
+              </span>
+            </div>
+
+            <h3>Night Biophony Ecosystem</h3>
+
+            <svg class="wave" viewBox="0 0 420 55" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 30 C35 30 35 8 70 8 S105 48 140 48 S175 16 210 16 S245 39 280 39 S315 6 350 6 S385 30 420 30"/>
+              <path d="M0 37 C35 37 35 17 70 17 S105 54 140 54 S175 25 210 25 S245 46 280 46 S315 15 350 15 S385 37 420 37"/>
+              <path d="M0 23 C35 23 35 1 70 1 S105 40 140 40 S175 7 210 7 S245 32 280 32 S315 0 350 0 S385 23 420 23"/>
+            </svg>
+
+            <span class="method-label">Synthesis method</span>
+            <p>
+              A full-scale continuous algorithmic score uniting
+              nocturnal amphibian calls, low-frequency humidity
+              drones, and distant thunder.
+            </p>
+          </div>
+
+          <div class="layer-bottom">
+            <div class="layer-status">Code &amp; audio in progress</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SECTION 03 — FEATURED PROTOTYPE -->
+
+  <section class="section prototype-section" id="prototype">
+    <div class="container">
+
+      <div class="section-heading">
+        <div>
+          <div class="section-index">03 /</div>
+          <p class="section-kicker">Featured Prototype</p>
+          <h2>First study: canopy wind.</h2>
+        </div>
+
+        <p class="section-intro">
+          The first completed prototype explores the movement
+          of humid air through dense tropical foliage using
+          multi-band filtered noise and slowly evolving
+          modulation processes.
+        </p>
+      </div>
+
+      <div class="prototype-grid">
+
+        <div class="prototype-copy">
+          <p class="prototype-label">
+            Max/MSP · Completed Study 01
+          </p>
+
+          <h3>Canopy Wind &amp; Dense Foliage</h3>
+
+          <p>
+            The first Max/MSP study investigates how a convincing
+            sense of organic movement can emerge from relatively
+            simple synthetic materials.
+          </p>
+
+          <p>
+            Several layers of filtered noise are shaped by
+            <strong>slow random LFOs</strong>, creating continuous
+            variations in spectral density, amplitude and movement.
+            The result is a synthetic interpretation of humid
+            wind passing through a dense tropical canopy.
+          </p>
+
+          <p>
+            No field recordings are used as source material.
+            The soundscape is generated through synthesis and
+            controlled modulation.
+          </p>
+
+          <div class="prototype-meta">
+            <span>Max/MSP</span>
+            <span>Filtered noise</span>
+            <span>Random modulation</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="video-frame">
+            <!-- Replace YOUR_MAX_VIDEO_ID with the YouTube video ID. -->
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/YOUR_MAX_VIDEO_ID"
+              title="Amazon Jungle — Canopy Wind and Dense Foliage"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <div class="video-caption">
+            <span>Audio / Visual Study</span>
+            <span>Max/MSP · Prototype 01</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CLOSING -->
+
+  <section class="closing">
+    <div class="container closing-inner">
+
+      <p class="closing-kicker">
+        EchoForma · Acoustic Ecology &amp; Pure Synthesis
+      </p>
+
+      <h2>
+        A forest does not need to be recorded
+        to be <em>reimagined.</em>
+      </h2>
+
+      <p class="closing-description">
+        Amazon Jungle is an ongoing exploration of synthetic
+        nature: a computational environment in which sound
+        emerges from interacting processes rather than from
+        documentary recordings. Each layer is a separate
+        experiment in translating natural complexity into
+        generative form.
+      </p>
+
+      <div class="closing-links">
+        <a class="closing-button primary"
+           href="https://github.com/polinastolbova"
+           target="_blank"
+           rel="noopener noreferrer">
+          GitHub ↗
+        </a>
+
+        <a class="closing-button"
+           href="projects.html">
+          All projects ↗
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+  <span>© EchoForma · Generative Sound &amp; Research</span>
+
+  <div class="footer-links">
+    <a href="projects.html">Projects</a>
+    <a href="https://github.com/polinastolbova"
+       target="_blank"
+       rel="noopener noreferrer">
+      GitHub
+    </a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+
+</body>
+</html>
