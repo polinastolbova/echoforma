@@ -185,60 +185,41 @@
       letter-spacing: 0.12em;
     }
 
-    /* Hero */
+    /* Hero — two-column composition */
 
     .hero {
       position: relative;
-      display: flex;
-      align-items: center;
-      min-height: 570px;
-      padding: 100px 0 90px;
+      display: block;
+      min-height: 0;
+      padding: 0;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
-      background:
-        radial-gradient(ellipse at 82% 25%, rgba(168, 196, 185, 0.17), transparent 34%),
-        var(--bg);
+      background: var(--bg);
     }
 
-    .hero::before,
-    .hero::after {
-      position: absolute;
-      z-index: 0;
-      border: 1px solid rgba(113, 153, 141, 0.2);
-      border-radius: 50%;
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero::before {
-      top: -4%;
-      right: calc((100% - min(100% - 64px, var(--content))) / 2 - 220px);
-      width: 650px;
-      height: 650px;
-    }
-
-    .hero::after {
-      top: 9%;
-      right: calc((100% - min(100% - 64px, var(--content))) / 2 - 140px);
-      width: 490px;
-      height: 490px;
-      border-color: rgba(199, 127, 104, 0.2);
-    }
+    /* Removed the former decorative background circles. */
 
     .hero-inner {
       position: relative;
-      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      align-items: center;
+      gap: 40px;
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 32px;
+      padding: 64px 32px 48px;
+    }
+
+    .hero-copy {
+      min-width: 0;
     }
 
     .hero h1 {
-      max-width: 850px;
+      max-width: 700px;
       margin: 28px 0 22px;
       font-family: var(--serif);
-      font-size: clamp(46px, 7vw, 82px);
+      font-size: clamp(46px, 5.7vw, 76px);
       font-weight: 400;
       letter-spacing: -0.055em;
       line-height: 1.08;
@@ -276,7 +257,7 @@
       display: flex;
       align-items: center;
       gap: 15px;
-      margin-top: 62px;
+      margin-top: 42px;
       color: var(--dim);
       font-family: var(--mono);
       font-size: 10px;
@@ -286,32 +267,45 @@
 
     .hero-index span {
       display: block;
+      flex: 0 0 44px;
       width: 44px;
       height: 1px;
       background: var(--coral);
     }
 
-    /* Medieval ornament */
-
-    .ornament-divider {
+    .hero-ornament {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 30px 32px 35px;
-      overflow: hidden;
-      background: var(--bg);
+      min-width: 0;
     }
 
-    .ornament-divider img {
+    .hero-ornament img {
       display: block;
       width: 100%;
-      max-width: 460px;
+      max-width: 420px;
       height: auto;
-      margin: 16px auto 40px;
       mix-blend-mode: multiply;
-      opacity: 0.9;
-      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 78%);
-      mask-image: radial-gradient(ellipse at center, black 45%, transparent 78%);
+      filter: brightness(1.1) contrast(1.08);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 50%, transparent 80%);
+      mask-image: radial-gradient(ellipse at center, black 50%, transparent 80%);
+    }
+
+    /* Fine manuscript-inspired ornamental divider */
+
+    .ornament-divider {
+      width: min(100% - 64px, var(--content));
+      margin: 0 auto;
+      padding: 0;
+      background: var(--bg);
+      line-height: 0;
+    }
+
+    .ornament-divider svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
     }
 
     /* Manifesto */
@@ -910,6 +904,20 @@
     /* Responsive */
 
     @media (max-width: 800px) {
+      .hero-inner {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 24px;
+        padding: 56px 32px 42px;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 6vw, 60px);
+      }
+
+      .hero-ornament img {
+        max-width: 340px;
+      }
+
       .manifesto {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -969,20 +977,45 @@
       }
 
       .hero {
-        min-height: 510px;
-        padding: 75px 0;
+        min-height: 0;
       }
 
       .hero-inner {
-        padding: 0 20px;
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 56px 20px 36px;
       }
 
       .hero h1 {
+        max-width: 100%;
+        margin-top: 23px;
         font-size: clamp(43px, 12vw, 62px);
       }
 
+      .hero-subtitle {
+        font-size: 19px;
+      }
+
+      .hero-meta {
+        margin-top: 27px;
+      }
+
       .hero-index {
-        margin-top: 42px;
+        margin-top: 32px;
+      }
+
+      .hero-ornament {
+        justify-content: center;
+        margin-top: 2px;
+      }
+
+      .hero-ornament img {
+        width: 78%;
+        max-width: 300px;
+      }
+
+      .ornament-divider {
+        width: calc(100% - 40px);
       }
 
       .section {
@@ -1022,10 +1055,6 @@
 
       .media-placeholder {
         align-items: flex-start;
-      }
-
-      .ornament-divider {
-        padding: 22px 20px 26px;
       }
 
       .instrument-table th,
@@ -1087,37 +1116,81 @@
     <!-- HERO -->
 
     <section class="hero">
-      <div class="container hero-inner">
-        <div class="eyebrow">SuperCollider • Hybrid Acoustic Archive</div>
+      <div class="hero-inner">
 
-        <h1>An Acoustic Atlas of Medieval Literature</h1>
+        <div class="hero-copy">
+          <div class="eyebrow">SuperCollider • Hybrid Acoustic Archive</div>
 
-        <p class="hero-subtitle">
-          Reimagining 15 foundational medieval texts as non-vocal, synthesized sound worlds.
-        </p>
+          <h1>An Acoustic Atlas of Medieval Literature</h1>
 
-        <div class="hero-meta">
-          <span class="meta-chip">15 Literary Worlds</span>
-          <span class="meta-chip">Algorithmic Composition</span>
-          <span class="meta-chip">Non-vocal Sound</span>
-          <span class="meta-chip">SuperCollider</span>
+          <p class="hero-subtitle">
+            Reimagining 15 foundational medieval texts as non-vocal, synthesized sound worlds.
+          </p>
+
+          <div class="hero-meta">
+            <span class="meta-chip">15 Literary Worlds</span>
+            <span class="meta-chip">Algorithmic Composition</span>
+            <span class="meta-chip">Non-vocal Sound</span>
+            <span class="meta-chip">SuperCollider</span>
+          </div>
+
+          <div class="hero-index">
+            <span></span>
+            A listening journey through text, time and space
+          </div>
         </div>
 
-        <div class="hero-index">
-          <span></span>
-          A listening journey through text, time and space
+        <div class="hero-ornament" aria-hidden="true">
+          <img
+            src="https://sun9-52.vkuserphoto.ru/s/v1/ig2/pkFP4FFcVPyBWlUZpnH2WWzFKEZJf28cmayoQ7Dv4dz29a5BaZ1MpeLUg68CeNS20snr7BaNF4ZtVLklN9bn0gRrYAZMhA.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,1536x1024&from=bu&u=zOhAJjntP6Q5svLJRNfJa95tNL8t3-1rkPBDT3OZWHo&cs=1280x0"
+            alt=""
+            loading="eager"
+          >
         </div>
+
       </div>
     </section>
 
-    <!-- MEDIEVAL ORNAMENT -->
+    <!-- FINE ORNAMENTAL SVG DIVIDER -->
 
     <div class="ornament-divider" aria-hidden="true">
-      <img
-        src="https://sun9-52.vkuserphoto.ru/s/v1/ig2/pkFP4FFcVPyBWlUZpnH2WWzFKEZJf28cmayoQ7Dv4dz29a5BaZ1MpeLUg68CeNS20snr7BaNF4ZtVLklN9bn0gRrYAZMhA.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,1536x1024&from=bu&u=zOhAJjntP6Q5svLJRNfJa95tNL8t3-1rkPBDT3OZWHo&cs=1280x0"
-        alt=""
-        loading="lazy"
-      >
+      <svg viewBox="0 0 1120 54" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke-linecap="square" stroke-width="1">
+          <!-- Parallel lines, left -->
+          <path d="M0 22 H480" stroke="#5E8B7E" opacity="0.8"/>
+          <path d="M0 31 H480" stroke="#D97757" opacity="0.75"/>
+
+          <!-- Parallel lines, right -->
+          <path d="M640 22 H1120" stroke="#5E8B7E" opacity="0.8"/>
+          <path d="M640 31 H1120" stroke="#D97757" opacity="0.75"/>
+
+          <!-- Fine secondary rules -->
+          <path d="M0 17 H420 M700 17 H1120" stroke="#5E8B7E" opacity="0.38"/>
+          <path d="M0 36 H420 M700 36 H1120" stroke="#D97757" opacity="0.38"/>
+
+          <!-- Central symmetrical diamond -->
+          <path d="M560 7 L584 26.5 L560 46 L536 26.5 Z"
+                stroke="#5E8B7E" opacity="0.95"/>
+          <path d="M560 13 L577 26.5 L560 40 L543 26.5 Z"
+                stroke="#D97757" opacity="0.9"/>
+
+          <!-- Inner geometric node -->
+          <path d="M560 19 L568 26.5 L560 34 L552 26.5 Z"
+                stroke="#5E8B7E"/>
+
+          <!-- Small terminal marks -->
+          <path d="M480 22 L489 26.5 L480 31 M640 22 L631 26.5 L640 31"
+                stroke="#5E8B7E"/>
+          <path d="M420 17 V36 M700 17 V36"
+                stroke="#D97757" opacity="0.7"/>
+        </g>
+
+        <g fill="#D97757">
+          <circle cx="560" cy="26.5" r="1.7"/>
+          <circle cx="480" cy="26.5" r="1.3"/>
+          <circle cx="640" cy="26.5" r="1.3"/>
+        </g>
+      </svg>
     </div>
 
     <!-- MANIFESTO -->
