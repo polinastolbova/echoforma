@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#121413">
+  <meta name="theme-color" content="#EFECE6">
   <meta name="description" content="An Acoustic Atlas of Medieval Literature — fifteen foundational medieval texts reimagined as non-vocal, synthesized sound worlds by EchoForma.">
   <meta property="og:title" content="An Acoustic Atlas of Medieval Literature — EchoForma">
   <meta property="og:description" content="A hybrid acoustic archive exploring medieval literature through algorithmic sound, spatial imagination and SuperCollider.">
@@ -16,16 +16,26 @@
 
   <style>
     :root {
-      --bg: #121413;
-      --card: #191D1B;
-      --card-soft: #1D2320;
-      --ink: #EFECE6;
-      --muted: #9B9E97;
-      --dim: #696F69;
-      --coral: #E4A18A;
-      --turquoise: #A8C4B9;
-      --line: rgba(239, 236, 230, 0.12);
-      --line-strong: rgba(239, 236, 230, 0.2);
+      --bg: #EFECE6;
+      --paper: #F7F4EE;
+      --paper-deep: #E8E2D8;
+      --ink: #1E2221;
+      --muted: #777A73;
+      --dim: #96978F;
+      --coral: #C77F68;
+      --turquoise: #71998D;
+      --line: rgba(30, 34, 33, 0.14);
+      --line-strong: rgba(30, 34, 33, 0.25);
+
+      --atlas-bg: #1B2123;
+      --atlas-card: #222A2B;
+      --atlas-card-soft: #293233;
+      --atlas-ink: #EFECE6;
+      --atlas-muted: #B5B9B2;
+      --atlas-dim: #858E88;
+      --atlas-coral: #E4A18A;
+      --atlas-turquoise: #A8C4B9;
+
       --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", Arial, sans-serif;
       --mono: "DM Mono", monospace;
@@ -62,8 +72,18 @@
 
     ::selection {
       background: var(--turquoise);
-      color: var(--bg);
+      color: white;
     }
+
+    /* Shared centered layout */
+
+    .container {
+      width: min(100% - 64px, var(--content));
+      margin: 0 auto;
+      padding: 0;
+    }
+
+    /* Header */
 
     .site-header {
       position: sticky;
@@ -75,7 +95,7 @@
       width: 100%;
       min-height: 78px;
       padding: 0 max(32px, calc((100% - var(--content)) / 2));
-      background: rgba(18, 20, 19, 0.94);
+      background: rgba(239, 236, 230, 0.95);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(14px);
     }
@@ -111,13 +131,10 @@
     }
 
     .site-nav a:hover {
-      color: var(--turquoise);
+      color: var(--coral);
     }
 
-    .container {
-      width: min(100% - 64px, var(--content));
-      margin: 0 auto;
-    }
+    /* Typography */
 
     .eyebrow {
       display: flex;
@@ -139,6 +156,37 @@
       content: "";
     }
 
+    .section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 46px;
+    }
+
+    .section-heading h2 {
+      margin: 13px 0 0;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 400;
+      letter-spacing: -0.04em;
+      line-height: 1.15;
+    }
+
+    .section-number {
+      color: var(--dim);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+    }
+
+    /* Hero */
+
     .hero {
       position: relative;
       display: flex;
@@ -147,31 +195,34 @@
       padding: 100px 0 90px;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(ellipse at 82% 25%, rgba(168, 196, 185, 0.17), transparent 34%),
+        var(--bg);
     }
 
     .hero::before,
     .hero::after {
       position: absolute;
       z-index: 0;
-      border: 1px solid rgba(168, 196, 185, 0.09);
+      border: 1px solid rgba(113, 153, 141, 0.2);
       border-radius: 50%;
       content: "";
       pointer-events: none;
     }
 
     .hero::before {
-      top: 2%;
-      right: -210px;
+      top: -4%;
+      right: calc((100% - min(100% - 64px, var(--content))) / 2 - 220px);
       width: 650px;
       height: 650px;
     }
 
     .hero::after {
-      top: 12%;
-      right: -130px;
+      top: 9%;
+      right: calc((100% - min(100% - 64px, var(--content))) / 2 - 140px);
       width: 490px;
       height: 490px;
-      border-color: rgba(228, 161, 138, 0.1);
+      border-color: rgba(199, 127, 104, 0.2);
     }
 
     .hero-inner {
@@ -193,7 +244,7 @@
     .hero-subtitle {
       max-width: 640px;
       margin: 0;
-      color: #C5C6BE;
+      color: #5D625C;
       font-family: var(--serif);
       font-size: clamp(19px, 2.3vw, 25px);
       font-style: italic;
@@ -237,36 +288,28 @@
       background: var(--coral);
     }
 
-    .section {
-      padding: 105px 0;
-      border-bottom: 1px solid var(--line);
-    }
+    /* Medieval ornament */
 
-    .section-heading {
+    .ornament-divider {
       display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 30px;
-      margin-bottom: 46px;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 32px 35px;
+      overflow: hidden;
+      background: var(--bg);
     }
 
-    .section-heading h2 {
-      margin: 13px 0 0;
-      font-family: var(--serif);
-      font-size: clamp(32px, 4vw, 48px);
-      font-weight: 400;
-      letter-spacing: -0.04em;
-      line-height: 1.15;
+    .ornament-divider img {
+      display: block;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      margin: 24px auto;
+      mix-blend-mode: multiply;
+      opacity: 0.9;
     }
 
-    .section-number {
-      color: var(--dim);
-      font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
-    }
-
-    /* Methodological manifesto */
+    /* Manifesto */
 
     .manifesto {
       display: grid;
@@ -294,14 +337,14 @@
 
     .manifesto-copy p {
       margin: 0 0 19px;
-      color: #B9BDB5;
+      color: #626760;
       font-size: 15px;
       line-height: 1.9;
     }
 
     .manifesto-copy strong {
       color: var(--ink);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .companion-link {
@@ -310,8 +353,8 @@
       gap: 10px;
       margin-top: 13px;
       padding-bottom: 7px;
-      border-bottom: 1px solid rgba(228, 161, 138, 0.55);
-      color: var(--coral);
+      border-bottom: 1px solid rgba(199, 127, 104, 0.65);
+      color: #A65F4D;
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.08em;
@@ -325,18 +368,32 @@
       border-color: var(--ink);
     }
 
-    /* Interactive atlas */
+    /* Acoustic Atlas — dark listening room */
 
     .atlas-section {
       background:
-        radial-gradient(ellipse at 82% 30%, rgba(168, 196, 185, 0.035), transparent 35%),
-        var(--bg);
+        radial-gradient(ellipse at 80% 10%, rgba(168, 196, 185, 0.055), transparent 35%),
+        var(--atlas-bg);
+      color: var(--atlas-ink);
+      border-bottom: 1px solid rgba(239, 236, 230, 0.12);
+    }
+
+    .atlas-section .eyebrow {
+      color: var(--atlas-turquoise);
+    }
+
+    .atlas-section .section-heading h2 {
+      color: var(--atlas-ink);
+    }
+
+    .atlas-section .section-number {
+      color: var(--atlas-dim);
     }
 
     .atlas-intro {
       max-width: 590px;
       margin: -20px 0 42px;
-      color: var(--muted);
+      color: var(--atlas-muted);
       font-size: 14px;
       line-height: 1.8;
     }
@@ -350,8 +407,8 @@
 
     .atlas-route {
       padding: 22px 18px;
-      background: var(--card);
-      border: 1px solid var(--line);
+      background: var(--atlas-card);
+      border: 1px solid rgba(239, 236, 230, 0.12);
     }
 
     .route-heading {
@@ -359,8 +416,8 @@
       justify-content: space-between;
       align-items: center;
       padding: 0 8px 17px;
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
+      border-bottom: 1px solid rgba(239, 236, 230, 0.12);
+      color: var(--atlas-muted);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 0.13em;
@@ -368,7 +425,7 @@
     }
 
     .route-heading span:last-child {
-      color: var(--dim);
+      color: var(--atlas-dim);
     }
 
     .chapter-list {
@@ -390,31 +447,31 @@
       border: 1px solid transparent;
       border-radius: 2px;
       background: transparent;
-      color: var(--muted);
+      color: var(--atlas-muted);
       cursor: pointer;
       text-align: left;
       transition: background 0.2s, border-color 0.2s, color 0.2s;
     }
 
     .chapter-button:hover {
-      background: rgba(168, 196, 185, 0.055);
-      color: var(--ink);
+      background: rgba(168, 196, 185, 0.07);
+      color: var(--atlas-ink);
     }
 
     .chapter-button.active {
-      border-color: rgba(168, 196, 185, 0.2);
-      background: rgba(168, 196, 185, 0.09);
-      color: var(--ink);
+      border-color: rgba(168, 196, 185, 0.23);
+      background: rgba(168, 196, 185, 0.1);
+      color: var(--atlas-ink);
     }
 
     .chapter-number {
-      color: var(--dim);
+      color: var(--atlas-dim);
       font-family: var(--mono);
       font-size: 10px;
     }
 
     .chapter-button.active .chapter-number {
-      color: var(--coral);
+      color: var(--atlas-coral);
     }
 
     .chapter-name {
@@ -423,14 +480,14 @@
     }
 
     .chapter-arrow {
-      color: var(--dim);
+      color: var(--atlas-dim);
       font-size: 13px;
       opacity: 0;
       transition: opacity 0.2s, transform 0.2s;
     }
 
     .chapter-button.active .chapter-arrow {
-      color: var(--turquoise);
+      color: var(--atlas-turquoise);
       opacity: 1;
       transform: translateX(2px);
     }
@@ -444,8 +501,9 @@
       overflow: hidden;
       background:
         radial-gradient(ellipse at 90% 5%, rgba(168, 196, 185, 0.1), transparent 34%),
-        var(--card);
-      border: 1px solid var(--line);
+        var(--atlas-card);
+      border: 1px solid rgba(239, 236, 230, 0.12);
+      color: var(--atlas-ink);
     }
 
     .score-card::before {
@@ -468,11 +526,11 @@
       justify-content: space-between;
       gap: 20px;
       padding-bottom: 23px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(239, 236, 230, 0.12);
     }
 
     .score-kicker {
-      color: var(--turquoise);
+      color: var(--atlas-turquoise);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 0.15em;
@@ -480,7 +538,7 @@
     }
 
     .score-counter {
-      color: var(--dim);
+      color: var(--atlas-dim);
       font-family: var(--mono);
       font-size: 10px;
       letter-spacing: 0.1em;
@@ -490,6 +548,7 @@
       position: relative;
       z-index: 1;
       margin: 35px 0 14px;
+      color: var(--atlas-ink);
       font-family: var(--serif);
       font-size: clamp(31px, 4vw, 46px);
       font-weight: 400;
@@ -500,7 +559,7 @@
     .score-subtitle {
       max-width: 570px;
       margin: 0;
-      color: var(--coral);
+      color: var(--atlas-coral);
       font-family: var(--serif);
       font-size: 19px;
       font-style: italic;
@@ -510,7 +569,7 @@
     .score-description {
       max-width: 620px;
       margin: 26px 0 30px;
-      color: #B9BDB5;
+      color: var(--atlas-muted);
       font-size: 13px;
       line-height: 1.9;
     }
@@ -526,13 +585,13 @@
 
     .detail-block {
       padding-top: 13px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(239, 236, 230, 0.12);
     }
 
     .detail-label {
       display: block;
       margin-bottom: 8px;
-      color: var(--turquoise);
+      color: var(--atlas-turquoise);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 0.12em;
@@ -540,7 +599,7 @@
     }
 
     .detail-value {
-      color: #D0D0C8;
+      color: #D0D2CB;
       font-size: 12px;
       line-height: 1.7;
     }
@@ -550,12 +609,12 @@
       z-index: 1;
       margin-top: auto;
       padding-top: 23px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(239, 236, 230, 0.12);
     }
 
     .score-bottom-label {
       margin-bottom: 13px;
-      color: var(--dim);
+      color: var(--atlas-dim);
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 0.13em;
@@ -572,7 +631,7 @@
       padding: 7px 10px;
       border: 1px solid rgba(168, 196, 185, 0.22);
       border-radius: 2px;
-      color: var(--turquoise);
+      color: var(--atlas-turquoise);
       font-family: var(--mono);
       font-size: 9px;
     }
@@ -584,20 +643,20 @@
       gap: 15px;
       margin-top: 20px;
       padding: 14px 16px;
-      background: rgba(18, 20, 19, 0.6);
+      background: rgba(18, 20, 19, 0.38);
       border: 1px dashed rgba(239, 236, 230, 0.2);
     }
 
     .media-placeholder strong {
       display: block;
       margin-bottom: 3px;
-      color: var(--ink);
+      color: var(--atlas-ink);
       font-size: 11px;
       font-weight: 500;
     }
 
     .media-placeholder span {
-      color: var(--dim);
+      color: var(--atlas-dim);
       font-family: var(--mono);
       font-size: 9px;
       line-height: 1.6;
@@ -611,23 +670,23 @@
       place-items: center;
       border: 1px solid rgba(228, 161, 138, 0.35);
       border-radius: 50%;
-      color: var(--coral);
+      color: var(--atlas-coral);
       font-size: 12px;
     }
 
-    /* Synthesis architecture */
+    /* Synthesis architecture — parchment theme */
 
     .architecture-intro {
       max-width: 680px;
       margin: -20px 0 45px;
-      color: var(--muted);
+      color: #666B64;
       font-size: 14px;
       line-height: 1.85;
     }
 
     .architecture-title {
       margin: 0 0 22px;
-      color: var(--coral);
+      color: #A65F4D;
       font-family: var(--mono);
       font-size: 10px;
       font-weight: 400;
@@ -647,7 +706,7 @@
       min-height: 220px;
       padding: 24px 23px;
       overflow: hidden;
-      background: var(--card);
+      background: var(--paper);
       border: 1px solid var(--line);
     }
 
@@ -657,13 +716,13 @@
       bottom: -55px;
       width: 150px;
       height: 150px;
-      border: 1px solid rgba(168, 196, 185, 0.15);
+      border: 1px solid rgba(113, 153, 141, 0.2);
       border-radius: 50%;
       content: "";
     }
 
     .sound-layer:nth-child(2)::after {
-      border-color: rgba(228, 161, 138, 0.17);
+      border-color: rgba(199, 127, 104, 0.2);
       transform: scale(0.8);
     }
 
@@ -682,6 +741,7 @@
       position: relative;
       z-index: 1;
       margin: 32px 0 7px;
+      color: var(--ink);
       font-family: var(--serif);
       font-size: 26px;
       font-weight: 400;
@@ -690,7 +750,7 @@
     .layer-type {
       position: relative;
       z-index: 1;
-      color: var(--coral);
+      color: #A65F4D;
       font-family: var(--mono);
       font-size: 9px;
       letter-spacing: 0.1em;
@@ -702,15 +762,17 @@
       z-index: 1;
       max-width: 240px;
       margin: 15px 0 0;
-      color: var(--muted);
+      color: #6D716A;
       font-size: 11px;
       line-height: 1.7;
     }
 
+    /* SuperCollider table */
+
     .instrument-table-wrap {
       overflow-x: auto;
       border: 1px solid var(--line);
-      background: var(--card);
+      background: var(--paper);
     }
 
     .instrument-table {
@@ -722,7 +784,7 @@
     .instrument-table th {
       padding: 15px 20px;
       border-bottom: 1px solid var(--line-strong);
-      color: var(--turquoise);
+      color: #63877B;
       font-family: var(--mono);
       font-size: 9px;
       font-weight: 400;
@@ -733,7 +795,7 @@
     .instrument-table td {
       padding: 16px 20px;
       border-bottom: 1px solid var(--line);
-      color: #B9BDB5;
+      color: #656A63;
       font-size: 12px;
       line-height: 1.7;
       vertical-align: top;
@@ -745,7 +807,7 @@
 
     .instrument-table td:first-child {
       width: 22%;
-      color: var(--coral);
+      color: #A65F4D;
       font-family: var(--mono);
       font-size: 11px;
       white-space: nowrap;
@@ -765,11 +827,14 @@
       line-height: 1.8;
     }
 
-    /* Closing note and footer */
+    /* Closing */
 
     .closing {
       padding: 90px 0 100px;
       text-align: center;
+      background:
+        radial-gradient(ellipse at 50% 100%, rgba(168, 196, 185, 0.13), transparent 55%),
+        var(--bg);
     }
 
     .closing-mark {
@@ -807,6 +872,8 @@
       font-size: 13px;
       line-height: 1.8;
     }
+
+    /* Footer */
 
     .site-footer {
       display: flex;
@@ -948,6 +1015,10 @@
         align-items: flex-start;
       }
 
+      .ornament-divider {
+        padding: 22px 20px 26px;
+      }
+
       .instrument-table th,
       .instrument-table td {
         padding: 13px 14px;
@@ -1030,6 +1101,16 @@
       </div>
     </section>
 
+    <!-- MEDIEVAL ORNAMENT -->
+
+    <div class="ornament-divider" aria-hidden="true">
+      <img
+        src="https://sun9-52.vkuserphoto.ru/s/v1/ig2/pkFP4FFcVPyBWlUZpnH2WWzFKEZJf28cmayoQ7Dv4dz29a5BaZ1MpeLUg68CeNS20snr7BaNF4ZtVLklN9bn0gRrYAZMhA.jpg?quality=95&as=32x21,48x32,72x48,108x72,160x107,240x160,360x240,480x320,540x360,640x427,720x480,1080x720,1280x853,1440x960,1536x1024&from=bu&u=zOhAJjntP6Q5svLJRNfJa95tNL8t3-1rkPBDT3OZWHo&cs=1280x0"
+        alt=""
+        loading="lazy"
+      >
+    </div>
+
     <!-- MANIFESTO -->
 
     <section class="section">
@@ -1075,7 +1156,7 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE ATLAS -->
+    <!-- INTERACTIVE ACOUSTIC ATLAS -->
 
     <section class="section atlas-section" id="atlas">
       <div class="container">
@@ -1096,8 +1177,6 @@
 
         <div class="atlas-layout">
 
-          <!-- LEFT: CHAPTER ROUTE -->
-
           <aside class="atlas-route" aria-label="Literary chapters">
             <div class="route-heading">
               <span>Literary route</span>
@@ -1105,41 +1184,23 @@
             </div>
 
             <ol class="chapter-list" id="chapterList">
-
               <li><button class="chapter-button active" type="button" data-index="0" aria-pressed="true"><span class="chapter-number">01</span><span class="chapter-name">Augustine — Confessions</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="1" aria-pressed="false"><span class="chapter-number">02</span><span class="chapter-name">Peter Abelard — Historia Calamitatum</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="2" aria-pressed="false"><span class="chapter-number">03</span><span class="chapter-name">Beowulf</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="3" aria-pressed="false"><span class="chapter-number">04</span><span class="chapter-name">Poetic Edda</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="4" aria-pressed="false"><span class="chapter-number">05</span><span class="chapter-name">The Song of Roland</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="5" aria-pressed="false"><span class="chapter-number">06</span><span class="chapter-name">Cantar de mio Cid</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="6" aria-pressed="false"><span class="chapter-number">07</span><span class="chapter-name">Romance of Tristan</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="7" aria-pressed="false"><span class="chapter-number">08</span><span class="chapter-name">Lancelot, the Knight of the Cart</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="8" aria-pressed="false"><span class="chapter-number">09</span><span class="chapter-name">Parzival</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="9" aria-pressed="false"><span class="chapter-number">10</span><span class="chapter-name">Troubadour Songs</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="10" aria-pressed="false"><span class="chapter-number">11</span><span class="chapter-name">Roman de Renart</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="11" aria-pressed="false"><span class="chapter-number">12</span><span class="chapter-name">Roman de la Rose</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="12" aria-pressed="false"><span class="chapter-number">13</span><span class="chapter-name">Dante — Divine Comedy</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="13" aria-pressed="false"><span class="chapter-number">14</span><span class="chapter-name">Geoffrey Chaucer — The Canterbury Tales</span><span class="chapter-arrow">↗</span></button></li>
-
               <li><button class="chapter-button" type="button" data-index="14" aria-pressed="false"><span class="chapter-number">15</span><span class="chapter-name">François Villon — Poetry</span><span class="chapter-arrow">↗</span></button></li>
-
             </ol>
           </aside>
-
-          <!-- RIGHT: ACTIVE SCORE -->
 
           <article class="score-card" aria-live="polite" aria-atomic="true">
 
@@ -1163,7 +1224,6 @@
             </p>
 
             <div class="score-details">
-
               <div class="detail-block">
                 <span class="detail-label">Spatial imagination</span>
                 <div class="detail-value" id="scoreSpace">
@@ -1192,7 +1252,6 @@
                   Layered synthesis, slow modulation and evolving spectral density.
                 </div>
               </div>
-
             </div>
 
             <div class="score-bottom">
@@ -1215,7 +1274,6 @@
             </div>
 
           </article>
-
         </div>
       </div>
     </section>
@@ -1609,15 +1667,13 @@
 
     chapterButtons.forEach(button => {
       button.addEventListener("click", () => {
-        const index = Number(button.dataset.index);
-        selectChapter(index);
+        selectChapter(Number(button.dataset.index));
       });
     });
 
     document.getElementById("year").textContent =
       new Date().getFullYear();
 
-    // Initialise the first chapter.
     selectChapter(0);
   </script>
 
