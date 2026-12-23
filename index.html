@@ -84,6 +84,297 @@ footer{padding:22px max(5.5vw,24px);border-top:1px solid var(--line);display:fle
   color: #8bbab5;
   border-color: #8bbab5;
 }
+   
+/* Selected projects */
+
+.selected-projects {
+  padding: 105px max(5.5vw, 24px) 115px;
+  background: var(--bg);
+}
+
+.selected-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.selected-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.selected-heading h2 {
+  margin: 15px 0 0;
+  font-size: clamp(42px, 5.5vw, 68px);
+  line-height: .98;
+  letter-spacing: -.065em;
+  font-weight: 520;
+}
+
+.selected-heading h2 span {
+  color: var(--coral);
+}
+
+.all-projects-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--coral);
+  color: var(--ink);
+  font: 10px var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: gap .25s;
+}
+
+.all-projects-link:hover {
+  gap: 18px;
+}
+
+.selected-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.selected-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid rgba(48,58,67,.09);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.selected-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 38px rgba(48,58,67,.09);
+}
+
+.selected-art {
+  position: relative;
+  display: block;
+  height: 165px;
+  overflow: hidden;
+  background: #dbe5df;
+}
+
+.selected-card:nth-child(2) .selected-art {
+  background: #ead4c8;
+}
+
+.selected-card:nth-child(3) .selected-art {
+  background: #d9d9d1;
+}
+
+.selected-card:nth-child(4) .selected-art {
+  background: #dce5df;
+}
+
+.selected-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .85;
+  transition: transform .6s ease;
+}
+
+.selected-card:hover .selected-art svg {
+  transform: scale(1.045);
+}
+
+.selected-number {
+  position: absolute;
+  top: 17px;
+  left: 19px;
+  font: 10px var(--mono);
+  letter-spacing: .15em;
+  color: rgba(48,58,67,.7);
+}
+
+.selected-arrow {
+  position: absolute;
+  right: 17px;
+  bottom: 15px;
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  border: 1px solid rgba(48,58,67,.4);
+  border-radius: 50%;
+  font-size: 15px;
+  transition: background .2s, color .2s, transform .2s;
+}
+
+.selected-card:hover .selected-arrow {
+  background: var(--ink);
+  color: var(--bg);
+  transform: rotate(45deg);
+}
+
+.selected-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 23px 23px 21px;
+}
+
+.selected-category {
+  margin-bottom: 13px;
+  color: var(--muted);
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.selected-info h3 {
+  margin: 0 0 11px;
+  font-size: clamp(24px, 2.4vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+  font-weight: 520;
+}
+
+.selected-info p {
+  margin: 0 0 24px;
+  max-width: 340px;
+  color: #707a7e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.selected-explore {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  color: var(--ink);
+  font: 9px var(--mono);
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  transition: color .2s, gap .2s;
+}
+
+.selected-explore:hover {
+  color: #b66e5c;
+  gap: 15px;
+}
+
+.selected-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 35px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font: 9px var(--mono);
+  letter-spacing: .12em;
+}
+
+.selected-bottom a {
+  color: var(--ink);
+  transition: color .2s;
+}
+
+.selected-bottom a:hover {
+  color: #b66e5c;
+}
+
+/* Selected projects responsive */
+
+@media (min-width: 901px) {
+  .selected-card:nth-child(4) {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .selected-projects {
+    padding-top: 85px;
+    padding-bottom: 90px;
+  }
+
+  .selected-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+  }
+
+  .selected-info {
+    padding: 20px;
+  }
+
+  .selected-info h3 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 620px) {
+  .selected-projects {
+    padding: 70px 24px 75px;
+  }
+
+  .selected-heading {
+    display: block;
+    margin-bottom: 28px;
+  }
+
+  .selected-heading h2 {
+    font-size: 43px;
+  }
+
+  .all-projects-link {
+    margin-top: 22px;
+  }
+
+  .selected-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .selected-art {
+    height: 175px;
+  }
+
+  .selected-info {
+    padding: 21px;
+  }
+
+  .selected-info h3 {
+    font-size: 31px;
+  }
+
+  .selected-info p {
+    font-size: 12px;
+  }
+
+  .selected-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 13px;
+    line-height: 1.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .selected-card,
+  .selected-art svg,
+  .selected-arrow,
+  .selected-explore {
+    transition: none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -108,95 +399,162 @@ footer{padding:22px max(5.5vw,24px);border-top:1px solid var(--line);display:fle
 <div class="hero-inner"><div class="eyebrow">Sound / Space / System</div><h1 id="hero-title"><span> Generative Soundscapes </span><span class="accent"> for Museums & Spaces </span></h1><div class="hero-bottom"><div class="hero-copy-wrap"><p class="hero-copy"><strong>EchoForma explores sound as an independent way of experiencing the world.</strong> We create generative soundscapes, sound exhibitions and spatial audio for art, culture and beyond.</p><div class="hero-tags"><span>Generative Audio</span><span>Spatial Sound</span><span>Museum Environments</span><span>Research</span></div></div><div class="hero-orbit-wrap"><svg class="hero-orbit" viewBox="0 0 180 180" fill="none" aria-label="Abstract sound wave visualization"><circle cx="90" cy="90" r="74" fill="#28333b"/><circle cx="102" cy="102" r="74" fill="#a8c4c1"/><circle cx="90" cy="90" r="60" stroke="#6d7b80" stroke-width=".8" opacity=".8"/><circle cx="90" cy="90" r="43" stroke="#b58b7d" stroke-width=".8" opacity=".85"/><path d="M35 95c10-29 18-29 30 0s20 29 31 0 19-29 30 0 18 29 30 0" stroke="#a8c4c1" stroke-width="2.5" stroke-linecap="round"/><path d="M43 108c9-17 16-17 25 0s17 17 27 0 17-17 27 0 16 17 26 0" stroke="#e4a18b" stroke-width="1.8" stroke-linecap="round"/><circle cx="90" cy="90" r="5" fill="#e9c86c"/><text x="90" y="154" text-anchor="middle" fill="#9ba7a8" font-family="monospace" font-size="5.5" letter-spacing="1.3">NON-LOOPING / 01</text></svg></div></div><div class="scroll-cue">Scroll to explore</div></div>
 </section>
 <!-- 04. PROJECTS: избранные проекты и ссылка на полный список -->
-<section class="section" id="projects"><div class="section-inner"><div class="section-heading"><div><div class="section-index">01 / SELECTED WORK</div><h2>Projects</h2></div><p class="section-intro">Sound-led experiences shaped by place, art and the ways we listen.</p></div>
-<div class="projects-grid">
-<!-- КАРТОЧКА ПРОЕКТА 01 — Patagonia -->
-<!-- КАРТОЧКА ПРОЕКТА — смотри название в блоке project-bottom -->
-<article class="project"><svg class="project-art" viewBox="0 0 600 360" fill="none" aria-hidden="true"><path d="M-30 285C110 220 120 90 250 100s180 205 350 95" stroke="#8baaa2" stroke-width="38" opacity=".35"/><path d="M-20 300C120 235 150 140 260 150s160 160 350 65" stroke="#f5f1eb" stroke-width="1.2"/><path d="M-20 325C140 250 150 175 275 183s175 115 330 36" stroke="#e4a18b" stroke-width="1.2"/><circle cx="410" cy="105" r="74" stroke="#f5f1eb" stroke-width="1" opacity=".6"/></svg><div class="project-top"><span class="project-number">01</span><span class="project-tag">Landscape / Sound</span></div><div class="project-bottom"><h3>Patagonia</h3><a class="project-link" href="https://polinastolbova.github.io/echoforma/patagonia_soundscapes.html" target="_blank" rel="noopener noreferrer">Explore <span>↗</span></a></div></article>
-    
-   <!-- КАРТОЧКА ПРОЕКТА 02 — Dostoevsky Museum -->
 
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <path d="M60 260h480M90 230h420M125 200h350M160 170h280M195 140h210"
-                stroke="#f5f1eb" stroke-width="13" opacity=".7"/>
-          <path d="M80 280V95h440v185M120 95v185M480 95v185"
-                stroke="#87918d" stroke-width="1.3"/>
-          <circle cx="300" cy="95" r="52"
-                  stroke="#e4a18b" stroke-width="1.5"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">03</span>
-          <span class="project-tag">Memory / Place</span>
-        </div>
-        <div class="project-bottom">
-          <h3>Dostoevsky<br>Museum</h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/dostoevsky_soundscape.html">
-            Explore <span>↗</span>
+<section class="selected-projects" id="projects">
+  <div class="selected-inner">
+
+    <div class="selected-heading">
+      <div>
+        <div class="section-index">01 / SELECTED WORK</div>
+        <h2>Selected projects<span>.</span></h2>
+      </div>
+      <a class="all-projects-link"
+         href="https://polinastolbova.github.io/echoforma/projects.html">
+        View all projects <span>↗</span>
+      </a>
+    </div>
+
+    <div class="selected-grid">
+       
+< Карточка проекта 1 -->
+
+      <!-- 01 / Patagonia -->
+      <article class="selected-card">
+        <a class="selected-art"
+           href="https://polinastolbova.github.io/echoforma/patagonia_soundscapes.html"
+           aria-label="Explore Patagonia">
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <path d="M-30 285C110 220 120 90 250 100s180 205 350 95"
+                  stroke="#8baaa2" stroke-width="38" opacity=".35"/>
+            <path d="M-20 300C120 235 150 140 260 150s160 160 350 65"
+                  stroke="#f5f1eb" stroke-width="1.2"/>
+            <path d="M-20 325C140 250 150 175 275 183s175 115 330 36"
+                  stroke="#e4a18b" stroke-width="1.2"/>
+            <circle cx="410" cy="105" r="74"
+                    stroke="#f5f1eb" opacity=".6"/>
+          </svg>
+          <span class="selected-number">01</span>
+          <span class="selected-arrow">↗</span>
+        </a>
+
+        <div class="selected-info">
+          <div class="selected-category">Landscape / Csound</div>
+          <h3>Patagonia</h3>
+          <p>Acoustic ecology &amp; synthesized terrain of remote landscapes.</p>
+          <a class="selected-explore"
+             href="https://polinastolbova.github.io/echoforma/patagonia_soundscapes.html">
+            Explore project <span>↗</span>
           </a>
         </div>
       </article>
-
-<!-- КАРТОЧКА ПРОЕКТА 03 — Van Gogh -->
    
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <circle cx="410" cy="165" r="105"
-                  stroke="#f5f1eb" stroke-width="1"/>
-          <circle cx="410" cy="165" r="75"
-                  stroke="#d58e78" stroke-width="30" opacity=".45"/>
-          <path d="M270 30c100 65 115 115 70 190s-25 105 110 130"
-                stroke="#fff8ee" stroke-width="2"/>
-          <path d="M320 10c-30 110 10 140 100 180s95 90 140 155"
-                stroke="#f5f1eb" stroke-width="1"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">02</span>
-          <span class="project-tag">Art / Interpretation</span>
-        </div>
-        <div class="project-bottom">
-          <h3>Van Gogh</h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/van_gogh_soundscapes.html">
-            Explore <span>↗</span>
+< Карточка проекта 2 -->
+
+      <!-- 02 / Dostoevsky Museum -->
+      <article class="selected-card">
+        <a class="selected-art"
+           href="https://polinastolbova.github.io/echoforma/dostoevsky_soundscape.html"
+           aria-label="Explore Dostoevsky Museum">
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <path d="M60 260h480M90 230h420M125 200h350M160 170h280M195 140h210"
+                  stroke="#f5f1eb" stroke-width="13" opacity=".7"/>
+            <path d="M80 280V95h440v185M120 95v185M480 95v185"
+                  stroke="#87918d" stroke-width="1.3"/>
+            <circle cx="300" cy="95" r="52"
+                    stroke="#e4a18b" stroke-width="1.5"/>
+          </svg>
+          <span class="selected-number">02</span>
+          <span class="selected-arrow">↗</span>
+        </a>
+
+        <div class="selected-info">
+          <div class="selected-category">Museum AV / Dante</div>
+          <h3>Dostoevsky Museum</h3>
+          <p>Spatial audio infrastructure &amp; room-by-room Csound architecture.</p>
+          <a class="selected-explore"
+             href="https://polinastolbova.github.io/echoforma/dostoevsky_soundscape.html">
+            Explore project <span>↗</span>
           </a>
         </div>
       </article>
 
+   < Карточка проекта 3 -->
 
-<!-- КАРТОЧКА ПРОЕКТА 04 — Joaquín Sorolla -->
-<article class="project">
-  <div class="project-top">
-    <span class="project-number">04</span>
-    <span class="project-tag">Art / Light</span>
+      <!-- 03 / Van Gogh -->
+      <article class="selected-card">
+        <a class="selected-art"
+           href="https://polinastolbova.github.io/echoforma/van_gogh_soundscapes.html"
+           aria-label="Explore Van Gogh">
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <circle cx="410" cy="165" r="105"
+                    stroke="#f5f1eb" stroke-width="1"/>
+            <circle cx="410" cy="165" r="75"
+                    stroke="#d58e78" stroke-width="30" opacity=".45"/>
+            <path d="M270 30c100 65 115 115 70 190s-25 105 110 130"
+                  stroke="#fff8ee" stroke-width="2"/>
+            <path d="M320 10c-30 110 10 140 100 180s95 90 140 155"
+                  stroke="#f5f1eb" stroke-width="1"/>
+          </svg>
+          <span class="selected-number">03</span>
+          <span class="selected-arrow">↗</span>
+        </a>
+
+        <div class="selected-info">
+          <div class="selected-category">Art / SuperCollider</div>
+          <h3>Van Gogh</h3>
+          <p>Translating post-impressionist brushwork into algorithmic synthesis.</p>
+          <a class="selected-explore"
+             href="https://polinastolbova.github.io/echoforma/van_gogh_soundscapes.html">
+            Explore project <span>↗</span>
+          </a>
+        </div>
+      </article>
+
+      < Карточка проекта 4 -->
+
+      <!-- 04 / Joaquín Sorolla -->
+      <article class="selected-card">
+        <a class="selected-art"
+           href="https://polinastolbova.github.io/echoforma/sorolla.html"
+           aria-label="Explore Joaquín Sorolla">
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <circle cx="365" cy="72" r="36" fill="#f3d9a7"/>
+            <path d="M0 155Q100 125 200 155T400 150T500 155V300H0Z"
+                  fill="#8daea9"/>
+            <path d="M0 190Q100 160 200 190T400 185T500 190
+                     M0 225Q100 195 200 225T400 220T500 225
+                     M0 260Q100 230 200 260T400 255T500 260"
+                  fill="none" stroke="#f5eee0" stroke-width="3"/>
+            <path d="M25 120Q125 90 225 120T425 115"
+                  fill="none" stroke="#d58e78" stroke-width="2"/>
+          </svg>
+          <span class="selected-number">04</span>
+          <span class="selected-arrow">↗</span>
+        </a>
+
+        <div class="selected-info">
+          <div class="selected-category">Time-Gesture / SuperCollider</div>
+          <h3>Joaquín Sorolla</h3>
+          <p>Event-driven sonic translation of Mediterranean light and gesture.</p>
+          <a class="selected-explore"
+             href="https://polinastolbova.github.io/echoforma/sorolla.html">
+            Explore project <span>↗</span>
+          </a>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="selected-bottom">
+      <span>FOUR PROJECTS / MULTIPLE WAYS OF LISTENING</span>
+      <a href="https://polinastolbova.github.io/echoforma/projects.html">
+        Explore the full archive ↗
+      </a>
+    </div>
+
   </div>
-  <div class="project-art">
-    <svg viewBox="0 0 500 300" role="img" aria-label="Mediterranean light, water and moving reflections">
-      <rect width="500" height="300" fill="#dce5df"/>
-      <circle cx="365" cy="72" r="36" fill="#f3d9a7"/>
-      <path d="M0 155Q100 125 200 155T400 150T500 155V300H0Z" fill="#8daea9"/>
-      <path d="M0 190Q100 160 200 190T400 185T500 190M0 225Q100 195 200 225T400 220T500 225M0 260Q100 230 200 260T400 255T500 260" fill="none" stroke="#f5eee0" stroke-width="3"/>
-      <path d="M25 120Q125 90 225 120T425 115" fill="none" stroke="#d58e78" stroke-width="2"/>
-    </svg>
-  </div>
-  <div class="project-bottom">
-    <h3>Joaquín Sorolla</h3>
-    <a class="project-link"
-       href="https://polinastolbova.github.io/echoforma/sorolla.html"
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Explore the Joaquín Sorolla project">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
-<!-- ССЫЛКА НА ОТДЕЛЬНУЮ СТРАНИЦУ СО ВСЕМИ ПРОЕКТАМИ -->
-<div class="all-projects-link">
-  <a href="https://polinastolbova.github.io/echoforma/projects.html">Explore all projects ↗</a>
-</div>
-</div></div></section>
+</section>
+
 <!-- 05. STATEMENT: большой текстовый акцент на тёмном фоне -->
 <section class="statement"><div class="statement-inner"><div class="eyebrow">A different perspective</div><h2>The sound is never <em>just</em> a background.</h2><p class="statement-copy">It can reveal a place, suggest a distance, carry a memory or open a way into an experience that cannot be reached through images alone.</p></div></section>
 <!-- 06. PRACTICE: направления работы; карточки переворачиваются при нажатии -->
