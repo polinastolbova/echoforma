@@ -4,21 +4,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5f1eb">
-<meta name="description" content="Explore EchoForma's generative soundscape projects, from Patagonia and Van Gogh to Armenia and prehistoric sound worlds.">
+<meta name="theme-color" content="#EFECE6">
+<meta name="description" content="Explore EchoForma's generative soundscape projects, spatial audio research, virtual exhibitions and artistic interpretations.">
 <title>Projects — EchoForma</title>
 
 <style>
 :root {
-  --bg: #f5f1eb;
-  --paper: #fbf9f5;
-  --ink: #303a43;
-  --muted: #7f878b;
-  --dark: #28333b;
-  --mint: #a8c4c1;
-  --coral: #e4a18b;
-  --yellow: #e9c86c;
-  --line: #e2dad2;
+  --bg: #EFECE6;
+  --paper: #F7F5F0;
+  --ink: #182220;
+  --muted: #777F7B;
+  --dark: #182220;
+  --coral: #D97757;
+  --sage: #5E8B7E;
+  --line: #DCD8D0;
   --sans: Inter, "Helvetica Neue", Arial, sans-serif;
   --mono: "SFMono-Regular", Consolas, monospace;
 }
@@ -45,8 +44,8 @@ a {
 }
 
 ::selection {
-  background: var(--mint);
-  color: var(--dark);
+  background: var(--sage);
+  color: white;
 }
 
 /* Header */
@@ -61,7 +60,7 @@ a {
   justify-content: space-between;
   gap: 20px;
   padding: 16px max(5.5vw, 24px);
-  background: rgba(245, 241, 235, .94);
+  background: rgba(239, 236, 230, .94);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
 }
@@ -81,7 +80,7 @@ a {
   flex: none;
 }
 
-.nav {
+.site-nav {
   display: flex;
   align-items: center;
   gap: clamp(20px, 3vw, 48px);
@@ -89,16 +88,16 @@ a {
   font-size: 14px;
 }
 
-.nav a {
+.site-nav a {
   transition: color .2s;
 }
 
-.nav a:hover,
-.nav a:focus-visible {
+.site-nav a:hover,
+.site-nav a:focus-visible {
   color: var(--ink);
 }
 
-.nav .nav-contact {
+.site-nav .nav-contact {
   color: var(--ink);
   border-bottom: 1px solid var(--coral);
   padding-bottom: 5px;
@@ -121,13 +120,13 @@ a {
   inset: 0;
   background:
     radial-gradient(ellipse at 80% 25%,
-      rgba(168,196,193,.27), transparent 38%),
+      rgba(94,139,126,.19), transparent 38%),
     radial-gradient(ellipse at 20% 100%,
-      rgba(228,161,139,.16), transparent 40%);
+      rgba(217,119,87,.12), transparent 40%);
 }
 
 .intro-inner {
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
@@ -156,9 +155,7 @@ h1 {
   font-weight: 520;
 }
 
-h1 span {
-  color: var(--coral);
-}
+h1 span { color: var(--coral); }
 
 .intro-copy {
   max-width: 490px;
@@ -167,14 +164,14 @@ h1 span {
   line-height: 1.75;
 }
 
-/* Project grid */
+/* Project catalog */
 
 .projects-section {
-  padding: 85px max(9vw, 56px) 120px;
+  padding: 85px 32px 120px;
 }
 
 .section-inner {
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
 }
 
@@ -183,7 +180,7 @@ h1 span {
   justify-content: space-between;
   align-items: flex-end;
   gap: 25px;
-  margin-bottom: 45px;
+  margin-bottom: 35px;
 }
 
 .section-index {
@@ -209,125 +206,218 @@ h2 {
   line-height: 1.7;
 }
 
+/* Filters */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 32px;
+}
+
+.filter-button {
+  appearance: none;
+  border: 1px solid #D5D2CA;
+  background: transparent;
+  color: #66716C;
+  padding: 11px 15px;
+  border-radius: 2px;
+  cursor: pointer;
+  font: 10px var(--mono);
+  letter-spacing: .045em;
+  transition: background .2s, color .2s, border-color .2s;
+}
+
+.filter-button:hover,
+.filter-button:focus-visible {
+  border-color: var(--sage);
+  color: var(--ink);
+}
+
+.filter-button.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.filter-button:focus-visible,
+.project-link:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 4px;
+}
+
+.project-count {
+  margin-left: auto;
+  align-self: center;
+  color: var(--muted);
+  font: 10px var(--mono);
+  letter-spacing: .08em;
+}
+
+/* Grid */
+
 .projects-grid {
   display: grid;
-  grid-template-columns: 1.08fr .92fr;
-  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
 }
 
 .project {
   min-width: 0;
-  min-height: 340px;
-  padding: 28px;
-  position: relative;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  isolation: isolate;
-  border: 1px solid rgba(48,58,67,.08);
-  transition: transform .35s, box-shadow .35s;
+  background: var(--paper);
+  border: 1px solid rgba(24,34,32,.08);
+  transition: transform .3s, box-shadow .3s;
 }
 
 .project:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 45px rgba(48,58,67,.09);
+  box-shadow: 0 16px 38px rgba(24,34,32,.08);
 }
 
-.project:nth-child(1) { background: #dbe5df; }
-.project:nth-child(2) { background: #ead4c8; min-height: 370px; }
-.project:nth-child(3) { background: #d9d9d1; min-height: 370px; }
-.project:nth-child(4) { background: #e8dcb9; }
-.project:nth-child(5) { background: #d7e1d9; min-height: 370px; }
-.project:nth-child(6) { background: #e5d9ca; min-height: 370px; }
+.project[hidden] { display: none; }
 
-.project-top,
-.project-bottom {
+/* Artwork */
+
+.project-art {
+  position: relative;
+  height: 140px;
+  flex: none;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-  position: relative;
-  z-index: 2;
+  justify-content: center;
 }
 
-.project-top {
-  align-items: flex-start;
+.project-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+.project-topline {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .project-number {
-  flex: none;
+  color: rgba(24,34,32,.68);
   font: 10px var(--mono);
   letter-spacing: .16em;
-  color: rgba(48,58,67,.65);
 }
 
 .project-tag {
-  max-width: 70%;
+  max-width: 72%;
   text-align: right;
-  font: 9px/1.6 var(--mono);
+  color: rgba(24,34,32,.68);
+  font: 9px/1.5 var(--mono);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+/* Card content */
+
+.project-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 21px 19px;
+  background: var(--paper);
+}
+
+.project-category {
+  margin-bottom: 11px;
+  color: var(--sage);
+  font: 9px/1.4 var(--mono);
   letter-spacing: .1em;
   text-transform: uppercase;
-  color: rgba(48,58,67,.7);
 }
 
 .project h3 {
-  position: relative;
-  z-index: 2;
-  font-size: clamp(32px, 4vw, 55px);
-  line-height: .95;
-  letter-spacing: -.065em;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.05;
+  letter-spacing: -.055em;
   font-weight: 520;
-  margin: 0;
-  max-width: 100%;
 }
 
-.project-art {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
+.project-description {
+  margin: 0 0 18px;
+  max-width: 100%;
+  color: #69716D;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 18px;
+}
+
+.tool-pill {
+  display: inline-block;
+  padding: 5px 8px;
+  border: 1px solid #E1DED6;
+  color: #68716D;
+  font: 9px var(--mono);
+  line-height: 1.2;
+  border-radius: 2px;
+}
+
+.project-footer {
   width: 100%;
-  height: 100%;
-  opacity: .7;
-  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 13px;
+  border-top: 1px solid #E8E4DC;
 }
 
 .project-link {
-  position: relative;
-  z-index: 2;
   display: inline-flex;
-  flex: none;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  color: var(--ink);
   font: 10px var(--mono);
-  letter-spacing: .13em;
+  letter-spacing: .1em;
   text-transform: uppercase;
 }
 
 .project-link span {
   display: inline-grid;
   place-items: center;
-  width: 29px;
-  height: 29px;
-  border: 1px solid rgba(48,58,67,.4);
+  width: 25px;
+  height: 25px;
+  border: 1px solid rgba(24,34,32,.35);
   border-radius: 50%;
-  transition: background .2s, transform .2s;
+  transition: background .2s, color .2s, transform .2s;
 }
 
 .project-link:hover span {
   background: var(--ink);
-  color: var(--bg);
+  color: var(--paper);
   transform: rotate(45deg);
 }
 
-.project-description {
-  max-width: 340px;
-  margin: 12px 0 0;
-  font-size: 11px;
-  line-height: 1.55;
-  color: rgba(48,58,67,.72);
-  position: relative;
-  z-index: 2;
+.project-index-label {
+  color: #A0A59F;
+  font: 9px var(--mono);
 }
 
 /* Closing section */
@@ -341,7 +431,7 @@ h2 {
 }
 
 .closing-inner {
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 0 auto;
   position: relative;
   z-index: 1;
@@ -351,7 +441,7 @@ h2 {
 .closing::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(168,196,193,.22);
+  border: 1px solid rgba(94,139,126,.28);
   border-radius: 50%;
   width: 65vw;
   height: 65vw;
@@ -368,7 +458,7 @@ h2 {
 .closing::after {
   bottom: -55vw;
   left: -22vw;
-  border-color: rgba(228,161,139,.3);
+  border-color: rgba(217,119,87,.3);
 }
 
 .closing h2 {
@@ -378,14 +468,14 @@ h2 {
 }
 
 .closing h2 em {
-  color: var(--mint);
+  color: #A8C4B9;
   font-family: Georgia, serif;
   font-weight: 400;
 }
 
 .closing-copy {
   max-width: 460px;
-  color: #b5bdbe;
+  color: #B5BDBE;
   font-size: 14px;
   line-height: 1.8;
 }
@@ -402,13 +492,9 @@ h2 {
   text-transform: uppercase;
 }
 
-.back-link span {
-  transition: transform .2s;
-}
+.back-link span { transition: transform .2s; }
 
-.back-link:hover span {
-  transform: translateX(-4px);
-}
+.back-link:hover span { transform: translateX(-4px); }
 
 /* Footer */
 
@@ -419,7 +505,7 @@ footer {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  color: #969c9d;
+  color: #969C9D;
   font: 9px var(--mono);
   letter-spacing: .12em;
   text-transform: uppercase;
@@ -441,19 +527,17 @@ footer {
 
 @media (max-width: 900px) {
   .page-intro,
-  .projects-section,
   .closing {
     padding-left: 7vw;
     padding-right: 7vw;
   }
 
-  .project {
-    padding: 23px;
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
   }
 
-  .project h3 {
-    font-size: clamp(30px, 4.5vw, 46px);
-  }
+  .project-content { padding: 19px; }
 }
 
 @media (max-width: 620px) {
@@ -467,18 +551,14 @@ footer {
     gap: 9px;
   }
 
-  .brand-mark {
-    width: 40px;
-  }
+  .brand-mark { width: 40px; }
 
-  .nav {
+  .site-nav {
     gap: 13px;
     font-size: 11px;
   }
 
-  .nav a:not(.nav-contact) {
-    display: none;
-  }
+  .site-nav a:not(:first-child) { display: none; }
 
   .page-intro {
     padding: 80px 24px 60px;
@@ -489,9 +569,7 @@ footer {
     margin-top: 36px;
   }
 
-  .intro-copy {
-    font-size: 14px;
-  }
+  .intro-copy { font-size: 14px; }
 
   .projects-section {
     padding: 65px 24px 80px;
@@ -499,40 +577,37 @@ footer {
 
   .section-heading {
     display: block;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
   }
 
-  .section-intro {
-    margin-top: 15px;
+  .section-intro { margin-top: 15px; }
+
+  .filters { gap: 7px; }
+
+  .filter-button {
+    padding: 9px 10px;
+    font-size: 9px;
+  }
+
+  .project-count {
+    width: 100%;
+    margin: 5px 0 0;
   }
 
   .projects-grid {
     grid-template-columns: 1fr;
-    gap: 13px;
+    gap: 15px;
   }
 
-  .project,
-  .project:nth-child(n) {
-    min-height: 285px;
-    padding: 22px;
-  }
+  .project-art { height: 150px; }
 
-  .project h3 {
-    font-size: 43px;
-  }
+  .project-content { padding: 20px 21px; }
 
-  .project-tag {
-    font-size: 8px;
-  }
+  .project h3 { font-size: 27px; }
 
-  .project-description {
-    max-width: 230px;
-    font-size: 10px;
-  }
+  .project-description { font-size: 12px; }
 
-  .closing {
-    padding: 75px 24px;
-  }
+  .closing { padding: 75px 24px; }
 
   footer {
     padding: 20px 24px;
@@ -545,6 +620,7 @@ footer {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
   }
 }
 </style>
@@ -556,8 +632,7 @@ footer {
   <a class="brand"
      href="https://polinastolbova.github.io/echoforma/index.html"
      aria-label="EchoForma home">
-    <svg class="brand-mark" viewBox="0 0 44 34"
-         aria-hidden="true">
+    <svg class="brand-mark" viewBox="0 0 44 34" aria-hidden="true">
       <path d="M3 8 C10 2 16 2 23 8 S36 14 41 8"
             fill="none" stroke="#a8c4b9"
             stroke-width="5" stroke-linecap="round"/>
@@ -605,810 +680,557 @@ footer {
       </p>
     </div>
 
-    <div class="projects-grid">
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-button" type="button" data-filter="museum" aria-pressed="false">Museum AV &amp; Architecture</button>
+      <button class="filter-button" type="button" data-filter="virtual" aria-pressed="false">Virtual Exhibitions</button>
+      <button class="filter-button" type="button" data-filter="art" aria-pressed="false">Art &amp; Painting Sonification</button>
+      <button class="filter-button" type="button" data-filter="geographic" aria-pressed="false">Geographic Soundscapes</button>
+      <span class="project-count" id="project-count" aria-live="polite">26 PROJECTS</span>
+    </div>
+
+    <div class="projects-grid" id="projects-grid">
 
       <!-- 01 / Patagonia -->
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <path d="M-30 285C110 220 120 90 250 100s180 205 350 95"
-                stroke="#8baaa2" stroke-width="38" opacity=".35"/>
-          <path d="M-20 300C120 235 150 140 260 150s160 160 350 65"
-                stroke="#f5f1eb" stroke-width="1.2"/>
-          <path d="M-20 325C140 250 150 175 275 183s175 115 330 36"
-                stroke="#e4a18b" stroke-width="1.2"/>
-          <circle cx="410" cy="105" r="74"
-                  stroke="#f5f1eb" opacity=".6"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">01</span>
-          <span class="project-tag">Landscape / Sound</span>
+      <article class="project" data-category="geographic">
+        <div class="project-art" style="background:#DBE5DF;">
+          <div class="project-topline"><span class="project-number">01</span><span class="project-tag">Landscape / Sound</span></div>
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <path d="M-30 285C110 220 120 90 250 100s180 205 350 95" stroke="#8baaa2" stroke-width="38" opacity=".35"/>
+            <path d="M-20 300C120 235 150 140 260 150s160 160 350 65" stroke="#f5f1eb" stroke-width="1.2"/>
+            <path d="M-20 325C140 250 150 175 275 183s175 115 330 36" stroke="#D97757" stroke-width="1.2"/>
+            <circle cx="410" cy="105" r="74" stroke="#f5f1eb" opacity=".6"/>
+          </svg>
         </div>
-        <div class="project-bottom">
+        <div class="project-content">
+          <div class="project-category">Geographic Soundscapes</div>
           <h3>Patagonia</h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/patagonia_soundscapes.html">
-            Explore <span>↗</span>
-          </a>
+          <p class="project-description">Acoustic ecology of remote landscapes — reconstructing wind, glaciers, and open terrain through pure synthesis.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">Ambient</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/patagonia_soundscapes.html">Explore <span>↗</span></a><span class="project-index-label">01 / 26</span></div>
         </div>
       </article>
 
       <!-- 02 / Van Gogh -->
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <circle cx="410" cy="165" r="105"
-                  stroke="#f5f1eb" stroke-width="1"/>
-          <circle cx="410" cy="165" r="75"
-                  stroke="#d58e78" stroke-width="30" opacity=".45"/>
-          <path d="M270 30c100 65 115 115 70 190s-25 105 110 130"
-                stroke="#fff8ee" stroke-width="2"/>
-          <path d="M320 10c-30 110 10 140 100 180s95 90 140 155"
-                stroke="#f5f1eb" stroke-width="1"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">02</span>
-          <span class="project-tag">Art / Interpretation</span>
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#EAD4C8;">
+          <div class="project-topline"><span class="project-number">02</span><span class="project-tag">Art / Interpretation</span></div>
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <circle cx="410" cy="165" r="105" stroke="#f5f1eb" stroke-width="1"/>
+            <circle cx="410" cy="165" r="75" stroke="#d58e78" stroke-width="30" opacity=".45"/>
+            <path d="M270 30c100 65 115 115 70 190s-25 105 110 130" stroke="#fff8ee" stroke-width="2"/>
+            <path d="M320 10c-30 110 10 140 100 180s95 90 140 155" stroke="#f5f1eb" stroke-width="1"/>
+          </svg>
         </div>
-        <div class="project-bottom">
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
           <h3>Van Gogh</h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/van_gogh_soundscapes.html">
-            Explore <span>↗</span>
-          </a>
+          <p class="project-description">Investigating SuperCollider algorithms for analyzing and translating post-impressionist brushwork into sound.</p>
+          <div class="project-tools"><span class="tool-pill">SuperCollider</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/van_gogh_soundscapes.html">Explore <span>↗</span></a><span class="project-index-label">02 / 26</span></div>
         </div>
       </article>
 
       <!-- 03 / Dostoevsky Museum -->
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <path d="M60 260h480M90 230h420M125 200h350M160 170h280M195 140h210"
-                stroke="#f5f1eb" stroke-width="13" opacity=".7"/>
-          <path d="M80 280V95h440v185M120 95v185M480 95v185"
-                stroke="#87918d" stroke-width="1.3"/>
-          <circle cx="300" cy="95" r="52"
-                  stroke="#e4a18b" stroke-width="1.5"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">03</span>
-          <span class="project-tag">Memory / Place</span>
+      <article class="project" data-category="museum">
+        <div class="project-art" style="background:#D9D9D1;">
+          <div class="project-topline"><span class="project-number">03</span><span class="project-tag">Memory / Place</span></div>
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <path d="M60 260h480M90 230h420M125 200h350M160 170h280M195 140h210" stroke="#f5f1eb" stroke-width="13" opacity=".7"/>
+            <path d="M80 280V95h440v185M120 95v185M480 95v185" stroke="#87918d" stroke-width="1.3"/>
+            <circle cx="300" cy="95" r="52" stroke="#D97757" stroke-width="1.5"/>
+          </svg>
         </div>
-        <div class="project-bottom">
-          <h3>Dostoevsky<br>Museum</h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/dostoevsky_soundscape.html">
-            Explore <span>↗</span>
-          </a>
+        <div class="project-content">
+          <div class="project-category">Museum AV &amp; Architecture</div>
+          <h3>Dostoevsky Museum</h3>
+          <p class="project-description">Comprehensive AV system architecture, Dante network routing, and room-by-room generative soundscape design.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">Dante</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/dostoevsky_soundscape.html">Explore <span>↗</span></a><span class="project-index-label">03 / 26</span></div>
         </div>
       </article>
 
-      <!-- 04 / The magic of sound -->
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <path d="M-20 260C80 120 175 85 260 170s145 140 360-65"
-                stroke="#f5f1eb" stroke-width="35" opacity=".5"/>
-          <path d="M-20 270C95 150 175 120 270 190s155 100 360-65"
-                stroke="#b79b61" stroke-width="1.5"/>
-          <path d="M-10 300C100 180 180 155 285 215s160 70 350-65"
-                stroke="#e4a18b" stroke-width="1.5"/>
-          <circle cx="435" cy="95" r="34"
-                  fill="#f5f1eb" opacity=".65"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">04</span>
-          <span class="project-tag">Generative Sound</span>
+      <!-- 04 / The Magic of Sound -->
+      <article class="project" data-category="virtual">
+        <div class="project-art" style="background:#E8DCB9;">
+          <div class="project-topline"><span class="project-number">04</span><span class="project-tag">Generative Sound</span></div>
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <path d="M-20 260C80 120 175 85 260 170s145 140 360-65" stroke="#f5f1eb" stroke-width="35" opacity=".5"/>
+            <path d="M-20 270C95 150 175 120 270 190s155 100 360-65" stroke="#b79b61" stroke-width="1.5"/>
+            <path d="M-10 300C100 180 180 155 285 215s160 70 350-65" stroke="#D97757" stroke-width="1.5"/>
+            <circle cx="435" cy="95" r="34" fill="#f5f1eb" opacity=".65"/>
+          </svg>
         </div>
-        <div class="project-bottom">
-          <h3>The magic of<br>sound</h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/musical_synthesizers.html">
-            Explore <span>↗</span>
-          </a>
+        <div class="project-content">
+          <div class="project-category">Virtual Exhibitions</div>
+          <h3>The Magic of Sound</h3>
+          <p class="project-description">Virtual exhibition concept and AV documentation tracing the evolution of electronic musical synthesizers.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">Max/MSP</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/musical_synthesizers.html">Explore <span>↗</span></a><span class="project-index-label">04 / 26</span></div>
         </div>
       </article>
 
-      <!-- 05 / The voice of stone and fire -->
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <circle cx="300" cy="180" r="112"
-                  stroke="#f5f1eb" opacity=".65"/>
-          <circle cx="300" cy="180" r="82"
-                  stroke="#b79b61" stroke-width="22" opacity=".45"/>
-          <path d="M55 180C95 115 125 245 165 180S235 115 275 180s70 65 110 0 70-65 110 0 75 65 95 0"
-                stroke="#8baaa2" stroke-width="3"/>
-          <path d="M55 205C105 165 135 245 185 205s80-40 130 0 80 40 130 0 80-40 145 0"
-                stroke="#e4a18b" stroke-width="1.5"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">05</span>
-          <span class="project-tag">Prehistoric Worlds / Soundscape</span>
+      <!-- 05 / The Voice of Stone and Fire -->
+      <article class="project" data-category="virtual">
+        <div class="project-art" style="background:#D7E1D9;">
+          <div class="project-topline"><span class="project-number">05</span><span class="project-tag">Prehistoric Worlds / Soundscape</span></div>
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <circle cx="300" cy="180" r="112" stroke="#f5f1eb" opacity=".65"/>
+            <circle cx="300" cy="180" r="82" stroke="#b79b61" stroke-width="22" opacity=".45"/>
+            <path d="M55 180C95 115 125 245 165 180S235 115 275 180s70 65 110 0 70-65 110 0 75 65 95 0" stroke="#8baaa2" stroke-width="3"/>
+            <path d="M55 205C105 165 135 245 185 205s80-40 130 0 80 40 130 0 80-40 145 0" stroke="#D97757" stroke-width="1.5"/>
+          </svg>
         </div>
-        <div class="project-bottom">
-          <h3>The voice of<br>stone and fire</h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/the_voice_of_stone_and_fire.html">
-            Explore <span>↗</span>
-          </a>
+        <div class="project-content">
+          <div class="project-category">Virtual Exhibitions</div>
+          <h3>The Voice of Stone and Fire</h3>
+          <p class="project-description">Virtual exhibition and multimedia installation blueprint dedicated to prehistoric art and archaic acoustics.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/the_voice_of_stone_and_fire.html">Explore <span>↗</span></a><span class="project-index-label">05 / 26</span></div>
         </div>
       </article>
 
       <!-- 06 / Armenia -->
-      <article class="project">
-        <svg class="project-art" viewBox="0 0 600 360"
-             fill="none" aria-hidden="true">
-          <path d="M-20 250C80 210 95 70 200 110s120 190 220 110 100-130 210-75"
-                stroke="#8baaa2" stroke-width="32" opacity=".35"/>
-          <path d="M-20 250C80 210 95 70 200 110s120 190 220 110 100-130 210-75"
-                stroke="#f5f1eb" stroke-width="1.5"/>
-          <path d="M-20 290C100 250 120 125 220 155s120 165 225 90 90-100 185-55"
-                stroke="#e4a18b" stroke-width="1.5"/>
-          <circle cx="390" cy="110" r="56"
-                  stroke="#b79b61" stroke-width="1.5"/>
-          <circle cx="390" cy="110" r="28"
-                  stroke="#f5f1eb" stroke-width="1"/>
-        </svg>
-        <div class="project-top">
-          <span class="project-number">06</span>
-          <span class="project-tag">Place / Generative Sound</span>
+      <article class="project" data-category="museum">
+        <div class="project-art" style="background:#E5D9CA;">
+          <div class="project-topline"><span class="project-number">06</span><span class="project-tag">Place / Generative Sound</span></div>
+          <svg viewBox="0 0 600 360" fill="none" aria-hidden="true">
+            <path d="M-20 250C80 210 95 70 200 110s120 190 220 110 100-130 210-75" stroke="#8baaa2" stroke-width="32" opacity=".35"/>
+            <path d="M-20 250C80 210 95 70 200 110s120 190 220 110 100-130 210-75" stroke="#f5f1eb" stroke-width="1.5"/>
+            <path d="M-20 290C100 250 120 125 220 155s120 165 225 90 90-100 185-55" stroke="#D97757" stroke-width="1.5"/>
+            <circle cx="390" cy="110" r="56" stroke="#b79b61" stroke-width="1.5"/>
+            <circle cx="390" cy="110" r="28" stroke="#f5f1eb" stroke-width="1"/>
+          </svg>
         </div>
-        <div class="project-bottom">
-          <h3> What Does Armenia <br> Sound Like? </h3>
-          <a class="project-link"
-             href="https://polinastolbova.github.io/echoforma/kak_zvuchit_armenia.html">
-            Explore <span>↗</span>
-          </a>
+        <div class="project-content">
+          <div class="project-category">Museum AV &amp; Architecture</div>
+          <h3>What Does Armenia Sound Like?</h3>
+          <p class="project-description">Full museum AV documentation and spatial soundscapes in 5 languages for the Sahak Sahakyan Museum.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span><span class="tool-pill">Max/MSP</span><span class="tool-pill">Pure Data</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/kak_zvuchit_armenia.html">Explore <span>↗</span></a><span class="project-index-label">06 / 26</span></div>
         </div>
       </article>
 
-            <!-- 07 / Morocco -->
+      <!-- 07 / Morocco -->
+      <article class="project" data-category="geographic">
+        <div class="project-art" style="background:#E7D0B8;">
+          <div class="project-topline"><span class="project-number">07</span><span class="project-tag">Soundscape / Morocco</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <defs><linearGradient id="moroccoDunes" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#bd7959"/><stop offset="55%" stop-color="#e3a46e"/><stop offset="100%" stop-color="#f0d7a9"/></linearGradient></defs>
+            <path d="M0 190 C90 120 145 230 240 150 S390 80 500 145 L500 300 L0 300Z" fill="url(#moroccoDunes)"/>
+            <path d="M0 220 C100 155 160 255 275 190 S410 130 500 185" stroke="#9e634f" stroke-width="2"/>
+            <path d="M0 245 C110 190 190 280 310 220 S425 175 500 220" stroke="#f8e7ca" stroke-width="2"/>
+            <path d="M0 265 C130 220 220 300 345 250 S445 215 500 245" stroke="#a85f48" stroke-width="1.5"/>
+            <circle cx="365" cy="78" r="27" fill="#f5e6c8"/>
+            <path d="M35 110 Q120 65 210 105 T390 100 T500 85 M55 135 Q145 90 230 130 T410 125" stroke="#a85f48" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Geographic Soundscapes</div>
+          <h3>What Does Morocco Sound Like?</h3>
+          <p class="project-description">Five generative acoustic sketches exploring the atmosphere, medina resonances, and open landscapes of Morocco.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span><span class="tool-pill">Pure Data</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/what_does_morocco_sound_like.html">Explore <span>↗</span></a><span class="project-index-label">07 / 26</span></div>
+        </div>
+      </article>
 
-<article class="project">
-  <div class="project-top" style="background: #e7d0b8;">
-    <div class="project-number">07</div>
-    <div class="project-tag">Soundscape · Morocco</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img"
-           aria-label="Abstract flowing desert dunes">
-        <defs>
-          <linearGradient id="moroccoDunes" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#bd7959"/>
-            <stop offset="55%" stop-color="#e3a46e"/>
-            <stop offset="100%" stop-color="#f0d7a9"/>
-          </linearGradient>
-        </defs>
-        <path d="M0 190 C90 120 145 230 240 150 S390 80 500 145 L500 300 L0 300Z"
-              fill="url(#moroccoDunes)"/>
-        <path d="M0 220 C100 155 160 255 275 190 S410 130 500 185"
-              fill="none" stroke="#9e634f" stroke-width="2" opacity=".8"/>
-        <path d="M0 245 C110 190 190 280 310 220 S425 175 500 220"
-              fill="none" stroke="#f8e7ca" stroke-width="2" opacity=".9"/>
-        <path d="M0 265 C130 220 220 300 345 250 S445 215 500 245"
-              fill="none" stroke="#a85f48" stroke-width="1.5" opacity=".75"/>
-        <circle cx="365" cy="78" r="27" fill="#f5e6c8" opacity=".95"/>
-        <path d="M35 110 Q120 65 210 105 T390 100 T500 85"
-              fill="none" stroke="#a85f48" stroke-width="1.4" opacity=".7"/>
-        <path d="M55 135 Q145 90 230 130 T410 125"
-              fill="none" stroke="#a85f48" stroke-width="1" opacity=".5"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>What Does Morocco Sound Like?</h3>
-    <a class="project-link"
-       href="https://polinastolbova.github.io/echoforma/what_does_morocco_sound_like.html"
-       target="_blank" rel="noopener noreferrer">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <!-- 08 / Zhiganov Museum -->
+      <article class="project" data-category="museum">
+        <div class="project-art" style="background:#D7E1D9;">
+          <div class="project-topline"><span class="project-number">08</span><span class="project-tag">Generative Audio / Museum</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M75 230 L75 125 L250 45 L425 125 L425 230 M100 230 L100 137 L250 70 L400 137 L400 230 M125 230 L125 150 L250 95 L375 150 L375 230 M155 230 L155 164 L250 120 L345 164 L345 230" stroke="#536e67" stroke-width="1.5"/>
+            <path d="M55 245 Q110 205 165 245 T275 245 T385 245 T495 245 M35 260 Q95 225 155 260 T275 260 T395 260 T515 260" stroke="#c17f66" stroke-width="2"/>
+            <path d="M190 230 L190 180 Q250 145 310 180 L310 230" stroke="#536e67" stroke-width="2"/>
+            <circle cx="250" cy="177" r="5" fill="#c17f66"/>
+            <path d="M250 177 C220 155 220 130 250 115 C280 130 280 155 250 177 C205 210 205 240 250 252 C295 240 295 210 250 177" stroke="#c17f66" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Museum AV &amp; Architecture</div>
+          <h3>Zhiganov Museum</h3>
+          <p class="project-description">Non-invasive QR-code audio guide architecture and chamber generative soundscapes for a composer's memorial museum.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">Web Audio</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/zhiganov_museum.html">Explore <span>↗</span></a><span class="project-index-label">08 / 26</span></div>
+        </div>
+      </article>
 
+      <!-- 09 / Sounding America -->
+      <article class="project" data-category="virtual">
+        <div class="project-art" style="background:#DED5C9;">
+          <div class="project-topline"><span class="project-number">09</span><span class="project-tag">Literature / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <circle cx="245" cy="145" r="128" stroke="#9b6a5d" opacity=".35"/>
+            <circle cx="245" cy="145" r="145" stroke="#9b6a5d" opacity=".2"/>
+            <g stroke="#b66e5c" stroke-width="1.3" opacity=".7">
+              <path d="M20 75 C90 20 140 25 190 70 S300 120 365 55 S450 30 490 65"/>
+              <path d="M10 95 C80 45 135 45 185 85 S300 140 370 75 S450 55 495 85"/>
+              <path d="M5 195 C80 145 130 155 185 195 S300 245 365 185 S450 155 500 195"/>
+              <path d="M10 220 C85 175 140 180 190 220 S300 265 370 210 S450 185 495 220"/>
+            </g>
+            <circle cx="245" cy="145" r="112" fill="#98594e"/>
+            <g fill="none" stroke="#e5b69a">
+              <circle cx="245" cy="145" r="101"/><circle cx="245" cy="145" r="93"/><circle cx="245" cy="145" r="85"/><circle cx="245" cy="145" r="77"/><circle cx="245" cy="145" r="69"/><circle cx="245" cy="145" r="61"/>
+            </g>
+            <circle cx="245" cy="145" r="34" fill="#e5b68d"/>
+            <circle cx="245" cy="145" r="25" fill="#b56d59"/>
+            <circle cx="245" cy="145" r="4" fill="#ead8c5"/>
+            <path d="M395 115 L405 115 L412 95 L420 155 L428 80 L436 180 L444 105 L452 145 L460 115 L480 115" stroke="#98594e" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Virtual Exhibitions</div>
+          <h3>Sounding America</h3>
+          <p class="project-description">Purely sonic web exhibition of American literary history with real-time Csound running natively in the browser.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">Web Audio</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/sounding_america/" target="_blank" rel="noopener noreferrer">Explore <span>↗</span></a><span class="project-index-label">09 / 26</span></div>
+        </div>
+      </article>
 
-            <!-- 08 / Zhiganov -->
-
-<article class="project">
-  <div class="project-top" style="background: #d7e1d9;">
-    <div class="project-number">08</div>
-    <div class="project-tag">Generative Audio · Museum</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img"
-           aria-label="Abstract museum architecture and sound waves">
-        <rect x="0" y="0" width="500" height="300" fill="#d7e1d9"/>
-        <path d="M75 230 L75 125 L250 45 L425 125 L425 230"
-              fill="none" stroke="#536e67" stroke-width="2"/>
-        <path d="M100 230 L100 137 L250 70 L400 137 L400 230"
-              fill="none" stroke="#78958a" stroke-width="1.5"/>
-        <path d="M125 230 L125 150 L250 95 L375 150 L375 230"
-              fill="none" stroke="#536e67" stroke-width="1.5"/>
-        <path d="M155 230 L155 164 L250 120 L345 164 L345 230"
-              fill="none" stroke="#78958a" stroke-width="1.2"/>
-        <path d="M55 245 Q110 205 165 245 T275 245 T385 245 T495 245"
-              fill="none" stroke="#c17f66" stroke-width="2"/>
-        <path d="M35 260 Q95 225 155 260 T275 260 T395 260 T515 260"
-              fill="none" stroke="#c17f66" stroke-width="1.5" opacity=".75"/>
-        <path d="M190 230 L190 180 Q250 145 310 180 L310 230"
-              fill="none" stroke="#536e67" stroke-width="2"/>
-        <circle cx="250" cy="177" r="5" fill="#c17f66"/>
-        <path d="M250 177 C220 155 220 130 250 115
-                 C280 130 280 155 250 177
-                 C205 210 205 240 250 252
-                 C295 240 295 210 250 177"
-              fill="none" stroke="#c17f66" stroke-width="1.5"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Zhiganov Museum</h3>
-    <a class="project-link"
-       href="https://polinastolbova.github.io/echoforma/zhiganov_museum.html"
-       target="_blank" rel="noopener noreferrer">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
-
-      
-<!-- 09 / Sounding America -->
-
-<article class="project">
-  <div class="project-top" style="background: #ded5c9;">
-    <div class="project-number">11</div>
-    <div class="project-tag">Literature / Sound</div>
-
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img"
-           aria-label="Abstract vinyl record and expanding sound frequencies">
-
-        <defs>
-          <linearGradient id="americaRecord" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#bd7864"/>
-            <stop offset="55%" stop-color="#98594e"/>
-            <stop offset="100%" stop-color="#573f3c"/>
-          </linearGradient>
-
-          <linearGradient id="americaWave" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#b66e5c" stop-opacity="0.2"/>
-            <stop offset="50%" stop-color="#a65e50"/>
-            <stop offset="100%" stop-color="#d49a77" stop-opacity="0.2"/>
-          </linearGradient>
-
-          <clipPath id="americaClip">
-            <circle cx="245" cy="145" r="112"/>
-          </clipPath>
-        </defs>
-
-        <!-- Background geometry -->
-        <circle cx="245" cy="145" r="128"
-                fill="none" stroke="#9b6a5d"
-                stroke-width="0.8" opacity="0.35"/>
-
-        <circle cx="245" cy="145" r="145"
-                fill="none" stroke="#9b6a5d"
-                stroke-width="0.7" opacity="0.2"/>
-
-        <!-- Sound waves -->
-        <g fill="none" stroke="url(#americaWave)" stroke-width="1.3">
-          <path d="M20 75 C90 20 140 25 190 70 S300 120 365 55 S450 30 490 65"/>
-          <path d="M10 95 C80 45 135 45 185 85 S300 140 370 75 S450 55 495 85"/>
-          <path d="M5 195 C80 145 130 155 185 195 S300 245 365 185 S450 155 500 195"/>
-          <path d="M10 220 C85 175 140 180 190 220 S300 265 370 210 S450 185 495 220"/>
-        </g>
-
-        <!-- Vinyl record -->
-        <circle cx="245" cy="145" r="112"
-                fill="url(#americaRecord)"/>
-
-        <g clip-path="url(#americaClip)"
-           fill="none" stroke="#e5b69a">
-
-          <circle cx="245" cy="145" r="101" stroke-width="0.8" opacity="0.65"/>
-          <circle cx="245" cy="145" r="93" stroke-width="0.7" opacity="0.5"/>
-          <circle cx="245" cy="145" r="85" stroke-width="0.8" opacity="0.6"/>
-          <circle cx="245" cy="145" r="77" stroke-width="0.7" opacity="0.45"/>
-          <circle cx="245" cy="145" r="69" stroke-width="0.8" opacity="0.6"/>
-          <circle cx="245" cy="145" r="61" stroke-width="0.7" opacity="0.45"/>
-
-          <path d="M120 115 C175 65 280 70 350 120"
-                stroke-width="1.1" opacity="0.45"/>
-
-          <path d="M130 185 C190 225 290 225 355 175"
-                stroke-width="1" opacity="0.4"/>
-        </g>
-
-        <!-- Record label -->
-        <circle cx="245" cy="145" r="34"
-                fill="#e5b68d"/>
-
-        <circle cx="245" cy="145" r="25"
-                fill="#b56d59"/>
-
-        <circle cx="245" cy="145" r="4"
-                fill="#ead8c5"/>
-
-        <!-- Frequency lines -->
-        <g fill="none" stroke="#f0d9c2" stroke-width="1.2" opacity="0.9">
-          <path d="M245 33 V65"/>
-          <path d="M245 225 V257"/>
-          <path d="M133 145 H165"/>
-          <path d="M325 145 H357"/>
-        </g>
-
-        <!-- Small signal markers -->
-        <g fill="#f0d9c2">
-          <circle cx="245" cy="22" r="2"/>
-          <circle cx="245" cy="268" r="2"/>
-          <circle cx="122" cy="145" r="2"/>
-          <circle cx="368" cy="145" r="2"/>
-        </g>
-
-        <!-- Side waveform -->
-        <path d="M395 115
-                 L405 115 L412 95 L420 155
-                 L428 80 L436 180
-                 L444 105 L452 145
-                 L460 115 L480 115"
-              fill="none" stroke="#98594e"
-              stroke-width="1.5" opacity="0.8"/>
-
-        <!-- Small typography -->
-        <g fill="#74544b"
-           font-family="monospace"
-           font-size="8"
-           letter-spacing="2">
-          <text x="28" y="278">FREQUENCY / 09</text>
-          <text x="390" y="270">USA</text>
-        </g>
-
-      </svg>
-    </div>
-  </div>
-
-  <div class="project-bottom">
-    <h3>Sounding America</h3>
-    <a class="project-link" href="https://polinastolbova.github.io/sounding_america/" 
-      target="_blank" rel="noopener noreferrer">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
-
-      
-<!-- 10 / Kyrgyzstan -->
-
-<article class="project">
-  <div class="project-top" style="background: #dce2d7;">
-    <div class="project-number">10</div>
-    <div class="project-tag">Generative Soundscape · Kyrgyzstan</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img"
-           aria-label="Abstract Kyrgyz mountain landscape">
-        <defs>
-          <linearGradient id="kyrgyzSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#b8c9c1"/>
-            <stop offset="100%" stop-color="#e7dfc9"/>
-          </linearGradient>
-        </defs>
-        <rect width="500" height="300" fill="url(#kyrgyzSky)"/>
-        <circle cx="365" cy="75" r="29" fill="#f2d9a7" opacity=".9"/>
-        <path d="M0 205 L90 85 L145 155 L245 35 L355 175 L420 105 L500 205 L500 300 L0 300Z"
-              fill="#84988c"/>
-        <path d="M90 85 L110 125 L90 112 L75 135 L60 125Z"
-              fill="#f5eee0" opacity=".9"/>
-        <path d="M245 35 L280 95 L250 78 L230 105 L210 85Z"
-              fill="#f5eee0" opacity=".95"/>
-        <path d="M420 105 L440 145 L420 130 L400 155 L385 140Z"
-              fill="#f5eee0" opacity=".9"/>
-        <path d="M0 220 Q100 180 190 220 T370 210 T500 225 L500 300 L0 300Z"
-              fill="#b6a78a"/>
-        <path d="M0 245 Q100 205 200 245 T390 235 T500 245"
-              fill="none" stroke="#657d72" stroke-width="2"/>
-        <path d="M0 265 Q100 230 200 265 T400 255 T500 265"
-              fill="none" stroke="#f5eee0" stroke-width="1.7"/>
-        <path d="M35 65 Q115 25 195 65 T355 65 T500 55"
-              fill="none" stroke="#f5eee0" stroke-width="1.5" opacity=".8"/>
-        <path d="M55 85 Q135 45 215 85 T375 85"
-              fill="none" stroke="#718a7e" stroke-width="1.2" opacity=".7"/>
-        <path d="M75 105 Q155 65 235 105 T395 105"
-              fill="none" stroke="#f5eee0" stroke-width="1" opacity=".7"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Kyrgyzstan</h3>
-    <a class="project-link"
-       href="https://polinastolbova.github.io/echoforma/kyrgyzstan.html"
-       target="_blank" rel="noopener noreferrer">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <!-- 10 / Kyrgyzstan -->
+      <article class="project" data-category="geographic">
+        <div class="project-art" style="background:#DCE2D7;">
+          <div class="project-topline"><span class="project-number">10</span><span class="project-tag">Generative Soundscape / Kyrgyzstan</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <defs><linearGradient id="kyrgyzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b8c9c1"/><stop offset="100%" stop-color="#e7dfc9"/></linearGradient></defs>
+            <rect width="500" height="300" fill="url(#kyrgyzSky)"/>
+            <circle cx="365" cy="75" r="29" fill="#f2d9a7"/>
+            <path d="M0 205 L90 85 L145 155 L245 35 L355 175 L420 105 L500 205 L500 300 L0 300Z" fill="#84988c"/>
+            <path d="M90 85 L110 125 L90 112 L75 135 L60 125Z M245 35 L280 95 L250 78 L230 105 L210 85Z M420 105 L440 145 L420 130 L400 155 L385 140Z" fill="#f5eee0"/>
+            <path d="M0 220 Q100 180 190 220 T370 210 T500 225 L500 300 L0 300Z" fill="#b6a78a"/>
+            <path d="M0 245 Q100 205 200 245 T390 235 T500 245 M0 265 Q100 230 200 265 T400 255 T500 265" stroke="#657d72" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Geographic Soundscapes</div>
+          <h3>Kyrgyzstan</h3>
+          <p class="project-description">Four elemental soundscapes (Air, Earth, Water, Bishkek) with QR-code spatial listening maps.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/kyrgyzstan.html">Explore <span>↗</span></a><span class="project-index-label">10 / 26</span></div>
+        </div>
+      </article>
 
       <!-- 11 / Chingiz Aitmatov -->
-
-<article class="project">
-  <div class="project-top" style="background: #d9d9d1;">
-    <div class="project-number">11</div>
-    <div class="project-tag">Literature / Sound</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img"
-           aria-label="landscape and sound of museum">
-        <defs>
-          <linearGradient id="americaLandscape" x1="0" y1="0" x2="0.9" y2="1">
-            <stop offset="0%" stop-color="#b8b9a9"/>
-            <stop offset="55%" stop-color="#d4a58a"/>
-            <stop offset="100%" stop-color="#e8d4b6"/>
-          </linearGradient>
-        </defs>
-        <rect width="500" height="300" fill="url(#americaLandscape)"/>
-        <circle cx="365" cy="75" r="35" fill="#f3dfbd" opacity=".9"/>
-        <path d="M0 190 L85 105 L150 175 L235 85 L325 180 L405 110 L500 195 L500 300 L0 300Z"
-              fill="#7e8981" opacity=".8"/>
-        <path d="M0 220 Q95 175 175 215 T340 205 T500 220 L500 300 L0 300Z"
-              fill="#bd8c72" opacity=".85"/>
-        <path d="M0 245 Q100 205 190 245 T370 235 T500 245"
-              fill="none" stroke="#f4e5cd" stroke-width="2"/>
-        <path d="M0 260 Q100 225 200 260 T390 250 T500 260"
-              fill="none" stroke="#596e69" stroke-width="1.6"/>
-        <path d="M25 75 C95 25 145 125 215 75 S335 25 405 75 S465 110 500 75"
-              fill="none" stroke="#f4e5cd" stroke-width="1.5" opacity=".85"/>
-        <path d="M35 95 C105 45 155 145 225 95 S345 45 415 95"
-              fill="none" stroke="#596e69" stroke-width="1.2" opacity=".65"/>
-        <path d="M65 115 C125 75 175 155 245 115 S355 75 425 115"
-              fill="none" stroke="#f4e5cd" stroke-width="1" opacity=".7"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Chingiz Aitmatov</h3>
-    <a class="project-link"
-       href="https://polinastolbova.github.io/echoforma/aitmatov_museum.html"
-       target="_blank" rel="noopener noreferrer">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="museum">
+        <div class="project-art" style="background:#D9D9D1;">
+          <div class="project-topline"><span class="project-number">11</span><span class="project-tag">Literature / Museum</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <defs><linearGradient id="aitmatovLandscape" x1="0" y1="0" x2=".9" y2="1"><stop offset="0%" stop-color="#b8b9a9"/><stop offset="55%" stop-color="#d4a58a"/><stop offset="100%" stop-color="#e8d4b6"/></linearGradient></defs>
+            <rect width="500" height="300" fill="url(#aitmatovLandscape)"/>
+            <circle cx="365" cy="75" r="35" fill="#f3dfbd"/>
+            <path d="M0 190 L85 105 L150 175 L235 85 L325 180 L405 110 L500 195 L500 300 L0 300Z" fill="#7e8981" opacity=".8"/>
+            <path d="M0 220 Q95 175 175 215 T340 205 T500 220 L500 300 L0 300Z" fill="#bd8c72"/>
+            <path d="M0 245 Q100 205 190 245 T370 235 T500 245 M0 260 Q100 225 200 260 T390 250 T500 260" stroke="#f4e5cd" stroke-width="2"/>
+            <path d="M25 75 C95 25 145 125 215 75 S335 25 405 75 S465 110 500 75 M35 95 C105 45 155 145 225 95 S345 45 415 95" stroke="#596e69" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Museum AV &amp; Architecture</div>
+          <h3>Chingiz Aitmatov</h3>
+          <p class="project-description">Hybrid QR-code and directional audio architecture for the writer's house museum in Bishkek across 4 programming languages.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span><span class="tool-pill">Max/MSP</span><span class="tool-pill">Pure Data</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/aitmatov_museum.html">Explore <span>↗</span></a><span class="project-index-label">11 / 26</span></div>
+        </div>
+      </article>
 
       <!-- 12 / Medieval Literature -->
-<article class="project">
-  <div class="project-top" style="background: #e2d7c5;">
-    <div class="project-number">12</div>
-    <div class="project-tag">Project / Sound</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Abstract manuscript-inspired sound waves">
-        <rect width="500" height="300" fill="#e2d7c5"/>
-        <path d="M90 45H410V255H90Z" fill="none" stroke="#8d7862" stroke-width="1.5" opacity=".55"/>
-        <path d="M120 85H380M120 105H345M120 125H365M120 175H380M120 195H340M120 215H365" stroke="#8d7862" stroke-width="2" opacity=".45"/>
-        <path d="M80 150 C130 75 170 225 220 150 S310 75 360 150 S430 225 470 150" fill="none" stroke="#a87962" stroke-width="3"/>
-        <circle cx="250" cy="150" r="58" fill="none" stroke="#f7eee0" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Medieval Literature</h3>
-    <a class="project-link" href="#" aria-label="Add the Medieval Literature project link">Explore <span>↗</span></a>
-  </div>
-</article>
+      <article class="project" data-category="virtual">
+        <div class="project-art" style="background:#E2D7C5;">
+          <div class="project-topline"><span class="project-number">12</span><span class="project-tag">Literature / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M90 45H410V255H90Z" stroke="#8d7862" stroke-width="1.5" opacity=".55"/>
+            <path d="M120 85H380M120 105H345M120 125H365M120 175H380M120 195H340M120 215H365" stroke="#8d7862" stroke-width="2" opacity=".45"/>
+            <path d="M80 150 C130 75 170 225 220 150 S310 75 360 150 S430 225 470 150" stroke="#a87962" stroke-width="3"/>
+            <circle cx="250" cy="150" r="58" stroke="#f7eee0" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Virtual Exhibitions</div>
+          <h3>Medieval Literature</h3>
+          <p class="project-description">A purely sonic web exhibition translating medieval literary texts, rhythm, and acoustics into browser-based synthesis.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">Web Audio</span></div>
+          <div class="project-footer"><a class="project-link" href="#" aria-label="Medieval Literature project page to be added">Explore <span>↗</span></a><span class="project-index-label">12 / 26</span></div>
+        </div>
+      </article>
 
-      <!-- 13 / 17th–19th c. European Art -->
-<article class="project">
-  <div class="project-top" style="background: #d7dfdc;">
-    <div class="project-number">13</div>
-    <div class="project-tag">Project / Sound</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Abstract museum architecture and sound">
-        <rect width="500" height="300" fill="#d7dfdc"/>
-        <path d="M65 115L250 45L435 115Z" fill="#b5c5bf" stroke="#667d76" stroke-width="1.5"/>
-        <path d="M90 120V235M155 120V235M220 120V235M285 120V235M350 120V235M410 120V235" stroke="#667d76" stroke-width="10" opacity=".65"/>
-        <path d="M55 240H445M75 255H425" stroke="#f5f1eb" stroke-width="3"/>
-        <path d="M35 75 Q110 35 185 75 T335 75 T485 75" fill="none" stroke="#d58e78" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>17th–19th c. European Art</h3>
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/european_art_17_19.html" aria-label="Add the Hermitage Project link">Explore <span>↗</span></a>
-  </div>
-</article>
+      <!-- 13 / European Art -->
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#D7DFDC;">
+          <div class="project-topline"><span class="project-number">13</span><span class="project-tag">Art / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M65 115L250 45L435 115Z" fill="#b5c5bf" stroke="#667d76" stroke-width="1.5"/>
+            <path d="M90 120V235M155 120V235M220 120V235M285 120V235M350 120V235M410 120V235" stroke="#667d76" stroke-width="10" opacity=".65"/>
+            <path d="M55 240H445M75 255H425" stroke="#f5f1eb" stroke-width="3"/>
+            <path d="M35 75 Q110 35 185 75 T335 75 T485 75" stroke="#d58e78" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>17th–19th c. European Art</h3>
+          <p class="project-description">Algorithmic sound interpretation of classical European painting traditions, compositional balance, and dramatic light.</p>
+          <div class="project-tools"><span class="tool-pill">SuperCollider</span><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/european_art_17_19.html">Explore <span>↗</span></a><span class="project-index-label">13 / 26</span></div>
+        </div>
+      </article>
 
-      <!-- 14 / Portrait artists -->
-<article class="project">
-  <div class="project-top" style="background: #ead6cb;">
-    <div class="project-number">14</div>
-    <div class="project-tag">Project / Sound</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Abstract framed artwork with sound lines">
-        <rect width="500" height="300" fill="#ead6cb"/>
-        <rect x="145" y="35" width="210" height="230" fill="none" stroke="#9b7465" stroke-width="8" opacity=".65"/>
-        <rect x="165" y="55" width="170" height="190" fill="#d4b5a3"/>
-        <circle cx="250" cy="145" r="55" fill="none" stroke="#f7eee8" stroke-width="2"/>
-        <path d="M45 150 C95 90 125 210 175 150 S255 90 305 150 S385 210 455 150" fill="none" stroke="#8a9e97" stroke-width="2.5"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Portrait artists</h3>
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/portrait_artists.html" aria-label="Add the Russian Museum Project link">Explore <span>↗</span></a>
-  </div>
-</article>
+      <!-- 14 / Portrait Artists -->
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#EAD6CB;">
+          <div class="project-topline"><span class="project-number">14</span><span class="project-tag">Portrait / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <rect x="145" y="35" width="210" height="230" stroke="#9b7465" stroke-width="8" opacity=".65"/>
+            <rect x="165" y="55" width="170" height="190" fill="#d4b5a3"/>
+            <circle cx="250" cy="145" r="55" stroke="#f7eee8" stroke-width="2"/>
+            <path d="M45 150 C95 90 125 210 175 150 S255 90 305 150 S385 210 455 150" stroke="#8a9e97" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>Portrait Artists</h3>
+          <p class="project-description">Seven sonic diptychs contrasting how different masters (from Van Eyck to Goya) construct psychological presence.</p>
+          <div class="project-tools"><span class="tool-pill">SuperCollider</span><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/portrait_artists.html">Explore <span>↗</span></a><span class="project-index-label">14 / 26</span></div>
+        </div>
+      </article>
 
       <!-- 15 / Amazon Jungle -->
-<article class="project">
-  <div class="project-top" style="background: #cbd9c9;">
-    <div class="project-number">15</div>
-    <div class="project-tag">Project / Sound</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Abstract tropical foliage and sound waves">
-        <rect width="500" height="300" fill="#cbd9c9"/>
-        <path d="M75 300C65 205 110 110 205 30C220 135 180 235 75 300Z" fill="#718d76" opacity=".75"/>
-        <path d="M225 300C180 190 245 75 350 20C370 150 330 250 225 300Z" fill="#8fa58a"/>
-        <path d="M390 300C350 205 385 125 475 65C490 175 465 255 390 300Z" fill="#587665" opacity=".8"/>
-        <path d="M40 95 Q125 45 210 95 T380 95 T500 95M20 130 Q105 80 190 130 T360 130 T480 130" fill="none" stroke="#f1eee2" stroke-width="2" opacity=".9"/>
-        <circle cx="250" cy="150" r="28" fill="none" stroke="#e4a18b" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Amazon Jungle</h3>
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/amazon.html" aria-label="Add the Amazon Jungle project link">Explore <span>↗</span></a>
-  </div>
-</article>
+      <article class="project" data-category="geographic">
+        <div class="project-art" style="background:#CBD9C9;">
+          <div class="project-topline"><span class="project-number">15</span><span class="project-tag">Bioacoustics / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M75 300C65 205 110 110 205 30C220 135 180 235 75 300Z" fill="#718d76" opacity=".75"/>
+            <path d="M225 300C180 190 245 75 350 20C370 150 330 250 225 300Z" fill="#8fa58a"/>
+            <path d="M390 300C350 205 385 125 475 65C490 175 465 255 390 300Z" fill="#587665" opacity=".8"/>
+            <path d="M40 95 Q125 45 210 95 T380 95 T500 95 M20 130 Q105 80 190 130 T360 130 T480 130" stroke="#f1eee2" stroke-width="2"/>
+            <circle cx="250" cy="150" r="28" stroke="#D97757" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Geographic Soundscapes</div>
+          <h3>Amazon Jungle</h3>
+          <p class="project-description">Bioacoustic synthesis — recreating tropical rainforest density using pure oscillators and noise without field recordings.</p>
+          <div class="project-tools"><span class="tool-pill">Max/MSP</span><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span><span class="tool-pill">Pure Data</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/amazon.html">Explore <span>↗</span></a><span class="project-index-label">15 / 26</span></div>
+        </div>
+      </article>
 
       <!-- 16 / Kazakhstan -->
-<article class="project">
-  <div class="project-top" style="background: #e4d8b8;">
-    <div class="project-number">16</div>
-    <div class="project-tag">Project / Sound</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Abstract steppe landscape and sound waves">
-        <rect width="500" height="300" fill="#e4d8b8"/>
-        <circle cx="365" cy="75" r="38" fill="#f5e9c9"/>
-        <path d="M0 195L100 130L180 185L270 105L365 180L430 135L500 190V300H0Z" fill="#9a9b7c" opacity=".8"/>
-        <path d="M0 225Q100 185 200 225T400 220T500 225V300H0Z" fill="#bd9b70"/>
-        <path d="M0 245Q100 215 200 245T400 240T500 245M0 265Q100 235 200 265T400 260T500 265" fill="none" stroke="#f5eee0" stroke-width="2"/>
-        <path d="M35 75C105 25 155 125 225 75S345 25 415 75" fill="none" stroke="#718a7e" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Kazakhstan</h3>
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/kazakhstan.html" aria-label="Add the Kazakhstan project link">Explore <span>↗</span></a>
-  </div>
-</article>      
-      <!-- 17 / Central Asia Museum — Concept -->
-<article class="project">
-  <div class="project-top" style="background: #d9e2df;">
-    <div class="project-number">17</div>
-    <div class="project-tag">Museum / Concept </div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Northern route landscape and flowing sound waves">
-        <rect width="500" height="300" fill="#d9e2df"/>
-        <path d="M0 220L95 95L165 175L260 55L360 180L430 110L500 205V300H0Z" fill="#82978e"/><path d="M0 235Q100 185 200 225T400 220T500 225M0 260Q100 215 200 255T400 250T500 255" fill="none" stroke="#f5eee0" stroke-width="2"/><path d="M20 75C110 20 160 130 250 75S390 25 480 80" fill="none" stroke="#c17f66" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Central Asia Museum — Concept</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/central_asia_museum.html" aria-label="Add the The Northern Route project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="geographic">
+        <div class="project-art" style="background:#E4D8B8;">
+          <div class="project-topline"><span class="project-number">16</span><span class="project-tag">Steppe / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <circle cx="365" cy="75" r="38" fill="#f5e9c9"/>
+            <path d="M0 195L100 130L180 185L270 105L365 180L430 135L500 190V300H0Z" fill="#9a9b7c" opacity=".8"/>
+            <path d="M0 225Q100 185 200 225T400 220T500 225V300H0Z" fill="#bd9b70"/>
+            <path d="M0 245Q100 215 200 245T400 240T500 245M0 265Q100 235 200 265T400 260T500 265" stroke="#f5eee0" stroke-width="2"/>
+            <path d="M35 75C105 25 155 125 225 75S345 25 415 75" stroke="#718a7e" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Geographic Soundscapes</div>
+          <h3>Kazakhstan</h3>
+          <p class="project-description">Horizontal soundscapes of the endless steppe, blizzards, and railway transit paired with documentary train footage.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span><span class="tool-pill">Pure Data</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/kazakhstan.html">Explore <span>↗</span></a><span class="project-index-label">16 / 26</span></div>
+        </div>
+      </article>
 
-      
+      <!-- 17 / Central Asia Museum -->
+      <article class="project" data-category="museum">
+        <div class="project-art" style="background:#D9E2DF;">
+          <div class="project-topline"><span class="project-number">17</span><span class="project-tag">Museum / Concept</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M0 220L95 95L165 175L260 55L360 180L430 110L500 205V300H0Z" fill="#82978e"/>
+            <path d="M0 235Q100 185 200 225T400 220T500 225M0 260Q100 215 200 255T400 250T500 255" stroke="#f5eee0" stroke-width="2"/>
+            <path d="M20 75C110 20 160 130 250 75S390 25 480 80" stroke="#c17f66" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Museum AV &amp; Architecture</div>
+          <h3>Central Asia Museum — Concept</h3>
+          <p class="project-description">Conceptual framework for a polyphonic, non-invasive virtual museum of Central Asian landscapes and nomadic acoustics.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">AoIP</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/central_asia_museum.html">Explore <span>↗</span></a><span class="project-index-label">17 / 26</span></div>
+        </div>
+      </article>
+
       <!-- 18 / Rockwell Kent -->
-<article class="project">
-  <div class="project-top" style="background: #e7d5c7;">
-    <div class="project-number">18</div>
-    <div class="project-tag">Art / Interpretation</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Geometric mountain forms inspired by northern painting">
-        <rect width="500" height="300" fill="#e7d5c7"/>
-        <path d="M0 225L110 70L185 175L285 35L410 210L500 110V300H0Z" fill="#657b79"/><path d="M110 70L145 135L110 118L88 145Z M285 35L330 120L290 98L260 130Z" fill="#f5eee0"/><path d="M0 250Q130 210 250 245T500 235" fill="none" stroke="#b66e5c" stroke-width="3"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Rockwell Kent</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/rockwell_kent.html" aria-label="Add the Rockwell Kent project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#E7D5C7;">
+          <div class="project-topline"><span class="project-number">18</span><span class="project-tag">Art / Interpretation</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M0 225L110 70L185 175L285 35L410 210L500 110V300H0Z" fill="#657b79"/>
+            <path d="M110 70L145 135L110 118L88 145Z M285 35L330 120L290 98L260 130Z" fill="#f5eee0"/>
+            <path d="M0 250Q130 210 250 245T500 235" stroke="#b66e5c" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>Rockwell Kent</h3>
+          <p class="project-description">Cold, minimal generative studies translating the Arctic silence, ice, and stark light of Kent's northern paintings.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/rockwell_kent.html">Explore <span>↗</span></a><span class="project-index-label">18 / 26</span></div>
+        </div>
+      </article>
 
-      
-      <!-- 19 / Renaissance-->
-<article class="project">
-  <div class="project-top" style="background: #d7e1d9;">
-    <div class="project-number">19</div>
-    <div class="project-tag"> Art / Sound </div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Abstract architectural concept with layered museum forms">
-        <rect width="500" height="300" fill="#d7e1d9"/>
-        <path d="M75 230V115L250 45L425 115V230" fill="none" stroke="#536e67" stroke-width="3"/><path d="M110 230V130L250 75L390 130V230M155 230V150L250 110L345 150V230" fill="none" stroke="#78958a" stroke-width="2"/><path d="M55 250Q125 215 195 250T335 250T475 250" fill="none" stroke="#c17f66" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3> Renaissance</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/renaissance" aria-label="renaissance">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <!-- 19 / Renaissance -->
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#D7E1D9;">
+          <div class="project-topline"><span class="project-number">19</span><span class="project-tag">Art / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M75 230V115L250 45L425 115V230" stroke="#536e67" stroke-width="3"/>
+            <path d="M110 230V130L250 75L390 130V230M155 230V150L250 110L345 150V230" stroke="#78958a" stroke-width="2"/>
+            <path d="M55 250Q125 215 195 250T335 250T475 250" stroke="#c17f66" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>Renaissance</h3>
+          <p class="project-description">Acoustic exploration of linear perspective, mathematical proportion, and spatial harmony in Renaissance art.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/renaissance.html">Explore <span>↗</span></a><span class="project-index-label">19 / 26</span></div>
+        </div>
+      </article>
 
-      
       <!-- 20 / Ancient Art -->
-<article class="project">
-  <div class="project-top" style="background: #e8dcb9;">
-    <div class="project-number">20</div>
-    <div class="project-tag">Museum / Soundscape</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Monumental Egyptian-inspired forms and concentric sound">
-        <rect width="500" height="300" fill="#e8dcb9"/>
-        <path d="M75 230L250 55L425 230Z" fill="#c6a56f" opacity=".8"/><path d="M120 230L250 95L380 230" fill="none" stroke="#8e7554" stroke-width="2"/><circle cx="250" cy="170" r="52" fill="none" stroke="#f5eee0" stroke-width="2"/><path d="M25 260Q100 225 175 260T325 260T475 260" fill="none" stroke="#b66e5c" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3> Ancient Art </h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/ancient_art.html" aria-label="Add the Museum of Ancient Egypt project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#E8DCB9;">
+          <div class="project-topline"><span class="project-number">20</span><span class="project-tag">Art / Soundscape</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M75 230L250 55L425 230Z" fill="#c6a56f" opacity=".8"/>
+            <path d="M120 230L250 95L380 230" stroke="#8e7554" stroke-width="2"/>
+            <circle cx="250" cy="170" r="52" stroke="#f5eee0" stroke-width="2"/>
+            <path d="M25 260Q100 225 175 260T325 260T475 260" stroke="#b66e5c" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>Ancient Art</h3>
+          <p class="project-description">Six acoustic field studies imagining the sound of deep time, prehistoric caves, early cities, and monumental architecture.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/ancient_art.html">Explore <span>↗</span></a><span class="project-index-label">20 / 26</span></div>
+        </div>
+      </article>
 
-      
       <!-- 21 / The Morocco Album -->
-<article class="project">
-  <div class="project-top" style="background: #ead4c8;">
-    <div class="project-number">21</div>
-    <div class="project-tag">Art / Interpretation</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Expressive painterly movement translated into sound">
-        <rect width="500" height="300" fill="#ead4c8"/>
-        <path d="M-20 210C75 30 145 280 245 105S400 30 520 175" fill="none" stroke="#b66e5c" stroke-width="28" opacity=".45"/><path d="M-10 230C85 65 155 295 255 125S410 55 510 195" fill="none" stroke="#f5eee0" stroke-width="2"/><circle cx="390" cy="80" r="42" fill="#d79a77" opacity=".6"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>The Morocco Album</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/the_morocco_album.html" aria-label="Add the Eugène Delacroix project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#EAD4C8;">
+          <div class="project-topline"><span class="project-number">21</span><span class="project-tag">Art / Interpretation</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M-20 210C75 30 145 280 245 105S400 30 520 175" stroke="#b66e5c" stroke-width="28" opacity=".45"/>
+            <path d="M-10 230C85 65 155 295 255 125S410 55 510 195" stroke="#f5eee0" stroke-width="2"/>
+            <circle cx="390" cy="80" r="42" fill="#d79a77" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>The Morocco Album</h3>
+          <p class="project-description">Archival sound study tracing Eugène Delacroix's 1832 North African sketchbooks, letters, and color theory.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/the_morocco_album.html">Explore <span>↗</span></a><span class="project-index-label">21 / 26</span></div>
+        </div>
+      </article>
 
-      
       <!-- 22 / Sounding Landscapes -->
-<article class="project">
-  <div class="project-top" style="background: #dce2d7;">
-    <div class="project-number">22</div>
-    <div class="project-tag">Art / Landscape</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Atmospheric landscape with horizon and light">
-        <rect width="500" height="300" fill="#dce2d7"/>
-        <circle cx="365" cy="82" r="35" fill="#f2d9a7"/><path d="M0 190Q95 115 190 185T380 170T500 180V300H0Z" fill="#81958a"/><path d="M0 225Q110 170 220 225T430 215T500 220V300H0Z" fill="#b5a080"/><path d="M0 245Q100 205 200 245T400 240T500 245" fill="none" stroke="#f5eee0" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Sounding Landscapes</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/sounding_landscapes.html" aria-label="Add the Oswald Achenbach project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="virtual">
+        <div class="project-art" style="background:#DCE2D7;">
+          <div class="project-topline"><span class="project-number">22</span><span class="project-tag">Art / Landscape</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <circle cx="365" cy="82" r="35" fill="#f2d9a7"/>
+            <path d="M0 190Q95 115 190 185T380 170T500 180V300H0Z" fill="#81958a"/>
+            <path d="M0 225Q110 170 220 225T430 215T500 220V300H0Z" fill="#b5a080"/>
+            <path d="M0 245Q100 205 200 245T400 240T500 245" stroke="#f5eee0" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Virtual Exhibitions</div>
+          <h3>Sounding Landscapes</h3>
+          <p class="project-description">Interactive educational course and five-chapter listening guide exploring how landscape painting evolved across cultures.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/sounding_landscapes.html">Explore <span>↗</span></a><span class="project-index-label">22 / 26</span></div>
+        </div>
+      </article>
 
-      
       <!-- 23 / Caspar David Friedrich -->
-<article class="project">
-  <div class="project-top" style="background: #d9d9d1;">
-    <div class="project-number">23</div>
-    <div class="project-tag">Art / Romanticism</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Quiet horizon, solitary figure and contemplative space">
-        <rect width="500" height="300" fill="#d9d9d1"/>
-        <circle cx="350" cy="78" r="39" fill="#efe1c5" opacity=".9"/><path d="M0 205L115 125L190 190L300 105L420 200L500 150V300H0Z" fill="#7e8981"/><path d="M0 230Q120 195 240 230T500 225V300H0Z" fill="#b7a58d"/><path d="M250 188V230M240 198H260" stroke="#303a43" stroke-width="4"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Caspar David Friedrich</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/friedrich.html" aria-label="Add the Caspar David Friedrich project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#D9D9D1;">
+          <div class="project-topline"><span class="project-number">23</span><span class="project-tag">Art / Romanticism</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <circle cx="350" cy="78" r="39" fill="#efe1c5" opacity=".9"/>
+            <path d="M0 205L115 125L190 190L300 105L420 200L500 150V300H0Z" fill="#7e8981"/>
+            <path d="M0 230Q120 195 240 230T500 225V300H0Z" fill="#b7a58d"/>
+            <path d="M250 188V230M240 198H260" stroke="#303a43" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>Caspar David Friedrich</h3>
+          <p class="project-description">Atmospheric drone studies translating Romantic fog, distant horizons, and contemplative stillness into sound.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/friedrich.html">Explore <span>↗</span></a><span class="project-index-label">23 / 26</span></div>
+        </div>
+      </article>
 
-      
       <!-- 24 / Landscape Romanticism -->
-<article class="project">
-  <div class="project-top" style="background: #eadfd0;">
-    <div class="project-number">24</div>
-    <div class="project-tag">Art / Movement</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Layered color fields and rhythmic brushstroke patterns">
-        <rect width="500" height="300" fill="#eadfd0"/>
-        <path d="M0 80Q80 25 160 80T320 80T500 80M0 130Q80 75 160 130T320 130T500 130M0 180Q80 125 160 180T320 180T500 180M0 230Q80 175 160 230T320 230T500 230" fill="none" stroke="#8baaa2" stroke-width="18" opacity=".55"/><path d="M20 55Q110 10 200 55T380 55T500 55" fill="none" stroke="#d58e78" stroke-width="8" opacity=".65"/><circle cx="390" cy="210" r="48" fill="none" stroke="#b79b61" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Landscape Romanticism</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/landscape_romanticism.html" aria-label="Add the Impressionists project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#EADFD0;">
+          <div class="project-topline"><span class="project-number">24</span><span class="project-tag">Art / Movement</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M0 80Q80 25 160 80T320 80T500 80M0 130Q80 75 160 130T320 130T500 130M0 180Q80 125 160 180T320 180T500 180M0 230Q80 175 160 230T320 230T500 230" stroke="#8baaa2" stroke-width="18" opacity=".55"/>
+            <path d="M20 55Q110 10 200 55T380 55T500 55" stroke="#d58e78" stroke-width="8" opacity=".65"/>
+            <circle cx="390" cy="210" r="48" stroke="#b79b61" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>Landscape Romanticism</h3>
+          <p class="project-description">Sonic studies of dramatic weather, sublime nature, and shifting atmospheric light in 19th-century landscape painting.</p>
+          <div class="project-tools"><span class="tool-pill">SuperCollider</span><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/landscape_romanticism.html">Explore <span>↗</span></a><span class="project-index-label">24 / 26</span></div>
+        </div>
+      </article>
 
-      
       <!-- 25 / Joaquín Sorolla -->
-<article class="project">
-  <div class="project-top" style="background: #dce5df;">
-    <div class="project-number">25</div>
-    <div class="project-tag">Art / Light</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img" aria-label="Mediterranean light, water and moving reflections">
-        <rect width="500" height="300" fill="#dce5df"/>
-        <circle cx="365" cy="72" r="36" fill="#f3d9a7"/><path d="M0 155Q100 125 200 155T400 150T500 155V300H0Z" fill="#8daea9"/><path d="M0 190Q100 160 200 190T400 185T500 190M0 225Q100 195 200 225T400 220T500 225M0 260Q100 230 200 260T400 255T500 260" fill="none" stroke="#f5eee0" stroke-width="3"/><path d="M25 120Q125 90 225 120T425 115" fill="none" stroke="#d58e78" stroke-width="2"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Joaquín Sorolla</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/sorolla.html" aria-label="Add the Joaquín Sorolla project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <article class="project" data-category="art">
+        <div class="project-art" style="background:#DCE5DF;">
+          <div class="project-topline"><span class="project-number">25</span><span class="project-tag">Art / Light</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <circle cx="365" cy="72" r="36" fill="#f3d9a7"/>
+            <path d="M0 155Q100 125 200 155T400 150T500 155V300H0Z" fill="#8daea9"/>
+            <path d="M0 190Q100 160 200 190T400 185T500 190M0 225Q100 195 200 225T400 220T500 225M0 260Q100 230 200 260T400 255T500 260" stroke="#f5eee0" stroke-width="3"/>
+            <path d="M25 120Q125 90 225 120T425 115" stroke="#d58e78" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Art &amp; Painting Sonification</div>
+          <h3>Joaquín Sorolla</h3>
+          <p class="project-description">Time-Gesture synthesis in SuperCollider translating Sorolla's sunlit brushwork and kinetic energy into reactive sound.</p>
+          <div class="project-tools"><span class="tool-pill">SuperCollider</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/sorolla.html">Explore <span>↗</span></a><span class="project-index-label">25 / 26</span></div>
+        </div>
+      </article>
 
-
-      <!-- 26 / Museum -->
-<article class="project">
-  <div class="project-top" style="background: #d9e1dc;">
-    <div class="project-number">26</div>
-    <div class="project-tag"> Space / Interpretation / Sound</div>
-    <div class="project-art">
-      <svg viewBox="0 0 500 300" role="img"
-           aria-label="Abstract museum spaces, frames and architectural forms">
-        <rect width="500" height="300" fill="#d9e1dc"/>
-        <path d="M65 225V115L250 42L435 115V225"
-              fill="none" stroke="#718a7e" stroke-width="2"/>
-        <path d="M105 225V132L250 78L395 132V225"
-              fill="none" stroke="#a8bcb2" stroke-width="10" opacity=".8"/>
-        <rect x="185" y="115" width="130" height="110"
-              fill="none" stroke="#b77c67" stroke-width="2"/>
-        <rect x="205" y="135" width="90" height="70"
-              fill="#ead9c7" opacity=".8"/>
-        <path d="M35 250Q105 215 175 250T315 250T465 250"
-              fill="none" stroke="#b77c67" stroke-width="2"/>
-        <path d="M25 270Q95 235 165 270T305 270T455 270"
-              fill="none" stroke="#f5eee0" stroke-width="2"/>
-        <circle cx="250" cy="170" r="20"
-                fill="none" stroke="#718a7e" stroke-width="1.5"/>
-      </svg>
-    </div>
-  </div>
-  <div class="project-bottom">
-    <h3>Museum</h3>
-    <!-- Replace # with the future project page URL -->
-    <a class="project-link" href="https://polinastolbova.github.io/echoforma/museum.html"
-       aria-label="Add the Museums project link">
-      Explore <span>↗</span>
-    </a>
-  </div>
-</article>
+      <!-- 26 / Museum Survey -->
+      <article class="project" data-category="museum">
+        <div class="project-art" style="background:#D9E1DC;">
+          <div class="project-topline"><span class="project-number">26</span><span class="project-tag">Space / Interpretation / Sound</span></div>
+          <svg viewBox="0 0 500 300" fill="none" aria-hidden="true">
+            <path d="M65 225V115L250 42L435 115V225" stroke="#718a7e" stroke-width="2"/>
+            <path d="M105 225V132L250 78L395 132V225" stroke="#a8bcb2" stroke-width="10" opacity=".8"/>
+            <rect x="185" y="115" width="130" height="110" stroke="#b77c67" stroke-width="2"/>
+            <rect x="205" y="135" width="90" height="70" fill="#ead9c7" opacity=".8"/>
+            <path d="M35 250Q105 215 175 250T315 250T465 250M25 270Q95 235 165 270T305 270T455 270" stroke="#b77c67" stroke-width="2"/>
+            <circle cx="250" cy="170" r="20" stroke="#718a7e" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="project-content">
+          <div class="project-category">Museum AV &amp; Architecture</div>
+          <h3>Museum (Survey)</h3>
+          <p class="project-description">Comparative engineering and curatorial overview of spatial audio systems across seven real and conceptual museum venues.</p>
+          <div class="project-tools"><span class="tool-pill">Csound</span><span class="tool-pill">SuperCollider</span><span class="tool-pill">Csound</span></div>
+          <div class="project-footer"><a class="project-link" href="https://polinastolbova.github.io/echoforma/museum.html">Explore <span>↗</span></a><span class="project-index-label">26 / 26</span></div>
+        </div>
+      </article>
 
     </div>
   </div>
@@ -1447,8 +1269,51 @@ footer {
 </footer>
 
 <script>
+/* Current year */
+
 document.getElementById("year").textContent =
   new Date().getFullYear();
+
+/* Project filters */
+
+const filterButtons = document.querySelectorAll(".filter-button");
+const projectCards = document.querySelectorAll(".project");
+const projectCount = document.getElementById("project-count");
+
+function filterProjects(category) {
+  let visibleCount = 0;
+
+  projectCards.forEach((card) => {
+    const matches =
+      category === "all" ||
+      card.dataset.category === category;
+
+    card.hidden = !matches;
+
+    if (matches) visibleCount++;
+  });
+
+  projectCount.textContent =
+    `${visibleCount} ${visibleCount === 1 ? "PROJECT" : "PROJECTS"}`;
+}
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const selectedCategory = button.dataset.filter;
+
+    filterButtons.forEach((item) => {
+      const isActive = item === button;
+      item.classList.toggle("active", isActive);
+      item.setAttribute("aria-pressed", String(isActive));
+    });
+
+    filterProjects(selectedCategory);
+  });
+});
+
+/* Initial state */
+
+filterProjects("all");
 </script>
 
 </body>
