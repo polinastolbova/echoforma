@@ -229,6 +229,9 @@
       position: relative;
       z-index: 1;
       width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 32px;
     }
 
     .hero h1 {
@@ -302,11 +305,13 @@
     .ornament-divider img {
       display: block;
       width: 100%;
-      max-width: 560px;
+      max-width: 460px;
       height: auto;
-      margin: 24px auto;
+      margin: 16px auto 40px;
       mix-blend-mode: multiply;
       opacity: 0.9;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 45%, transparent 78%);
+      mask-image: radial-gradient(ellipse at center, black 45%, transparent 78%);
     }
 
     /* Manifesto */
@@ -966,6 +971,10 @@
       .hero {
         min-height: 510px;
         padding: 75px 0;
+      }
+
+      .hero-inner {
+        padding: 0 20px;
       }
 
       .hero h1 {
