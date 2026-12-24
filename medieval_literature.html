@@ -950,6 +950,25 @@
     }
 
     @media (max-width: 560px) {
+      .computational-bridge {
+        width: calc(100% - 40px);
+        margin: 36px auto;
+        padding: 24px 20px;
+      }
+
+      .bridge-actions {
+        justify-content: stretch;
+      }
+
+      .bridge-button {
+        width: 100%;
+      }
+
+      .atlas-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
       .site-header {
         min-height: 68px;
         padding: 0 20px;
@@ -1090,6 +1109,125 @@
         animation-iteration-count: 1 !important;
       }
     }
+
+
+    /* Chapter-level audio and source actions */
+
+    .atlas-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .atlas-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 39px;
+      padding: 10px 13px;
+      border: 1px solid rgba(168, 196, 185, 0.34);
+      border-radius: 2px;
+      background: transparent;
+      color: var(--atlas-ink);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.075em;
+      line-height: 1.5;
+      text-align: center;
+      text-transform: uppercase;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    a.atlas-action:hover {
+      border-color: var(--atlas-coral);
+      background: rgba(228, 161, 138, 0.08);
+      color: var(--atlas-coral);
+    }
+
+    .atlas-action:focus-visible,
+    .bridge-button:focus-visible {
+      outline: 2px solid var(--atlas-turquoise);
+      outline-offset: 3px;
+    }
+
+    .atlas-action.is-pending {
+      border-style: dashed;
+      border-color: rgba(239, 236, 230, 0.22);
+      color: var(--atlas-dim);
+      cursor: default;
+    }
+
+    /* Computational bridge — parchment contrast card */
+
+    .computational-bridge {
+      width: min(calc(100% - 64px), 1120px);
+      margin: 48px auto;
+      padding: 32px;
+      background-color: #E5E0D5;
+      border-left: 3px solid #D97757;
+    }
+
+    .computational-bridge .bridge-kicker {
+      margin: 0 0 12px;
+      color: #A65F4D;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      line-height: 1.7;
+      text-transform: uppercase;
+    }
+
+    .computational-bridge h2 {
+      max-width: 850px;
+      margin: 0 0 17px;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(27px, 3.4vw, 38px);
+      font-weight: 400;
+      letter-spacing: -0.035em;
+      line-height: 1.2;
+    }
+
+    .computational-bridge p {
+      max-width: 900px;
+      margin: 0;
+      color: #5F645D;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .bridge-actions {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 25px;
+    }
+
+    .bridge-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 12px 17px;
+      border: 1px solid #1E2221;
+      border-radius: 2px;
+      background: #1E2221;
+      color: #EFECE6;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      line-height: 1.6;
+      text-align: center;
+      text-transform: uppercase;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .bridge-button:hover {
+      border-color: #A65F4D;
+      background: #A65F4D;
+      color: #FFFFFF;
+    }
+
   </style>
 </head>
 
@@ -1353,6 +1491,17 @@
                 </div>
                 <div class="media-icon" aria-hidden="true">▶</div>
               </div>
+
+              <div class="atlas-actions" aria-label="Chapter audio and source links">
+                <span class="atlas-action is-pending" aria-disabled="true">YOUTUBE DEMO (SOON)</span>
+                <a
+                  class="atlas-action"
+                  href="https://github.com/polinastolbova?tab=repositories"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Browse SuperCollider source repositories on GitHub (opens in a new tab)"
+                >SC CODE ON GITHUB ↗</a>
+              </div>
             </div>
 
           </article>
@@ -1499,6 +1648,24 @@
           CONCEPTUAL SIGNAL FLOW: SYNTHDEF → NDEF → PATTERNS → MODULATION → SPATIAL PROCESSING
         </p>
 
+      </div>
+    </section>
+
+    <!-- COMPUTATIONAL BRIDGE -->
+
+    <section class="computational-bridge" id="computational-bridge" aria-labelledby="computationalBridgeTitle">
+      <p class="bridge-kicker">03 / COMPUTATIONAL BRIDGE</p>
+      <h2 id="computationalBridgeTitle">03 / COMPUTATIONAL BRIDGE — Python Text-to-OSC Sonifier</h2>
+      <p>
+        To bridge literary structure with real-time sound synthesis, a standalone Python analysis engine parses excerpts from the 15 medieval texts—extracting sentence rhythm, phonetic vowel-to-consonant ratios, and punctuation pauses—and transmits these metrics via OSC protocol directly to SuperCollider SynthDefs.
+      </p>
+      <div class="bridge-actions">
+        <a
+          class="bridge-button"
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+        >EXPLORE PYTHON REPOSITORY ON GITHUB ↗</a>
       </div>
     </section>
 
