@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#EFECE6">
+<title>Britain Art: From Megaliths to Modernism — EchoForma</title>
+<meta name="description" content="An acoustic chronology of British art, from Neolithic megaliths to contemporary sculpture and installation, explored through generative sound.">
+<style>
+:root{
+  --bg:#EFECE6;--paper:#F7F5F0;--ink:#1F2927;--muted:#59635F;
+  --green:#153B38;--green-soft:#2A9D8F;--coral:#D97757;
+  --line:#D4D0C7;--sand:#F4EFE5;--sans:Inter,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--coral)}
+::selection{background:var(--green-soft);color:#fff}
+
+/* Shared EchoForma header and centred 1120px layout */
+.site-header{position:relative;z-index:10;width:100%;background:rgba(239,236,230,.97);border-bottom:1px solid var(--line)}
+.header-inner,.hero-inner,.intro-inner,.main-inner,.footer-inner{width:100%;max-width:1120px;margin:0 auto;padding:0 32px}
+.header-inner{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:inline-flex;align-items:center;gap:13px;font-size:25px;letter-spacing:-.055em;font-weight:650;color:var(--green)}
+.brand-mark{width:44px;height:34px;display:block;flex:none}
+.site-nav{display:flex;align-items:center;gap:clamp(22px,4vw,48px);font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.site-nav a{padding:10px 0;transition:color .2s ease}
+.site-nav a:hover,.site-nav a:focus-visible{color:var(--coral)}
+
+/* Hero atmosphere: slate, heather and turquoise */
+.hero{position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:104px 0 86px;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;z-index:-2;inset:0;background:
+ radial-gradient(ellipse at 78% 35%,rgba(42,157,143,.22),transparent 25%),
+ radial-gradient(ellipse at 91% 68%,rgba(132,105,129,.22),transparent 24%),
+ radial-gradient(ellipse at 64% 82%,rgba(100,119,129,.19),transparent 30%),
+ radial-gradient(ellipse at 18% 20%,rgba(255,255,255,.55),transparent 38%)}
+.hero:after{content:"";position:absolute;z-index:-1;width:min(760px,75vw);height:460px;right:-5%;top:48%;transform:translateY(-50%);border:1px solid rgba(21,59,56,.19);border-radius:50%;box-shadow:0 0 0 44px rgba(21,59,56,.035),0 0 0 92px rgba(21,59,56,.026),0 0 0 145px rgba(21,59,56,.018);pointer-events:none}
+.hero-inner{position:relative}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin:0 0 25px}
+h1{font-family:var(--serif);font-size:clamp(62px,9vw,112px);font-weight:400;line-height:.94;letter-spacing:-.065em;margin:0 0 25px;color:var(--green);max-width:760px}
+.hero p{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2vw,22px);line-height:1.55;color:#4A524D;max-width:680px;margin:0}
+
+/* Manifesto */
+.intro{background:var(--green);color:var(--sand);padding:45px 0}
+.intro-inner{display:grid;grid-template-columns:1fr 2fr;gap:48px;align-items:start}
+.intro .label{font-size:10px;font-weight:800;letter-spacing:.2em;line-height:1.7;text-transform:uppercase;color:#E5A18A;padding-top:7px;max-width:210px}
+.intro p{font-family:var(--serif);font-size:clamp(17px,1.8vw,20px);line-height:1.72;margin:0;max-width:820px;color:#F4EFE5}
+
+main{width:100%;max-width:1120px;margin:0 auto;padding:82px 32px 88px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:30px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.section-head h2{font-family:var(--serif);font-size:clamp(30px,4vw,39px);font-weight:400;letter-spacing:-.045em;margin:0;color:var(--green)}
+.section-head span{font-size:10px;font-weight:750;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);text-align:right}
+.epochs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.card{background:var(--paper);border:1px solid #CBC7BE;min-height:438px;height:100%;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 5px 18px rgba(21,59,56,.045);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(21,59,56,.12)}
+.card-banner{height:88px;position:relative;overflow:hidden;flex:none}
+.card-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,rgba(255,255,255,.08),transparent 45%,rgba(255,255,255,.12));pointer-events:none}
+.card-banner svg{position:absolute;inset:0;width:100%;height:100%}
+.epoch-01 .card-banner{background:linear-gradient(115deg,#222A28 0%,#2E3532 52%,#89908B 100%)}
+.epoch-02 .card-banner{background:linear-gradient(115deg,#48212D 0%,#6B2D38 56%,#C49B52 100%)}
+.epoch-03 .card-banner{background:linear-gradient(115deg,#1D354B 0%,#27445C 58%,#D4BC83 100%)}
+.epoch-04 .card-banner{background:linear-gradient(115deg,#142A3A 0%,#1D3547 55%,#D69A45 100%)}
+.epoch-05 .card-banner{background:linear-gradient(115deg,#19382F 0%,#244A3C 58%,#C36F4D 100%)}
+.epoch-06 .card-banner{background:linear-gradient(115deg,#171B1D 0%,#1F2224 58%,#D97757 100%)}
+.card-content{padding:24px 27px 25px;display:flex;flex:1;flex-direction:column;position:relative}
+.card-content:before{content:"";position:absolute;inset:10px;border:1px solid rgba(21,59,56,.08);pointer-events:none}
+.card-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:relative;z-index:1}
+.card-number{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--coral);white-space:nowrap}
+.period{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-align:right}
+.card h3{font-family:var(--serif);font-size:clamp(25px,3vw,32px);font-weight:400;line-height:1.1;letter-spacing:-.035em;margin:29px 0 18px;position:relative;z-index:1;color:var(--green)}
+.sound-label{font-size:9px;font-weight:850;letter-spacing:.17em;text-transform:uppercase;color:var(--green-soft);margin:0 0 9px;position:relative;z-index:1}
+.sound-impression{font-size:14px;line-height:1.65;color:#343E3A;margin:0;position:relative;z-index:1}
+.sound-tools{display:inline-block;margin-top:12px;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:#68736D}
+.card-links{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:22px;position:relative;z-index:1}
+.card-links a{font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--ink);padding:9px 11px;border:1px solid #53605A;border-radius:2px;background:transparent;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
+.card-links a:hover,.card-links a:focus-visible{color:#F7F5F0;background:var(--green);border-color:var(--green);transform:translateY(-1px)}
+.card-links a span{color:var(--muted);font-weight:650}
+
+/* Methodology panel */
+.method{margin-top:82px;background:#713B3D;color:#F7F5F0;padding:44px 38px}
+.method-head{display:flex;align-items:baseline;justify-content:space-between;gap:25px;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:19px;margin-bottom:28px}
+.method h2{font-family:var(--serif);font-size:clamp(27px,3.5vw,36px);font-weight:400;letter-spacing:-.035em;margin:0}
+.method-head span{font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#F0C5AE}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step b{display:block;font-size:10px;font-weight:800;letter-spacing:.15em;color:#F2C18D;margin-bottom:12px}
+.step h3{font-family:var(--serif);font-size:20px;font-weight:400;margin:0 0 9px;color:#fff}
+.step p{font-size:12px;line-height:1.65;color:#F4E9E3;margin:0}
+.project-links{display:flex;gap:22px;flex-wrap:wrap;margin-top:30px;padding-top:19px;border-top:1px solid rgba(255,255,255,.28)}
+.project-links a{font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#fff;border-bottom:1px solid rgba(255,255,255,.55);padding-bottom:5px;transition:color .2s ease,border-color .2s ease}
+.project-links a:hover{color:#F2C18D;border-color:#F2C18D}
+footer{border-top:1px solid var(--line);padding:24px 0}
+.footer-inner{display:flex;justify-content:space-between;gap:20px;font-size:9px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.footer-inner a{transition:color .2s ease}
+
+@media(max-width:760px){
+ .intro-inner{grid-template-columns:1fr;gap:14px}.epochs{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+ .section-head{align-items:flex-start;flex-direction:column}.section-head span{text-align:left}.method-head{align-items:flex-start;flex-direction:column}
+ .card{min-height:390px}.hero:after{right:-35%;width:90vw}
+}
+@media(max-width:520px){
+ .header-inner,.hero-inner,.intro-inner,.footer-inner{padding-left:22px;padding-right:22px}
+ .header-inner{min-height:76px;align-items:flex-start;flex-direction:column;padding-top:16px;padding-bottom:14px;gap:11px}
+ .brand{font-size:23px}.site-nav{gap:25px;font-size:10px}
+ .hero{padding:76px 0 62px}.hero:after{height:310px;right:-48%}.eyebrow{font-size:9px}
+ .intro{padding:34px 0}.intro p{font-size:16px}
+ main{padding:62px 22px 68px}.section-head h2{font-size:31px}
+ .card-content{padding:21px 21px 22px}.card h3{font-size:29px;margin-top:25px}
+ .method{padding:32px 23px}.steps{grid-template-columns:1fr;gap:22px}
+ .footer-inner{flex-direction:column;gap:9px;line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://polinastolbova.github.io/echoforma/index.html" aria-label="EchoForma home">
+      <svg class="brand-mark" viewBox="0 0 44 34" aria-hidden="true">
+        <path d="M3 8 C10 2 16 2 23 8 S36 14 41 8" fill="none" stroke="#a8c4b9" stroke-width="5" stroke-linecap="round"/>
+        <path d="M3 17 C10 11 16 11 23 17 S36 23 41 17" fill="none" stroke="#e4a18a" stroke-width="5" stroke-linecap="round"/>
+        <path d="M3 26 C10 20 16 20 23 26 S36 32 41 26" fill="none" stroke="#a8c4b9" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <span>EchoForma</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="https://polinastolbova.github.io/echoforma/echoforma_projects_updated.html">Projects</a>
+      <a href="https://polinastolbova.github.io/echoforma/research.html#top">Research</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-labelledby="page-title">
+  <div class="hero-inner">
+    <p class="eyebrow">ECHOFORMA • ART HISTORY IN SOUND</p>
+    <h1 id="page-title">Britain Art</h1>
+    <p>An acoustic chronology from Neolithic megaliths to contemporary sculpture and installation.</p>
+  </div>
+</section>
+
+<section class="intro" aria-label="Project statement">
+  <div class="intro-inner">
+    <div class="label">FROM STONEHENGE TO THE CONTEMPORARY</div>
+    <p>British visual culture is shaped by weather, stone, maritime horizons, and sharp social transformation. This study traces five millennia of art in Britain—translating megalithic acoustics, Romantic storms, Pre-Raphaelite patterns, and modernist sculptural voids into generative soundscapes.</p>
+  </div>
+</section>
+
+<main class="main-inner">
+  <div class="section-head">
+    <h2>Six Epochs in Sound</h2>
+    <span>Five millennia · Six listening territories</span>
+  </div>
+
+  <section class="epochs" aria-label="Six epochs in British art">
+    <article class="card epoch-01">
+      <div class="card-banner" aria-hidden="true">
+        <svg viewBox="0 0 500 88" preserveAspectRatio="none"><g fill="none" stroke="#D8DCD6" stroke-width="1.5" opacity=".8"><circle cx="390" cy="44" r="17"/><circle cx="390" cy="44" r="29"/><circle cx="390" cy="44" r="42"/><circle cx="390" cy="44" r="57"/></g><path d="M0 68 Q75 58 150 68 T300 68 T500 68" fill="none" stroke="#AEB8B1" stroke-width="1.5" opacity=".65"/></svg>
+      </div>
+      <div class="card-content">
+        <div class="card-meta"><span class="card-number">01 / EPOCH</span><span class="period">c. 3000–2000 BCE</span></div>
+        <h3>Stonehenge &amp; Sacred Geometry</h3>
+        <p class="sound-label">Sound impression</p>
+        <p class="sound-impression">Sub-bass stone resonances, solstice wind across Salisbury Plain, and cyclical celestial drones.</p>
+        <span class="sound-tools">Csound • Physical Modeling</span>
+        <div class="card-links"><a href="#" aria-label="GitHub project coming soon">GITHUB <span>(SOON)</span></a><a href="#" aria-label="YouTube project coming soon">YOUTUBE <span>(SOON)</span></a></div>
+      </div>
+    </article>
+
+    <article class="card epoch-02">
+      <div class="card-banner" aria-hidden="true">
+        <svg viewBox="0 0 500 88" preserveAspectRatio="none"><path d="M0 19 H500 M0 69 H500 M35 19 V69 M465 19 V69 M35 19 L75 44 L35 69 M465 19 L425 44 L465 69" fill="none" stroke="#E6C987" stroke-width="1.4" opacity=".82"/><path d="M75 44 H425" fill="none" stroke="#F1DEB4" stroke-width="2" opacity=".8"/><path d="M105 34 L125 44 L105 54 M395 34 L375 44 L395 54" fill="none" stroke="#F1DEB4" stroke-width="1.2"/></svg>
+      </div>
+      <div class="card-content">
+        <div class="card-meta"><span class="card-number">02 / EPOCH</span><span class="period">8th–16th Century</span></div>
+        <h3>Illuminated Manuscripts to Tudor Court</h3>
+        <p class="sound-label">Sound impression</p>
+        <p class="sound-impression">Acoustic contrast between monastic scriptoria reverb (Lindisfarne Gospels) and the crisp, linear precision of Tudor portraiture.</p>
+        <span class="sound-tools">Csound • Time-State</span>
+        <div class="card-links"><a href="#" aria-label="GitHub project coming soon">GITHUB <span>(SOON)</span></a><a href="#" aria-label="YouTube project coming soon">YOUTUBE <span>(SOON)</span></a></div>
+      </div>
+    </article>
+
+    <article class="card epoch-03">
+      <div class="card-banner" aria-hidden="true">
+        <svg viewBox="0 0 500 88" preserveAspectRatio="none"><path d="M0 52 C45 18 80 18 125 52 S205 86 250 52 S330 18 375 52 S455 86 500 52" fill="none" stroke="#E8D8A9" stroke-width="2.6"/><path d="M0 64 C45 30 80 30 125 64 S205 98 250 64 S330 30 375 64 S455 98 500 64" fill="none" stroke="#F3E9CB" stroke-width="1.2" opacity=".8"/><path d="M0 15 Q125 3 250 15 T500 15" fill="none" stroke="#C6D2D7" stroke-width="1" opacity=".5"/></svg>
+      </div>
+      <div class="card-content">
+        <div class="card-meta"><span class="card-number">03 / EPOCH</span><span class="period">18th Century</span></div>
+        <h3>Grand Manner &amp; Social Satire</h3>
+        <p class="sound-label">Sound impression</p>
+        <p class="sound-impression">Theatrical aristocratic poise (Gainsborough, Reynolds) colliding with the polyrhythmic urban bustle of William Hogarth.</p>
+        <span class="sound-tools">SuperCollider • Time-Gesture</span>
+        <div class="card-links"><a href="#" aria-label="GitHub project coming soon">GITHUB <span>(SOON)</span></a><a href="#" aria-label="YouTube project coming soon">YOUTUBE <span>(SOON)</span></a></div>
+      </div>
+    </article>
+
+    <article class="card epoch-04">
+      <div class="card-banner" aria-hidden="true">
+        <svg viewBox="0 0 500 88" preserveAspectRatio="none"><path d="M0 56 C35 56 35 14 70 14 S105 76 140 76 S175 20 210 20 S245 67 280 67 S315 8 350 8 S385 72 420 72 S455 32 500 32" fill="none" stroke="#F0B85D" stroke-width="2.8"/><path d="M0 68 C35 68 35 30 70 30 S105 86 140 86 S175 34 210 34 S245 78 280 78 S315 22 350 22 S385 84 420 84 S455 46 500 46" fill="none" stroke="#F6D99A" stroke-width="1.2" opacity=".82"/><path d="M0 13 Q100 1 200 13 T400 13 T500 13" fill="none" stroke="#A8C6C4" stroke-width="1" opacity=".5"/></svg>
+      </div>
+      <div class="card-content">
+        <div class="card-meta"><span class="card-number">04 / EPOCH</span><span class="period">Late 18th–19th Century</span></div>
+        <h3>J.M.W. Turner &amp; John Constable</h3>
+        <p class="sound-label">Sound impression</p>
+        <p class="sound-impression">Diffused atmospheric light, swirling maritime storms, and shifting cloudscapes translated into granular noise and harmonic swell.</p>
+        <span class="sound-tools">SuperCollider / Max/MSP</span>
+        <div class="card-links"><a href="#" aria-label="GitHub project coming soon">GITHUB <span>(SOON)</span></a><a href="#" aria-label="YouTube project coming soon">YOUTUBE <span>(SOON)</span></a></div>
+      </div>
+    </article>
+
+    <article class="card epoch-05">
+      <div class="card-banner" aria-hidden="true">
+        <svg viewBox="0 0 500 88" preserveAspectRatio="none"><path d="M0 44 C20 15 40 15 60 44 S100 73 120 44 S160 15 180 44 S220 73 240 44 S280 15 300 44 S340 73 360 44 S400 15 420 44 S460 73 500 44" fill="none" stroke="#E5B18A" stroke-width="2.5"/><path d="M0 57 C20 28 40 28 60 57 S100 86 120 57 S160 28 180 57 S220 86 240 57 S280 28 300 57 S340 86 360 57 S400 28 420 57 S460 86 500 57" fill="none" stroke="#F0D8B9" stroke-width="1.1" opacity=".8"/><g fill="#E5B18A" opacity=".7"><circle cx="60" cy="17" r="2"/><circle cx="180" cy="17" r="2"/><circle cx="300" cy="17" r="2"/><circle cx="420" cy="17" r="2"/></g></svg>
+      </div>
+      <div class="card-content">
+        <div class="card-meta"><span class="card-number">05 / EPOCH</span><span class="period">19th Century</span></div>
+        <h3>Rossetti, Millais &amp; William Morris</h3>
+        <p class="sound-label">Sound impression</p>
+        <p class="sound-impression">Dense botanical counterpoint, repeating textile patterns, and poetic melancholy rendered through procedural sequencing.</p>
+        <span class="sound-tools">Pure Data • Procedural</span>
+        <div class="card-links"><a href="#" aria-label="GitHub project coming soon">GITHUB <span>(SOON)</span></a><a href="#" aria-label="YouTube project coming soon">YOUTUBE <span>(SOON)</span></a></div>
+      </div>
+    </article>
+
+    <article class="card epoch-06">
+      <div class="card-banner" aria-hidden="true">
+        <svg viewBox="0 0 500 88" preserveAspectRatio="none"><path d="M0 66 H110 V22 H205 V66 H300 V12 H390 V66 H500" fill="none" stroke="#E58A6D" stroke-width="2.8"/><path d="M0 76 H110 V32 H205 V76 H300 V22 H390 V76 H500" fill="none" stroke="#F0B19A" stroke-width="1.1" opacity=".8"/><path d="M110 22 V0 M205 66 V88 M300 12 V0 M390 66 V88" fill="none" stroke="#F2C4B2" stroke-width="1" opacity=".55"/></svg>
+      </div>
+      <div class="card-content">
+        <div class="card-meta"><span class="card-number">06 / EPOCH</span><span class="period">20th Century–Today</span></div>
+        <h3>Sculptural Voids to Contemporary Art</h3>
+        <p class="sound-label">Sound impression</p>
+        <p class="sound-impression">From the spatial cutouts of Henry Moore and Barbara Hepworth to the raw psychological tension of Francis Bacon and modern sound installations.</p>
+        <span class="sound-tools">SuperCollider / Csound</span>
+        <div class="card-links"><a href="#" aria-label="GitHub project coming soon">GITHUB <span>(SOON)</span></a><a href="#" aria-label="YouTube project coming soon">YOUTUBE <span>(SOON)</span></a></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="method" aria-labelledby="method-title">
+    <div class="method-head"><h2 id="method-title">Methodology: Listening Across Time</h2><span>A research-led creative process</span></div>
+    <div class="steps">
+      <div class="step"><b>01 / OBSERVE</b><h3>Attend to the work</h3><p>Identify material, form, scale, rhythm, atmosphere and the visual details that shape an artwork’s presence.</p></div>
+      <div class="step"><b>02 / CONTEXTUALIZE</b><h3>Situate the moment</h3><p>Connect each work to its historical conditions, cultural meanings, artistic movements and technologies.</p></div>
+      <div class="step"><b>03 / TRANSLATE</b><h3>Build a sonic language</h3><p>Map visual qualities and historical ideas into timbre, texture, rhythm, resonance, dynamics and spatial movement.</p></div>
+      <div class="step"><b>04 / SYNTHESIZE</b><h3>Compose the encounter</h3><p>Bring research and generative techniques together in a sound work that offers a new way to experience art.</p></div>
+    </div>
+    <nav class="project-links" aria-label="Related EchoForma projects">
+      <a href="portrait_artists.html">Portrait Artists ↗</a>
+      <a href="visual_artists.html">Visual Artists ↗</a>
+    </nav>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>EchoForma · Britain Art</span>
+    <span>From megaliths to modernism</span>
+  </div>
+</footer>
+</body>
+</html>
